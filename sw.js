@@ -1,9 +1,11 @@
 /* Safe-HERB Stroke — service worker
-   เก็บไฟล์ทั้งหมดไว้ในเครื่องตั้งแต่เปิดครั้งแรก หลังจากนั้นใช้งานได้โดยไม่ต้องมีอินเทอร์เน็ต
-   เวลาออกเวอร์ชันใหม่ ให้เปลี่ยนเลข CACHE ด้านล่าง เครื่องของผู้ใช้จะโหลดของใหม่เอง */
+   หน้าเว็บหลักใช้วิธี "ลองเน็ตก่อน" เพื่อให้ได้เวอร์ชันใหม่ทันทีที่ออนไลน์
+   ส่วนไอคอนและไฟล์ตั้งค่าใช้ "ในเครื่องก่อน" เพื่อให้เปิดเร็วและใช้ออฟไลน์ได้
+   เวลาออกเวอร์ชันใหม่ ให้เปลี่ยนเลข CACHE ด้านล่าง */
 const CACHE = "safeherb-v3.0";
 const FILES = ["./", "./index.html", "./manifest.webmanifest",
-               "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png"];
+               "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",
+               "./safeherb-handbook.pdf"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
@@ -19,6 +21,19 @@ self.addEventListener("activate", e => {
 
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET") return;
+  const isPage = e.request.mode === "navigate" ||
+                 (e.request.destination === "document");
+  if (isPage) {
+    // ลองโหลดจากเน็ตก่อน ถ้าไม่มีเน็ตค่อยใช้ของในเครื่อง
+    e.respondWith(
+      fetch(e.request).then(res => {
+        const copy = res.clone();
+        caches.open(CACHE).then(c => c.put("./index.html", copy));
+        return res;
+      }).catch(() => caches.match("./index.html").then(hit => hit || caches.match("./")))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then(hit => hit || fetch(e.request).then(res => {
       if (res && res.status === 200 && res.type === "basic") {

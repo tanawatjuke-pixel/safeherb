@@ -224,6 +224,21 @@ const APP = {
   dev: "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ",
   org: "สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
   proj: "โครงการวิชาการรับใช้สังคม Safe-HERB Stroke",
+  manual: "safeherb-handbook.pdf",
+  sites: ["รพ.สต.บ้านทุ่งชน","รพ.สต.ต้นเลียบ"],
+  sdg: {
+    main: {no:3, en:"Good Health and Well-being", th:"สุขภาพและความเป็นอยู่ที่ดี", color:"#4C9F38",
+      ind:["3.3.1 Current collaborations with health institutions — ความร่วมมือกับ รพ.สต.บ้านทุ่งชน และ รพ.สต.ต้นเลียบ เพื่อวางระบบคัดกรองและส่งต่อถึงเภสัชกรร่วมกัน",
+           "3.3.2 Health outreach programmes — อบรมและเตรียมความพร้อมให้ อสม. และบุคลากร รพ.สต. คัดกรองการใช้ยาร่วมกับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง"]},
+    sub: [
+      {no:4, en:"Quality Education", th:"การศึกษาที่มีคุณภาพ", color:"#C5192D",
+       ind:["4.3.3 Vocational training events — อบรมเชิงปฏิบัติการหลักสูตร นักสืบยา-สมุนไพร",
+            "4.3.4 Education outreach activities beyond campus — เผยแพร่คู่มือและชุดคำถามคัดกรองสู่สาธารณะ"]},
+      {no:17, en:"Partnerships for the Goals", th:"ความร่วมมือเพื่อการพัฒนาที่ยั่งยืน", color:"#19486A",
+       ind:["17.2.2 Cross-sectoral dialogue on SDGs — เวทีพูดคุยระหว่างมหาวิทยาลัย รพ.สต. อสม. และท้องถิ่น",
+            "17.4.3 Education for SDGs in the wider community — ขยายความรู้สู่ชุมชนรอบมหาวิทยาลัย"]}
+    ]
+  },
   src: [
     "แนวทางการรักษาอาการเจ็บป่วยด้วยยาสมุนไพรในระบบบริการปฐมภูมิ ฉบับ พ.ศ. 2568 กรมการแพทย์แผนไทยและการแพทย์ทางเลือก",
     "ประกาศคณะกรรมการพัฒนาระบบยาแห่งชาติ เรื่อง บัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ. 2566",
@@ -1024,7 +1039,9 @@ function viewScreen(){
   h+='<div class="warnbox"><b>ห้ามใส่ชื่อ นามสกุล หรือเลขบัตรประชาชน</b> ใช้เฉพาะรหัสผู้ป่วยที่ รพ.สต. กำหนดให้เท่านั้น</div>';
   h+='<h3>ข้อมูลการเยี่ยม</h3>';
   h+=fld("code","รหัสผู้ป่วย","text","เช่น A-012");
-  h+='<div class="grid2">'+fld("vol","รหัส อสม. ผู้คัดกรอง","text","")+fld("site","รพ.สต.","text","")+'</div>';
+  h+='<div class="grid2">'+fld("vol","รหัส อสม. ผู้คัดกรอง","text","")+
+     '<div class="f"><label for="p_site">รพ.สต.</label><input id="p_site" data-p="site" list="sitelist" value="'+esc(P.site)+'" placeholder="พิมพ์หรือเลือก">'+
+     '<datalist id="sitelist">'+APP.sites.map(function(v){return '<option value="'+esc(v)+'">'}).join("")+'</datalist></div>'+'</div>';
   h+='<div class="grid2">'+fld("date","วันที่เยี่ยม","date")+fld("age","อายุ (ปี)","number","")+'</div>';
   h+='<div class="f"><label for="p_sex">เพศ</label><select id="p_sex" data-p="sex">'+
      ["","ชาย","หญิง"].map(function(v){return '<option value="'+v+'"'+(P.sex===v?" selected":"")+'>'+(v||"— ไม่ระบุ —")+'</option>'}).join("")+'</select></div>';
@@ -1191,14 +1208,7 @@ function doWord(rec){
   'table{width:100%;border-collapse:collapse;font-size:13pt;margin:4px 0}'+
   'th,td{border:1pt solid #999;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eaf1f8;width:30%}'+
   '.sig{margin-top:24px}.ft{margin-top:14px;border-top:1pt solid #ccc;padding-top:5px;font-size:11pt;color:#666}'+
-  '</style></head><body>'+reportHTML(rec).replace(/class="doc"/,'')+'<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", function(){
-    navigator.serviceWorker.register("sw.js").catch(function(){ /* ใช้งานต่อได้ตามปกติ */ });
-  });
-}
-</script>
-</body></html>';
+  '</style></he'+'ad><bo'+'dy>'+reportHTML(rec).replace(/class="doc"/,'')+'</bo'+'dy></html>';
  var fn="คัดกรอง_"+(p.code||"ไม่ระบุรหัส")+"_"+(p.date||"")+".doc";
  dl(new Blob(["\ufeff"+html],{type:"application/msword"}),fn);
 }
@@ -1327,7 +1337,7 @@ function viewDetail(kind,id){
 /* ---------- 3 ความรู้ ---------- */
 function viewKnow(){
  var h='<div class="segs">'+
-  [["form","ตำรับ รพ.สต."],["phc","สมุนไพรพื้นฐาน"],["about","เกี่ยวกับแอป"]].map(function(s){
+  [["form","ตำรับ รพ.สต."],["phc","สมุนไพรพื้นฐาน"],["man","คู่มือ"],["about","เกี่ยวกับแอป"]].map(function(s){
    return '<button data-sub="'+s[0]+'" aria-selected="'+(KSUB===s[0])+'">'+s[1]+'</button>'}).join("")+'</div>';
  if(KSUB==="form"){
   h+='<div class="card"><h2>ตำรับที่ รพ.สต. และอนามัยจ่ายได้</h2>'+
@@ -1357,6 +1367,7 @@ function viewKnow(){
          (p.warn?'<span class="pill pep">มีข้อควรระวัง</span>':"")+'</div>':"")+'</div>';});
    h+='</div>';});
  }
+ if(KSUB==="man"){ M.innerHTML=h+viewManual(); return; }
  if(KSUB==="about"){
   h+='<div class="card"><h2>เกี่ยวกับแอปนี้</h2>';
   h+='<div class="kv"><b>ชื่อแอป</b>'+esc(APP.name)+'</div>';
@@ -1373,6 +1384,8 @@ function viewKnow(){
      '<li>สมุนไพรสาธารณสุขมูลฐาน '+PHC.length+' รายการ</li>'+
      '<li>อาการเตือน '+REDFLAGS.length+' รายการ · แบบทดสอบ '+QUIZ.length+' ข้อ</li></ul>';
   h+='<h3>แหล่งอ้างอิง</h3><ul class="tight">'+APP.src.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+'</ul>';
+  h+='</div>'+sdgCard();
+  h+='<div class="card">';
   h+='<div class="warnbox"><b>ข้อจำกัด</b><br>แอปนี้เป็นเครื่องมือช่วยคัดกรองเพื่อการเฝ้าระวังและส่งต่อ ไม่ใช่เครื่องมือวินิจฉัย และไม่ใช้แทนการตัดสินใจของเภสัชกรหรือแพทย์ ข้อมูลทั้งหมดเก็บอยู่ในเครื่องของผู้ใช้เท่านั้น ไม่ถูกส่งออกไปยังเซิร์ฟเวอร์ใด</div>';
   h+='</div>';
  }
@@ -1496,7 +1509,53 @@ document.addEventListener("click",function(e){
 });
 render();
 
+/* ---------- ป้าย SDG และคู่มือ ---------- */
+function sdgBadge(g,big){
+ var sz=big?"72px":"54px", fs=big?"30px":"23px";
+ return '<div style="display:flex;gap:12px;align-items:flex-start;margin-bottom:12px">'+
+  '<div style="flex:0 0 '+sz+';width:'+sz+';height:'+sz+';border-radius:10px;background:'+g.color+
+  ';color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.05">'+
+  '<div style="font-size:'+fs+';font-weight:800">'+g.no+'</div>'+
+  '<div style="font-size:9px;letter-spacing:.5px;opacity:.9">SDG</div></div>'+
+  '<div style="flex:1;min-width:0"><div style="font-weight:800;font-size:'+(big?"17px":"16px")+'">'+
+  esc(g.en)+'</div><div class="muted" style="margin-bottom:4px">'+esc(g.th)+'</div>'+
+  '<ul class="tight" style="font-size:13.5px">'+g.ind.map(function(i){return "<li>"+esc(i)+"</li>"}).join("")+'</ul>'+
+  '</div></div>';
+}
+function sdgCard(){
+ var S=APP.sdg;
+ var h='<div class="card"><h2>โครงการนี้ตอบเป้าหมายการพัฒนาที่ยั่งยืนข้อใด</h2>';
+ h+='<p class="muted">ตามที่ระบุไว้ในแบบเสนอโครงการวิชาการรับใช้สังคมตอบโจทย์ SDG (WUSE) ของมหาวิทยาลัยวลัยลักษณ์</p>';
+ h+='<h3>เป้าหมายหลัก</h3>'+sdgBadge(S.main,true);
+ h+='<h3>เป้าหมายรอง</h3>'+S.sub.map(function(g){return sdgBadge(g,false)}).join("");
+ h+='<div class="note">SDG 17 เป็นเป้าหมายบังคับของการจัดอันดับ THE Sustainability Impact Ratings ซึ่งโครงการนี้ช่วยสนับสนุนตามรหัส WU-3-2-8</div>';
+ h+='<div class="muted" style="margin-top:9px;font-size:12px">ป้ายสีด้านบนเป็นสัญลักษณ์ที่จัดทำขึ้นเองโดยใช้สีประจำเป้าหมายและหมายเลขเป้าหมาย สำหรับสื่อสิ่งพิมพ์ทางการ ให้ใช้ชุดสัญลักษณ์ SDG ต้นฉบับขององค์การสหประชาชาติตามแนวทางการใช้งานที่ระบุไว้</div>';
+ h+='</div>';
+ return h;
+}
+function viewManual(){
+ var h='<div class="card"><h2>คู่มือการติดตั้งและใช้งาน</h2>';
+ h+='<p class="muted">ฉบับเต็ม 7 ส่วน ครอบคลุมการติดตั้งทั้ง iPhone และ Android แผนวันอบรม วิธีใช้ทั้ง 6 โหมด และตารางแก้ปัญหา</p>';
+ h+='<a class="btn wide" href="'+esc(APP.manual)+'" target="_blank" rel="noopener">เปิดคู่มือฉบับเต็ม (PDF)</a>';
+ h+='<div class="note">ถ้าเปิดไม่ได้ขณะออฟไลน์ ให้เปิดครั้งแรกตอนมีเน็ต ระบบจะเก็บไว้ในเครื่องให้</div></div>';
+ h+='<div class="card"><h2>สรุปสั้น ใช้งานอย่างไร</h2>';
+ [["คัดกรอง","ใช้ตอนเยี่ยมบ้าน ทำตาม 5 ขั้น คือ ข้อมูลและประวัติผู้ป่วย ยาที่ใช้ สมุนไพร ตำรับจาก รพ.สต. และอาการที่พบ แล้วกดดูผล"],
+  ["ค้นหา","พิมพ์ชื่ออะไรก็ได้ ยา สมุนไพร ตำรับ หรือสมุนไพรพื้นฐาน เพื่อดูรายละเอียดทันที"],
+  ["ความรู้","ตำรับที่ รพ.สต. จ่ายได้ 14 ตำรับฉบับเต็ม และสมุนไพรสาธารณสุขมูลฐาน 62 รายการไว้ให้ความรู้ผู้ป่วย"],
+  ["อาการเตือน","แยกชัดว่าอาการไหนต้องโทร 1669 ทันที และอาการไหนแจ้ง รพ.สต. ภายในวันนั้น"],
+  ["ทดสอบ","แบบฝึก 10 ข้อพร้อมเฉลยอธิบาย ใช้ทบทวนเองที่บ้าน ไม่ใช่คะแนนงานวิจัย"],
+  ["ประวัติ","ผลที่กดบันทึกไว้ ดูย้อนหลัง พิมพ์เป็น PDF ดาวน์โหลดเป็น Word หรือส่งออกทั้งหมดเป็น CSV"]
+ ].forEach(function(x){h+='<div class="kv"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>';});
+ h+='<div class="warnbox"><b>สิ่งที่ อสม. ไม่ทำ</b><br>ไม่บอกให้ผู้ป่วยหยุดยาแผนปัจจุบันเอง ไม่วินิจฉัยเอง หน้าที่คือสังเกต บันทึก และแจ้ง</div></div>';
+ h+='<div class="card"><h2>รุ่นและผู้พัฒนา</h2>'+
+    '<div class="kv"><b>รุ่น</b>'+esc(APP.version)+' · ฐานข้อมูลปรับปรุง '+esc(APP.kb)+'</div>'+
+    '<div class="kv"><b>ผู้พัฒนา</b>'+esc(APP.dev)+'</div>'+
+    '<div class="kv"><b>หน่วยงาน</b>'+esc(APP.org)+'</div></div>';
+ return h;
+}
+
 </script>
+
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", function(){
