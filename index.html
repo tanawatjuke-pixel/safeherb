@@ -219,8 +219,8 @@ textarea{min-height:70px;resize:vertical}
 <script>
 const APP = {
   name: "Safe-HERB Stroke",
-  version: "3.0",
-  kb: "23 ธันวาคม 2569",
+  version: "3.1",
+  kb: "23 ธันวาคม 2569 (ปรับระบบชื่อสมุนไพร)",
   dev: "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ",
   org: "สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
   proj: "โครงการวิชาการรับใช้สังคม Safe-HERB Stroke",
@@ -277,36 +277,83 @@ const DGROUPS={anti:"ยาต้านเกล็ดเลือด",coag:"ย
 
 // k: h=สมุนไพร/ยาแผนไทย  f=ผลไม้และอาหาร  r=ตำรับที่ รพ.สต. จ่ายได้  x=ต้องระวังเป็นพิเศษ
 const HERBS = [
- {id:"ginkgo",th:"แปะก๊วย",alt:["ginkgo"],k:"h",use:"บำรุงสมอง ความจำ",risk:"ทำให้เกล็ดเลือดจับตัวน้อยลง",form:"แคปซูล สารสกัด"},
- {id:"dansen",th:"แดนเซิน (Dan Shen)",alt:["dan shen","salvia","ตานเซิน"],k:"h",use:"บำรุงหัวใจ (ยาจีน)",risk:"รบกวนการกำจัดยาที่ตับ",form:"ยาจีน ยาต้ม"},
- {id:"garlic",th:"กระเทียม",alt:["garlic"],k:"h",use:"ลดไขมัน ลดความดัน",risk:"ขนาดสูงทำให้เลือดแข็งตัวช้าลง กินเป็นอาหารไม่เป็นไร",form:"แคปซูล สารสกัด"},
- {id:"ginger",th:"ขิง",alt:["ginger"],k:"h",use:"แก้ท้องอืด คลื่นไส้",risk:"ขนาดสูงลดการจับตัวของเกล็ดเลือด",form:"น้ำขิงเข้มข้น แคปซูล"},
- {id:"ginseng",th:"โสม",alt:["ginseng"],k:"h",use:"บำรุงร่างกาย",risk:"รบกวนวาร์ฟาริน และลดน้ำตาล",form:"แคปซูล ชา"},
- {id:"turmeric",th:"ขมิ้นชัน",alt:["turmeric","ขมิ้น"],k:"h",use:"แก้ท้องอืด แผลในกระเพาะ",risk:"ขนาดสูงต้านเกล็ดเลือดและรบกวนเอนไซม์ตับ",form:"แคปซูล"},
- {id:"andro",th:"ฟ้าทะลายโจร",alt:["andrographis"],k:"h",use:"แก้หวัด เจ็บคอ",risk:"เสริมฤทธิ์ยาลดความดัน",form:"แคปซูล ยาลูกกลอน"},
- {id:"pepper",th:"พริกไทย / ดีปลี",alt:["piper","สหัสธารา","ธรณีสัณฑะฆาต","ดีปลี","เบญจกูล"],k:"h",use:"เครื่องเทศ และตัวยาในตำรับแผนไทย",risk:"piperine ยับยั้ง CYP3A4 CYP2C9 และ P-glycoprotein",form:"อยู่ในตำรับยาแผนไทยหลายตำรับ"},
- {id:"plumbago",th:"เจตมูลเพลิงแดง",alt:["เบญจกูล","plumbago"],k:"h",use:"บำรุงธาตุ",risk:"ยับยั้งเอนไซม์ตับ",form:"ในตำรับเบญจกูล"},
- {id:"triphala",th:"ตรีผลา",alt:["triphala","สมอ","มะขามป้อม"],k:"h",use:"แก้ไอ ขับเสมหะ",risk:"ทำให้ท้องเสียในผู้ที่ท้องเสียง่าย",form:"ชา แคปซูล"},
- {id:"roselle",th:"กระเจี๊ยบแดง",alt:["roselle"],k:"h",use:"ลดความดัน ขับปัสสาวะ",risk:"เสริมฤทธิ์ยาลดความดันและยาขับปัสสาวะ",form:"น้ำกระเจี๊ยบ ชา"},
- {id:"derris",th:"เถาวัลย์เปรียง",alt:["derris"],k:"h",use:"แก้ปวดเมื่อย",risk:"ระคายกระเพาะ เสริมฤทธิ์ยาแก้ปวด",form:"แคปซูล"},
- {id:"cannabis",th:"กัญชา",alt:["cannabis","น้ำมันกัญชา"],k:"h",use:"นอนหลับ เจริญอาหาร",risk:"ยับยั้ง CYP2C9 และ CYP3A4 · ห้ามใช้ร่วมกับวาร์ฟาริน",form:"น้ำมันหยดใต้ลิ้น ตำรับยาแผนไทย"},
- {id:"senna",th:"ชุมเห็ดเทศ / มะขามแขก",alt:["senna","ยาระบาย","โกฐน้ำเต้า","rheum"],k:"h",use:"ยาระบาย แก้ท้องผูก",risk:"ใช้นานทำให้เสียโพแทสเซียม",form:"ชาชง แคปซูล"},
- {id:"camphor",th:"การบูร",alt:["camphor","ยาหอม"],k:"h",use:"แก้ลม อยู่ในตำรับยาหอม",risk:"สะสมในผู้ป่วยตับหรือไตบกพร่อง",form:"ในตำรับยาหอมและยาแก้ลม"},
- {id:"licorice",th:"ชะเอมเทศ",alt:["licorice","อำมฤควาที"],k:"h",use:"แก้ไอ ขับเสมหะ",risk:"คั่งโซเดียม เสียโพแทสเซียม ความดันสูงขึ้น",form:"ในตำรับยาแก้ไอ"},
- {id:"ryr",th:"ข้าวยีสต์แดง",alt:["red yeast rice","ข้าวแดง"],k:"h",use:"ลดไขมัน",risk:"มี monacolin K ซึ่งเป็นสารเดียวกับ lovastatin",form:"แคปซูล อาหารเสริม"},
- {id:"schisa",th:"Schisandra (อู่เว่ยจื่อ)",alt:["schisandra","五味子","wu wei zi"],k:"h",use:"บำรุงร่างกาย (ยาจีน)",risk:"ยับยั้ง CYP3A4 และ P-glycoprotein",form:"ยาจีน"},
- {id:"sjw",th:"เซนต์จอห์นเวิร์ต",alt:["st john"],k:"h",use:"คลายเครียด",risk:"เร่งการทำลายยา ทำให้ยาได้ผลน้อยลง",form:"แคปซูลนำเข้า"},
- {id:"bittermelon",th:"มะระขี้นก",alt:["bitter melon"],k:"h",use:"ลดน้ำตาล",risk:"เสริมฤทธิ์ยาเบาหวาน",form:"แคปซูล ชา ผักสด"},
- {id:"krachaidam",th:"กระชายดำ",alt:["kaempferia","กระชายดํา"],k:"h",use:"บำรุงกำลัง",risk:"ยับยั้ง CYP3A และ P-glycoprotein",form:"แคปซูล ยาดองเหล้า"},
- {id:"pomelo",th:"ส้มโอ / เกรปฟรุต",alt:["grapefruit"],k:"f",use:"ผลไม้",risk:"ยับยั้ง CYP3A4 และ P-gp ทำให้ระดับยาสูงขึ้น",form:"ผลสด น้ำคั้น"},
- {id:"pomegranate",th:"ทับทิม",alt:["pomegranate"],k:"f",use:"ผลไม้ น้ำผลไม้",risk:"รบกวนการกำจัดยาที่ตับ",form:"น้ำทับทิม"},
- {id:"cranberry",th:"แครนเบอร์รี",alt:["cranberry"],k:"f",use:"ป้องกันทางเดินปัสสาวะอักเสบ",risk:"รบกวนวาร์ฟาริน",form:"น้ำผลไม้ แคปซูล"},
- {id:"starfruit",th:"มะเฟือง",alt:["star fruit"],k:"f",use:"ผลไม้",risk:"อันตรายในผู้ป่วยไตเสื่อม",form:"ผลสด น้ำคั้น"},
- {id:"durian",th:"ทุเรียน",alt:["durian"],k:"f",use:"ผลไม้",risk:"น้ำตาลและโพแทสเซียมสูง",form:"ผลสด"},
- {id:"highk",th:"ผลไม้โพแทสเซียมสูง",alt:["กล้วย","ส้ม","แคนตาลูป","ผลไม้แห้ง"],k:"f",use:"ผลไม้",risk:"โพแทสเซียมสูง ระวังร่วมกับยาขับปัสสาวะบางชนิด",form:"ผลสด ผลไม้แห้ง"},
- {id:"greens",th:"ผักใบเขียว / อะโวคาโด",alt:["วิตามินเค","คะน้า","ผักโขม","บรอกโคลี"],k:"f",use:"ผัก",risk:"วิตามินเคสูง สำคัญคือกินให้สม่ำเสมอ ไม่ใช่งด",form:"ผักสด"},
- {id:"unknown",th:"ยาลูกกลอน / ยาดองเหล้า ไม่ทราบส่วนประกอบ",alt:["ไม่มีเลขทะเบียน","ยาชุด"],k:"x",use:"สารพัดสรรพคุณตามที่อ้าง",risk:"ไม่ทราบส่วนประกอบ เคยพบผสมสเตียรอยด์หรือ NSAIDs",form:"ลูกกลอน ยาชุด ยาดอง"}
+ {id:"ginkgo", k:"h", th:"แปะก๊วย", syn:["ใบแปะก๊วย"], en:"Ginkgo", sci:"Ginkgo biloba L. วงศ์ Ginkgoaceae",
+  use:"บำรุงสมอง ความจำ", form:"แคปซูล สารสกัด", risk:"ทำให้เกล็ดเลือดจับตัวน้อยลง"},
+ {id:"dansen", k:"h", th:"แดนเซิน", syn:["ตานเซิน","โสมจีนแดง"], en:"Danshen, Red sage", sci:"Salvia miltiorrhiza Bunge วงศ์ Lamiaceae",
+  use:"บำรุงหัวใจและการไหลเวียนเลือด ตามการแพทย์แผนจีน", form:"ยาต้ม แคปซูล", risk:"รบกวนการกำจัดยาที่ตับ"},
+ {id:"garlic", k:"h", th:"กระเทียม", syn:["หอมเทียม"], en:"Garlic", sci:"Allium sativum L. วงศ์ Amaryllidaceae",
+  use:"ลดไขมัน ลดความดัน แก้หวัด", form:"หัวสด แคปซูลสกัด", risk:"ขนาดสูงทำให้เลือดแข็งตัวช้าลง กินเป็นอาหารไม่เป็นไร"},
+ {id:"ginger", k:"h", th:"ขิง", syn:["ขิงแกลง","ขิงแดง"], en:"Ginger", sci:"Zingiber officinale Roscoe วงศ์ Zingiberaceae",
+  use:"แก้ท้องอืด คลื่นไส้ แก้หวัด", form:"เหง้าสด ชาชง แคปซูล", risk:"ขนาดสูงลดการจับตัวของเกล็ดเลือด"},
+ {id:"ginseng", k:"h", th:"โสม", syn:["โสมเกาหลี","โสมคน"], en:"Ginseng", sci:"Panax ginseng C.A.Mey. วงศ์ Araliaceae",
+  use:"บำรุงกำลัง ลดความอ่อนเพลีย", form:"แคปซูล ชาชง เครื่องดื่ม", risk:"รบกวนวาร์ฟาริน และลดน้ำตาลในเลือด"},
+ {id:"turmeric", k:"h", th:"ขมิ้นชัน", syn:["ขมิ้น","ขมิ้นแกง"], en:"Turmeric", sci:"Curcuma longa L. วงศ์ Zingiberaceae",
+  use:"แก้ท้องอืด แผลในกระเพาะ ทาแผล", form:"ผงเหง้าแห้ง แคปซูล", risk:"ขนาดสูงต้านเกล็ดเลือดและรบกวนเอนไซม์ตับ"},
+ {id:"andro", k:"h", th:"ฟ้าทะลายโจร", syn:["น้ำลายพังพอน","ฟ้าสาง"], en:"Andrographis, Green chiretta", sci:"Andrographis paniculata (Burm.f.) Wall. ex Nees วงศ์ Acanthaceae",
+  use:"แก้หวัด เจ็บคอ ท้องเสีย", form:"แคปซูล ยาเม็ด", risk:"เสริมฤทธิ์ยาลดความดันและยาลดน้ำตาล"},
+ {id:"pepper", k:"h", th:"พริกไทย", syn:["พริกไทยดำ","พริกไทยล่อน"], en:"Black pepper", sci:"Piper nigrum L. วงศ์ Piperaceae",
+  use:"ขับลม แก้ท้องอืด เป็นเครื่องเทศ", form:"ผลป่น เครื่องเทศ ส่วนผสมในตำรับยาแผนไทย",
+  risk:"สาร piperine ยับยั้ง CYP3A4 CYP2C9 และ P-glycoprotein"},
+ {id:"dipli", k:"h", th:"ดีปลี", syn:["ประดงข้อ","ปานนุ"], en:"Long pepper, Javanese long pepper", sci:"Piper retrofractum Vahl วงศ์ Piperaceae",
+  use:"ขับลม แก้ท้องอืด เป็นตัวยาหลักในตำรับเบญจกูล", form:"ผลแก่แห้ง ส่วนผสมในตำรับยาแผนไทย",
+  risk:"มี piperine เช่นเดียวกับพริกไทย จึงรบกวนการกำจัดยาที่ตับ"},
+ {id:"plumbago", k:"h", th:"เจตมูลเพลิงแดง", syn:["ปิดปิวแดง","ไฟใต้ดิน"], en:"Rosy-flowered leadwort", sci:"Plumbago indica L. วงศ์ Plumbaginaceae",
+  use:"ขับลม บำรุงธาตุ เป็นตัวยาในตำรับเบญจกูล", form:"รากแห้ง ส่วนผสมในตำรับยาแผนไทย", risk:"สาร plumbagin ยับยั้งเอนไซม์ตับ"},
+ {id:"triphala", k:"h", th:"ตรีผลา", syn:["สมอไทย สมอพิเภก มะขามป้อม"], en:"Triphala", sci:"ตำรับผสมของ Terminalia chebula Retz., Terminalia bellirica (Gaertn.) Roxb. และ Phyllanthus emblica L.",
+  use:"ปรับธาตุ ระบายอ่อน ๆ แก้ไอ", form:"ชาชง แคปซูล ตำรับยาแผนไทย", risk:"ยับยั้งเอนไซม์ตับหลายชนิด และทำให้ท้องเสียในผู้ที่ท้องเสียง่าย"},
+ {id:"roselle", k:"h", th:"กระเจี๊ยบแดง", syn:["ส้มเก็ง","ส้มพอเหมาะ"], en:"Roselle", sci:"Hibiscus sabdariffa L. วงศ์ Malvaceae",
+  use:"ลดความดัน ขับปัสสาวะ", form:"กลีบเลี้ยงแห้ง ชาชง น้ำกระเจี๊ยบ", risk:"เสริมฤทธิ์ยาลดความดันและยาขับปัสสาวะ"},
+ {id:"derris", k:"h", th:"เถาวัลย์เปรียง", syn:["เครือเขาหนัง","พานไสน"], en:"Jewel vine", sci:"Derris scandens (Roxb.) Benth. วงศ์ Fabaceae",
+  use:"แก้ปวดเมื่อย แก้อักเสบ", form:"แคปซูล ยาต้ม", risk:"ออกฤทธิ์คล้ายยาแก้อักเสบ จึงระคายกระเพาะและกระทบไต"},
+ {id:"cannabis", k:"h", th:"กัญชา", syn:["ปุ๊น","ยาน้ำมันกัญชา"], en:"Cannabis, Marijuana", sci:"Cannabis sativa L. วงศ์ Cannabaceae",
+  use:"ลดปวด ช่วยให้นอนหลับ เจริญอาหาร", form:"น้ำมันหยดใต้ลิ้น ตำรับยาแผนไทยที่มีกัญชา",
+  risk:"สาร THC และ CBD ยับยั้ง CYP2C9 และ CYP3A4 และกดระบบประสาท"},
+ {id:"senna_alata", k:"h", th:"ชุมเห็ดเทศ", syn:["ขี้คาก","ลับมืนหลวง","หมากกะลิงเทศ"], en:"Ringworm bush, Candle bush", sci:"Senna alata (L.) Roxb. วงศ์ Fabaceae (ชื่อพ้อง Cassia alata L.)",
+  use:"ยาระบาย แก้ท้องผูก และทาแก้กลากเกลื้อน", form:"ใบและดอกตากแห้ง ชาชง ตำรับยาชุมเห็ดเทศ",
+  risk:"ยาระบายกลุ่มแอนทราควิโนน ใช้นานทำให้เสียโพแทสเซียมและลำไส้ชินยา"},
+ {id:"senna_alex", k:"h", th:"มะขามแขก", syn:["ขี้เหล็กเทศ"], en:"Senna, Alexandrian senna", sci:"Senna alexandrina Mill. วงศ์ Fabaceae (ชื่อพ้อง Cassia angustifolia Vahl, Cassia senna L.)",
+  use:"ยาระบาย แก้ท้องผูก", form:"ใบและฝักแห้ง ชาชง ยาเม็ด",
+  risk:"ยาระบายกลุ่มแอนทราควิโนน ใช้นานทำให้เสียโพแทสเซียมและวิตามินเค"},
+ {id:"rheum", k:"h", th:"โกฐน้ำเต้า", syn:["ต้าหวง","ตั่วอึ้ง"], en:"Rhubarb, Chinese rhubarb", sci:"Rheum palmatum L., R. tanguticum Maxim. ex Balf. หรือ R. officinale Baill. วงศ์ Polygonaceae",
+  use:"ยาระบาย เป็นตัวยาในพิกัดโกฐ", form:"เหง้าและรากแห้ง ส่วนผสมในตำรับยาแผนไทยและยาจีน",
+  risk:"เป็นยาระบายกลุ่มแอนทราควิโนนเช่นเดียวกับมะขามแขก ตำรับมาตรฐานกำหนดให้มี sennoside A ไม่น้อยกว่าร้อยละ 0.25"},
+ {id:"camphor", k:"h", th:"การบูร", syn:["อบเชยญวน","พรมเส็ง"], en:"Camphor", sci:"Cinnamomum camphora (L.) J.Presl วงศ์ Lauraceae",
+  use:"ขับลม บำรุงหัวใจ เป็นตัวยาในตำรับยาหอม", form:"ผลึกการบูร ส่วนผสมในตำรับยาแผนไทย",
+  risk:"สะสมในผู้ป่วยตับหรือไตบกพร่อง โดยเฉพาะเมื่อใช้หลายตำรับที่มีการบูรพร้อมกัน"},
+ {id:"licorice", k:"h", th:"ชะเอมเทศ", syn:["ชะเอมจีน","กำเช่า"], en:"Liquorice", sci:"Glycyrrhiza glabra L. วงศ์ Fabaceae",
+  use:"แก้ไอ ขับเสมหะ ปรุงรสในตำรับยา", form:"รากแห้ง ชาชง ตำรับยาแก้ไอ ลูกอม",
+  risk:"ทำให้ร่างกายคั่งโซเดียมและขับโพแทสเซียมออก ความดันจึงสูงขึ้น"},
+ {id:"ryr", k:"h", th:"ข้าวยีสต์แดง", syn:["ข้าวแดง","อังคัก"], en:"Red yeast rice", sci:"ข้าวที่หมักด้วยรา Monascus purpureus Went",
+  use:"ลดไขมันในเลือด", form:"แคปซูล ผง", risk:"มี monacolin K ซึ่งเป็นสารเดียวกับยา lovastatin เท่ากับได้ยาซ้ำสองเท่า"},
+ {id:"schisa", k:"h", th:"อู่เว่ยจื่อ", syn:["โกฐพุงปลาจีน","ห้ารส"], en:"Schisandra, Magnolia berry", sci:"Schisandra chinensis (Turcz.) Baill. วงศ์ Schisandraceae",
+  use:"บำรุงร่างกาย ตามการแพทย์แผนจีน", form:"ผลแห้ง ชาชง แคปซูล", risk:"ยับยั้ง CYP3A4 และ P-glycoprotein อย่างมีนัยสำคัญ"},
+ {id:"sjw", k:"h", th:"เซนต์จอห์นเวิร์ต", syn:[], en:"St John's wort", sci:"Hypericum perforatum L. วงศ์ Hypericaceae",
+  use:"คลายเครียด บรรเทาอาการซึมเศร้า", form:"แคปซูล สารสกัด", risk:"เร่งการทำลายยาที่ตับ ทำให้ยาหลายชนิดได้ผลน้อยลง"},
+ {id:"bittermelon", k:"h", th:"มะระขี้นก", syn:["ผักไห่","มะไห่","สุพะซู"], en:"Bitter melon, Bitter gourd", sci:"Momordica charantia L. วงศ์ Cucurbitaceae",
+  use:"ลดน้ำตาลในเลือด เจริญอาหาร", form:"ผลสด น้ำคั้น แคปซูล", risk:"เสริมฤทธิ์ยาเบาหวาน ทำให้น้ำตาลต่ำเกินไป"},
+ {id:"krachaidam", k:"h", th:"กระชายดำ", syn:["ว่านกั้นบัง","ว่านจังงัง","ขิงทราย"], en:"Black ginger, Thai black ginger", sci:"Kaempferia parviflora Wall. ex Baker วงศ์ Zingiberaceae",
+  use:"บำรุงกำลัง เพิ่มสมรรถภาพ", form:"แคปซูล ยาดองเหล้า ชาชง", risk:"ยับยั้ง CYP3A และ P-glycoprotein ทำให้ยาค้างในเลือดสูง"},
+ {id:"pomelo", k:"f", th:"ส้มโอ", syn:["มะโอ","สังอู"], en:"Pomelo", sci:"Citrus maxima (Burm.) Merr. วงศ์ Rutaceae",
+  use:"ผลไม้รับประทานสด", form:"ผลสด น้ำคั้น", risk:"บางพันธุ์ยับยั้ง CYP3A4 ที่ลำไส้เช่นเดียวกับเกรปฟรุต"},
+ {id:"grapefruit", k:"f", th:"เกรปฟรุต", syn:["ส้มโอฝรั่ง"], en:"Grapefruit", sci:"Citrus × paradisi Macfad. วงศ์ Rutaceae",
+  use:"ผลไม้และน้ำผลไม้", form:"ผลสด น้ำคั้น", risk:"ยับยั้ง CYP3A4 ที่ลำไส้แบบคงอยู่หลายวัน ทำให้ระดับยาสูงขึ้นหลายเท่า"},
+ {id:"pomegranate", k:"f", th:"ทับทิม", syn:["พิลา","หมากจัง"], en:"Pomegranate", sci:"Punica granatum L. วงศ์ Lythraceae",
+  use:"ผลไม้ น้ำผลไม้ บำรุงร่างกาย", form:"ผลสด น้ำคั้น", risk:"อาจรบกวนการกำจัดยาที่ตับ"},
+ {id:"cranberry", k:"f", th:"แครนเบอร์รี", syn:[], en:"Cranberry", sci:"Vaccinium macrocarpon Aiton วงศ์ Ericaceae",
+  use:"น้ำผลไม้ ดูแลทางเดินปัสสาวะ", form:"น้ำผลไม้ แคปซูล", risk:"อาจรบกวนวาร์ฟาริน มีรายงานค่าการแข็งตัวของเลือดสูง"},
+ {id:"starfruit", k:"f", th:"มะเฟือง", syn:["เฟือง","สะบือ"], en:"Star fruit, Carambola", sci:"Averrhoa carambola L. วงศ์ Oxalidaceae",
+  use:"ผลไม้รับประทานสด", form:"ผลสด น้ำคั้น", risk:"มีสารพิษต่อระบบประสาทซึ่งผู้ป่วยไตเสื่อมขับออกไม่ได้ อันตรายมาก"},
+ {id:"durian", k:"f", th:"ทุเรียน", syn:["เรียน","หมากเรียน"], en:"Durian", sci:"Durio zibethinus L. วงศ์ Malvaceae",
+  use:"ผลไม้รับประทานสด", form:"เนื้อผลสด", risk:"น้ำตาลและโพแทสเซียมสูงมาก"},
+ {id:"highk", k:"f", th:"ผลไม้โพแทสเซียมสูง", syn:["กล้วย","ส้ม","แคนตาลูป","ผลไม้แห้ง"], en:"High-potassium fruits", sci:"— เป็นกลุ่มอาหาร ไม่ใช่พืชชนิดเดียว",
+  use:"ผลไม้รับประทานสด", form:"ผลสด ผลไม้แห้ง น้ำผลไม้", risk:"โพแทสเซียมสูง ระวังร่วมกับยาที่ทำให้ร่างกายเก็บโพแทสเซียม"},
+ {id:"greens", k:"f", th:"ผักใบเขียวและอะโวคาโด", syn:["คะน้า","ผักโขม","บรอกโคลี","อะโวคาโด"], en:"Leafy greens and avocado", sci:"— เป็นกลุ่มอาหาร ไม่ใช่พืชชนิดเดียว",
+  use:"ผักและผลไม้ในมื้ออาหาร", form:"ผักสด ผักลวก", risk:"วิตามินเคสูง สำคัญคือกินให้สม่ำเสมอ ไม่ใช่งด"},
+ {id:"unknown", k:"x", th:"ยาลูกกลอน ยาชุด ยาดองเหล้า ที่ไม่ทราบส่วนประกอบ", syn:["ยาสมุนไพรไม่มีเลขทะเบียน"], en:"Unregistered herbal preparations", sci:"— ไม่ทราบส่วนประกอบ",
+  use:"ชาวบ้านใช้แก้ปวดเมื่อย บำรุงกำลัง", form:"ลูกกลอน ยาชุด ยาดองเหล้า",
+  risk:"ไม่ทราบส่วนประกอบ เคยตรวจพบสเตียรอยด์หรือยาแก้ปวดกลุ่ม NSAIDs ปลอมปน"}
 ];
+
 
 // ตำรับตามแนวทางการรักษาอาการเจ็บป่วยด้วยยาสมุนไพรในระบบบริการปฐมภูมิ ฉบับ พ.ศ. 2568
 // หมวดกลุ่มผู้ป่วยระยะกลางและโรคหลอดเลือดสมอง (หน้า 93-106) และภาคผนวก
@@ -339,12 +386,12 @@ const FORMULAS = [
   dose:"ครั้งละ 500 มิลลิกรัม – 1 กรัม วันละ 1 ครั้ง ก่อนอาหารเช้าหรือก่อนนอน",
   no_use:"หญิงตั้งครรภ์ ผู้ที่มีไข้ และเด็ก",
   caution:["ควรระวังการรับประทานร่วมกับ anticoagulants และ antiplatelets","ระวังการใช้ต่อเนื่องในผู้ป่วยตับหรือไตบกพร่อง เพราะอาจสะสมการบูร","ระวังการใช้ร่วมกับ phenytoin, propranolol, theophylline และ rifampicin เนื่องจากตำรับนี้มีพริกไทยในปริมาณสูง","ระวังการใช้ในผู้สูงอายุ"],
-  ae:"—", flagAC:true, flagPepper:true, herbs:["pepper","camphor","senna"]},
+  ae:"—", flagAC:true, flagPepper:true, herbs:["pepper","camphor"]},
  {id:"f_chum",no:6,th:"ยาชุมเห็ดเทศ",cond:null, ind:"บรรเทาอาการท้องผูก",
   dose:"ชนิดชง ครั้งละ 3–6 กรัม แช่น้ำร้อน 120–200 มล. นาน 10 นาที วันละ 1 ครั้ง ก่อนนอน",
   no_use:"ผู้ป่วยที่มีภาวะทางเดินอาหารอุดตัน หรือปวดท้องโดยไม่ทราบสาเหตุ",
   caution:["ระวังการใช้ในเด็กอายุต่ำกว่า 12 ปี หรือผู้ป่วย inflammatory bowel disease","การรับประทานขนาดสูงอาจทำให้เกิดไตอักเสบ","ไม่ควรใช้ติดต่อกันนาน เพราะทำให้ท้องเสีย สูญเสียน้ำและเกลือแร่มากเกินไป โดยเฉพาะโพแทสเซียม และทำให้ลำไส้ใหญ่ชินต่อยา","ระวังการใช้ในหญิงตั้งครรภ์และหญิงให้นมบุตร"],
-  ae:"ปวดมวนท้อง จากการบีบตัวของลำไส้ใหญ่", flagAC:false, flagPepper:false, herbs:["senna"]},
+  ae:"ปวดมวนท้อง จากการบีบตัวของลำไส้ใหญ่", flagAC:false, flagPepper:false, herbs:["senna_alata"]},
  {id:"f_sahas",no:7,th:"ยาสหัศธารา",cond:"แพทย์แผนไทย แพทย์แผนไทยประยุกต์ หรือผู้ประกอบวิชาชีพเวชกรรมที่ผู้อำนวยการหรือหัวหน้าสถานพยาบาลมอบหมาย",
   ind:"ขับลมในเส้น แก้โรคลมกองหยาบ",
   dose:"ครั้งละ 1–1.5 กรัม วันละ 3 ครั้ง หลังอาหาร เช้า กลางวัน เย็น",
@@ -355,7 +402,7 @@ const FORMULAS = [
   dose:"ชนิดชง ครั้งละ 1.5–2 กรัม วันละ 3 ครั้ง หลังอาหาร · ชนิดผง แคปซูล เม็ด ลูกกลอน ครั้งละ 800 มก. – 1 กรัม วันละ 3 ครั้ง",
   no_use:"หญิงตั้งครรภ์ ผู้ที่มีไข้ และเด็กเล็ก",
   caution:["ระวังในผู้ที่ร้อนในง่าย และการใช้ในฤดูร้อน เพราะอาจทำให้ธาตุไฟกำเริบ","ไม่ควรรับประทานติดต่อกันนานเกิน 7 วัน"],
-  ae:"—", flagAC:false, flagPepper:false, herbs:["pepper","plumbago"]},
+  ae:"—", flagAC:false, flagPepper:false, herbs:["dipli","plumbago","ginger"]},
  {id:"f_trip",no:9,th:"ยาตรีผลา",cond:null, ind:"บรรเทาอาการไอ ขับเสมหะ",
   dose:"ชนิดชง ครั้งละ 1–2 กรัม ชงน้ำร้อน 120–200 มล. ทิ้งไว้ 3–5 นาที เมื่อมีอาการไอ ทุก 4 ชั่วโมง · ชนิดแคปซูล เม็ด ลูกกลอน ครั้งละ 300–600 มก. วันละ 3–4 ครั้ง",
   no_use:"—",
@@ -438,6 +485,53 @@ const QUIZ = [
 ];
 
 const RULES = [
+ // === ยาระบายกลุ่มแอนทราควิโนน แยกเป็นรายชนิดตามชื่อวิทยาศาสตร์ ===
+ {h:"senna_alata", d:["warfarin"], sev:3,
+  m:"ชุมเห็ดเทศเป็นยาระบายกลุ่มแอนทราควิโนน ถ่ายบ่อยทำให้เสียวิตามินเค ซึ่งเป็นตัวคุมฤทธิ์วาร์ฟาริน",
+  c:"ค่าการแข็งตัวของเลือดพุ่งสูง มีรายงานสูงมากจนเลือดออก",
+  w:["ถ่ายเหลวหลายวัน","เลือดออกผิดปกติ"],
+  r:["Wang 2011"]},
+ {h:"senna_alex", d:["warfarin"], sev:3,
+  m:"มะขามแขกเป็นยาระบายกลุ่มแอนทราควิโนน ถ่ายบ่อยทำให้เสียวิตามินเค ซึ่งเป็นตัวคุมฤทธิ์วาร์ฟาริน",
+  c:"ค่าการแข็งตัวของเลือดพุ่งสูง มีรายงานสูงมากจนเลือดออก",
+  w:["ถ่ายเหลวหลายวัน","เลือดออกผิดปกติ"],
+  r:["Wang 2011"]},
+ {h:"rheum", d:["warfarin"], sev:3,
+  m:"โกฐน้ำเต้ามี sennoside เช่นเดียวกับมะขามแขก ถ่ายบ่อยทำให้เสียวิตามินเคซึ่งเป็นตัวคุมฤทธิ์วาร์ฟาริน",
+  c:"ค่าการแข็งตัวของเลือดพุ่งสูง",
+  w:["ถ่ายเหลวหลายวัน","เลือดออกผิดปกติ"],
+  r:["ตำรับมาตรฐานยาสมุนไพรไทย โกฐน้ำเต้า","Wang 2011"]},
+ {h:"senna_alata", d:["digoxin","diuretic"], sev:3,
+  m:"ถ่ายบ่อยทำให้เสียโพแทสเซียม ซึ่งทำให้ยาหัวใจเป็นพิษง่ายขึ้น",
+  c:"หัวใจเต้นผิดจังหวะ คลื่นไส้ ตาพร่า",
+  w:["ใจสั่น ชีพจรเต้นผิดจังหวะ","คลื่นไส้ เบื่ออาหาร","ตาพร่า เห็นสีเพี้ยน"],
+  r:["Wang 2011"]},
+ {h:"senna_alex", d:["digoxin","diuretic"], sev:3,
+  m:"ถ่ายบ่อยทำให้เสียโพแทสเซียม ซึ่งทำให้ยาหัวใจเป็นพิษง่ายขึ้น",
+  c:"หัวใจเต้นผิดจังหวะ คลื่นไส้ ตาพร่า",
+  w:["ใจสั่น ชีพจรเต้นผิดจังหวะ","คลื่นไส้ เบื่ออาหาร","ตาพร่า เห็นสีเพี้ยน"],
+  r:["Wang 2011"]},
+ {h:"rheum", d:["digoxin","diuretic"], sev:3,
+  m:"ถ่ายบ่อยทำให้เสียโพแทสเซียม ซึ่งทำให้ยาหัวใจเป็นพิษง่ายขึ้น",
+  c:"หัวใจเต้นผิดจังหวะ คลื่นไส้ ตาพร่า",
+  w:["ใจสั่น ชีพจรเต้นผิดจังหวะ","คลื่นไส้ เบื่ออาหาร","ตาพร่า เห็นสีเพี้ยน"],
+  r:["ตำรับมาตรฐานยาสมุนไพรไทย โกฐน้ำเต้า"]},
+
+ // === ดีปลี ใช้หลักฐาน piperine ชุดเดียวกับพริกไทย แต่แยกชนิดกัน ===
+ {h:"dipli", d:["phenytoin","propranolol","theo","rifam","statin","warfarin","doac"], sev:3,
+  m:"ดีปลีมีสาร piperine เช่นเดียวกับพริกไทย ซึ่งยับยั้ง CYP3A4 CYP2C9 และ P-glycoprotein",
+  c:"ระดับยาในเลือดสูงขึ้น เสี่ยงต่อผลข้างเคียงและการเลือดออก",
+  w:["ง่วงซึมผิดปกติ","เลือดออกผิดปกติ","ใจสั่น"],
+  r:["Bhardwaj 2002","Volak 2013"],
+  n:"ดีปลีเป็นตัวยาหลักในตำรับเบญจกูล จึงควรถามถึงตำรับนี้ด้วย"},
+
+ // === เกรปฟรุต แยกจากส้มโอ เพราะคนละชนิดและฤทธิ์ไม่เท่ากัน ===
+ {h:"grapefruit", d:["statin","ccb","doac"], sev:3,
+  m:"เกรปฟรุตปิดการทำงานของ CYP3A4 ที่ผนังลำไส้แบบคงอยู่หลายวัน ยาจึงถูกดูดซึมมากเกิน",
+  c:"ระดับยาสูงขึ้นหลายเท่า เสี่ยงกล้ามเนื้ออักเสบและเลือดออก",
+  w:["ปวดกล้ามเนื้อมาก","ปัสสาวะสีเข้ม","เลือดออกผิดปกติ","หน้ามืด"],
+  r:["Bailey 2013"],
+  n:"เว้นระยะห่างจากมื้อยาไม่ช่วย เพราะฤทธิ์อยู่นานหลายวัน"},
 
  // === กฎเพิ่มสำหรับตำรับที่เหลือ อิงคำเตือนในแนวทางเวชปฏิบัติปฐมภูมิ พ.ศ. 2568 ===
  {h:"f_thip", d:["warfarin","doac","aspirin","clopi","tica"], sev:3,
@@ -656,16 +750,6 @@ const RULES = [
   w:["ง่วงจนปลุกยาก","เดินเซ หกล้ม"],
   r:["Damkier 2019"]},
 
- {h:"senna", d:["warfarin"], sev:3,
-  m:"ถ่ายบ่อยทำให้เสียวิตามินเค ซึ่งเป็นตัวคุมฤทธิ์วาร์ฟาริน",
-  c:"ค่าการแข็งตัวของเลือดพุ่งสูง มีรายงานสูงมากจนเลือดออก",
-  w:["ถ่ายเหลวหลายวัน","เลือดออกผิดปกติ"],
-  r:["Wang 2011"]},
- {h:"senna", d:["digoxin","diuretic"], sev:3,
-  m:"ถ่ายบ่อยทำให้เสียโพแทสเซียม ซึ่งทำให้ยาหัวใจเป็นพิษง่ายขึ้น",
-  c:"หัวใจเต้นผิดจังหวะ คลื่นไส้ ตาพร่า",
-  w:["ใจสั่น ชีพจรเต้นผิดจังหวะ","คลื่นไส้ เบื่ออาหาร","ตาพร่า เห็นสีเพี้ยน"],
-  r:["Wang 2011"]},
 
  {h:"camphor", d:[], sev:2, any:true,
   m:"การบูรสะสมในตับและไตเมื่อกินต่อเนื่อง",
@@ -1243,7 +1327,7 @@ function exportCSV(){
 /* ---------- 2 ค้นหา ---------- */
 function allItems(){
  var a=[];
- HERBS.forEach(function(h){a.push({kind:"h",id:h.id,th:h.th,alt:h.alt||[],sub:h.k==="f"?"ผลไม้และอาหาร":(h.k==="x"?"ต้องระวังเป็นพิเศษ":"สมุนไพรและยาแผนไทย")})});
+ HERBS.forEach(function(h){a.push({kind:"h",id:h.id,th:h.th,alt:(h.syn||[]).concat(h.en?[h.en]:[]),sci:h.sci||"",sub:h.k==="f"?"ผลไม้และอาหาร":(h.k==="x"?"ต้องระวังเป็นพิเศษ":"สมุนไพรและยาแผนไทย")})});
  FORMULAS.forEach(function(f){a.push({kind:"f",id:f.id,th:f.th,alt:[],sub:"ตำรับที่ รพ.สต. จ่ายได้"})});
  DRUGS.forEach(function(d){a.push({kind:"d",id:d.id,th:d.th,alt:[d.en],sub:DGROUPS[d.g]})});
  PHC.forEach(function(p){a.push({kind:"p",id:"phc"+p.no,th:p.n,alt:[],sub:"สมุนไพรสาธารณสุขมูลฐาน · "+p.sym})});
@@ -1252,7 +1336,7 @@ function allItems(){
 function viewSearch(){
  var items=allItems();
  var list=q?items.filter(function(x){
-  var s=(x.th+" "+(x.alt||[]).join(" ")+" "+x.sub).toLowerCase();
+  var s=(x.th+" "+(x.alt||[]).join(" ")+" "+(x.sci||"")+" "+x.sub).toLowerCase();
   return s.indexOf(q.toLowerCase())>=0}):items;
  var h='<div class="card"><h2>ค้นหา</h2><input type="search" id="q" placeholder="พิมพ์ชื่อยา สมุนไพร ตำรับ หรืออาการ" value="'+esc(q)+'">';
  h+='<p class="muted" style="margin:8px 0 0">พบ '+list.length+' รายการ จากทั้งหมด '+items.length+'</p></div>';
@@ -1263,6 +1347,9 @@ function viewSearch(){
  M.innerHTML=h;
  var el=$("#q"); if(el){el.oninput=function(){q=el.value;var pos=el.selectionStart;viewSearch();
   var n=$("#q"); if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}};}
+}
+function formulasWith(hid){
+ return FORMULAS.filter(function(f){return (f.herbs||[]).indexOf(hid)>=0});
 }
 function condsForFormula(f){
  var out=[];
@@ -1311,7 +1398,17 @@ function viewDetail(kind,id){
  } else if(kind==="h"){
   var x2=byId(HERBS,id);
   h+='<div class="card"><h2>'+esc(x2.th)+'</h2>';
-  if(x2.alt&&x2.alt.length)h+='<p class="muted">เรียกอีกชื่อว่า '+esc(x2.alt.join(", "))+'</p>';
+  h+='<div class="names">';
+  h+='<div class="nrow"><span class="nlab">ชื่อไทย</span><span class="nval">'+esc(x2.th)+'</span></div>';
+  h+='<div class="nrow"><span class="nlab">ชื่อพ้องไทย</span><span class="nval">'+((x2.syn&&x2.syn.length)?esc(x2.syn.join(" / ")):'<i class="muted">ไม่มีชื่อเรียกอื่น</i>')+'</span></div>';
+  h+='<div class="nrow"><span class="nlab">ชื่ออังกฤษ</span><span class="nval">'+(x2.en?esc(x2.en):'<i class="muted">—</i>')+'</span></div>';
+  h+='<div class="nrow"><span class="nlab">ชื่อวิทยาศาสตร์</span><span class="nval sci">'+(x2.sci?esc(x2.sci):'<i class="muted">—</i>')+'</span></div>';
+  h+='</div>';
+  var fw=formulasWith(id);
+  if(fw.length)h+='<div class="kv"><b>ตำรับยาแผนไทยที่มีสมุนไพรนี้เป็นส่วนประกอบ</b>'+
+    fw.map(function(f){return '<button class="pill lnk" data-open="f:'+f.id+'">'+esc(f.th)+'</button>'}).join(" ")+
+    '<div class="muted" style="margin-top:6px;font-size:12px">อ้างอิงส่วนประกอบจากคำเตือนของตำรับในแนวทางเวชปฏิบัติปฐมภูมิ พ.ศ. 2568 และองค์ประกอบมาตรฐานของตำรับ</div></div>';
+  else if(x2.k!=="f"&&x2.k!=="x")h+='<div class="kv"><b>ตำรับยาแผนไทยที่มีสมุนไพรนี้</b><i class="muted">ไม่พบในตำรับ 14 รายการที่ รพ.สต. จ่ายได้</i></div>';
   h+='<div class="kv"><b>ชาวบ้านใช้ทำอะไร</b>'+esc(x2.use||"-")+'</div>';
   h+='<div class="kv"><b>รูปแบบที่พบ</b>'+esc(x2.form||"-")+'</div>';
   h+='<div class="kv"><b>เรื่องที่ต้องระวัง</b>'+esc(x2.risk||"-")+'</div>';
