@@ -3,85 +3,235 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#1F4E79">
+<meta name="description" content="เครื่องมือคัดกรองอันตรกิริยาระหว่างยากับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง สำหรับ อสม. และเจ้าหน้าที่ รพ.สต. ใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Safe-HERB">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
 <title>Safe-HERB Stroke</title>
 <style>
-:root{--bg:#f4f6f8;--card:#fff;--ink:#1a1a1a;--mut:#667;--line:#dde3e8;--blue:#1F4E79;--blue2:#2E74B5;
---red:#c62828;--redbg:#fdecea;--yel:#e08a00;--yelbg:#fff8e1;--grn:#2e7d32;--grnbg:#e8f5e9;--gry:#546e7a;--grybg:#eceff1}
+:root{
+ --bg:#f2f5f8; --card:#fff; --ink:#15212b; --mut:#5f7183; --line:#e1e8ee; --line2:#cfdae4;
+ --blue:#1F4E79; --blue2:#2E74B5; --blue3:#eaf2fa;
+ --red:#c62828; --redbg:#fdeceb; --redln:#f1b7b3;
+ --yel:#b36b00; --yelbg:#fff6e3; --yelln:#f0d49a;
+ --grn:#2e7d32; --grnbg:#e9f6ea; --grnln:#b5ddb8;
+ --gry:#607d8b; --grybg:#eef2f5;
+ --r:14px; --sh:0 1px 2px rgba(21,33,43,.05), 0 2px 10px rgba(21,33,43,.05);
+ --nav:64px; --side:0px;
+}
+@media (prefers-color-scheme:dark){
+ :root{--bg:#121a21;--card:#1a242d;--ink:#e8eef3;--mut:#9fb0bf;--line:#28353f;--line2:#35454f;
+  --blue:#2E74B5;--blue2:#5c9ede;--blue3:#17293a;
+  --redbg:#2e1a19;--redln:#5c2a27;--yelbg:#2d2518;--yelln:#5a452a;--grnbg:#16281a;--grnln:#2c4c30;--grybg:#1f2a33;
+  --sh:0 1px 2px rgba(0,0,0,.3), 0 2px 10px rgba(0,0,0,.25);}
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,"Noto Sans Thai","Sarabun",sans-serif;
-background:var(--bg);color:var(--ink);font-size:17px;line-height:1.55;padding-bottom:76px}
-header{background:var(--blue);color:#fff;padding:12px 14px;position:sticky;top:0;z-index:20}
-header h1{margin:0;font-size:19px;font-weight:700}
-header .sub{font-size:12px;opacity:.82;margin-top:2px}
-nav{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:30}
-nav button{flex:1;border:0;background:none;padding:8px 2px 7px;font:inherit;font-size:11px;color:var(--mut);cursor:pointer;
-border-top:3px solid transparent;display:flex;flex-direction:column;align-items:center;gap:3px;font-family:inherit}
-nav button .ic{font-size:18px;line-height:1}
-nav button[aria-selected=true]{color:var(--blue2);border-top-color:var(--blue2);font-weight:700}
-main{padding:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:11px}
-.card h2{margin:0 0 7px;font-size:17px}
-.card h3{margin:11px 0 5px;font-size:15px;color:var(--blue)}
-.muted{color:var(--mut);font-size:14px}
-.chip{display:inline-block;border:1.5px solid var(--line);background:#fff;border-radius:999px;
-padding:7px 13px;margin:0 6px 7px 0;font-size:15px;cursor:pointer;font-family:inherit}
-.chip[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff;font-weight:600}
-.btn{display:inline-block;border:0;border-radius:10px;padding:12px 18px;font:inherit;font-weight:700;
-background:var(--blue2);color:#fff;cursor:pointer;font-family:inherit}
-.btn.sec{background:#fff;color:var(--blue2);border:1.5px solid var(--blue2)}
-.btn.wide{display:block;width:100%;text-align:center;margin-top:9px}
-.btn:disabled{opacity:.45;cursor:default}
-.steps{display:flex;gap:6px;margin-bottom:11px}
-.steps div{flex:1;height:5px;border-radius:3px;background:var(--line)}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans Thai","Sarabun",sans-serif;
+ background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;
+ padding-bottom:calc(var(--nav) + env(safe-area-inset-bottom,0px));
+ -webkit-font-smoothing:antialiased}
+svg{display:block}
+/* ---------- header ---------- */
+header{background:linear-gradient(135deg,var(--blue) 0%,#2a6396 100%);color:#fff;
+ padding:calc(12px + env(safe-area-inset-top,0px)) 16px 12px;position:sticky;top:0;z-index:20}
+.hwrap{max-width:900px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.hmark{width:36px;height:36px;flex:0 0 36px;border-radius:10px;background:rgba(255,255,255,.14);
+ display:grid;place-items:center}
+header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.1px}
+header .sub{font-size:12px;opacity:.85;margin-top:1px}
+.vchip{margin-left:auto;font-size:11px;font-weight:700;background:rgba(255,255,255,.16);
+ padding:4px 9px;border-radius:999px;white-space:nowrap}
+/* ---------- nav ---------- */
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;
+ background:var(--card);border-top:1px solid var(--line);
+ padding-bottom:env(safe-area-inset-bottom,0px);box-shadow:0 -2px 12px rgba(21,33,43,.06)}
+nav button{flex:1;border:0;background:none;padding:9px 2px 8px;font:inherit;font-size:11px;
+ color:var(--mut);cursor:pointer;font-family:inherit;display:flex;flex-direction:column;
+ align-items:center;gap:3px;position:relative;transition:color .15s}
+nav button svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.9;
+ stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected=true]{color:var(--blue2);font-weight:700}
+nav button[aria-selected=true]::before{content:"";position:absolute;top:0;left:22%;right:22%;
+ height:3px;border-radius:0 0 3px 3px;background:var(--blue2)}
+/* ---------- layout ---------- */
+main{padding:14px 14px 20px;max-width:900px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+ padding:15px;margin-bottom:12px;box-shadow:var(--sh)}
+.card h2{margin:0 0 8px;font-size:18px;letter-spacing:.1px}
+.card h3{margin:14px 0 6px;font-size:15px;color:var(--blue2);font-weight:700}
+.card h3:first-of-type{margin-top:6px}
+.muted{color:var(--mut);font-size:14.5px}
+/* ---------- chips ---------- */
+.chip{display:inline-flex;align-items:center;border:1.5px solid var(--line2);background:var(--card);
+ color:var(--ink);border-radius:999px;padding:9px 15px;margin:0 7px 8px 0;font-size:15px;
+ cursor:pointer;font-family:inherit;transition:all .13s;min-height:40px}
+.chip:hover{border-color:var(--blue2)}
+.chip[aria-pressed=true]{background:var(--blue2);border-color:var(--blue2);color:#fff;font-weight:600;
+ box-shadow:0 2px 8px rgba(46,116,181,.3)}
+.chip.warn[aria-pressed=true]{background:var(--red);border-color:var(--red);box-shadow:0 2px 8px rgba(198,40,40,.3)}
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;border-radius:11px;
+ padding:13px 18px;font:inherit;font-weight:700;background:var(--blue2);color:#fff;cursor:pointer;
+ font-family:inherit;min-height:48px;transition:filter .13s;line-height:1.3}
+.btn:hover{filter:brightness(1.07)}
+.btn.sec{background:var(--card);color:var(--blue2);border:1.5px solid var(--blue2)}
+.btn.wide{display:flex;width:100%;margin-top:10px}
+.btn:disabled{opacity:.4;cursor:default;filter:none}
+.row2{display:flex;gap:9px;margin-top:9px}.row2 .btn{flex:1;margin-top:0;padding:12px 8px;font-size:15px}
+/* ---------- steps ---------- */
+.steps{display:flex;gap:5px;margin-bottom:13px}
+.steps div{flex:1;height:5px;border-radius:99px;background:var(--line2);transition:background .2s}
 .steps div.on{background:var(--blue2)}
-.res{border-left:5px solid var(--gry);background:var(--grybg);border-radius:9px;padding:11px;margin-bottom:9px}
-.res.s3{border-color:var(--red);background:var(--redbg)}
-.res.s2{border-color:var(--yel);background:var(--yelbg)}
-.res.s0{border-color:var(--grn);background:var(--grnbg)}
-.res .tag{display:inline-block;font-size:12px;font-weight:800;padding:2px 9px;border-radius:999px;color:#fff;margin-bottom:5px}
-.s3 .tag{background:var(--red)} .s2 .tag{background:var(--yel)} .s0 .tag{background:var(--grn)}
-.res b{display:block;margin:6px 0 2px;font-size:14px}
-ul.tight{margin:4px 0 0;padding-left:20px} ul.tight li{margin:2px 0}
-input[type=search],input[type=text]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;
-font:inherit;font-family:inherit;background:#fff}
-.item{border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px;margin-bottom:8px;cursor:pointer}
+/* ---------- result blocks ---------- */
+.res{border:1px solid var(--line);border-left:5px solid var(--gry);background:var(--grybg);
+ border-radius:11px;padding:12px 13px;margin-bottom:10px}
+.res.s3{border-color:var(--redln);border-left-color:var(--red);background:var(--redbg)}
+.res.s2{border-color:var(--yelln);border-left-color:var(--yel);background:var(--yelbg)}
+.res.s0{border-color:var(--grnln);border-left-color:var(--grn);background:var(--grnbg)}
+.res.sw{border-left-color:#90a4ae;background:var(--grybg)}
+.res .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;
+ color:#fff;margin-bottom:6px;letter-spacing:.3px}
+.s3 .tag{background:var(--red)} .s2 .tag{background:var(--yel)} .s0 .tag{background:var(--grn)} .sw .tag{background:#90a4ae}
+.res b{display:block;margin:7px 0 1px;font-size:13.5px;color:var(--mut);font-weight:700;
+ text-transform:none;letter-spacing:.2px}
+.res b:first-child{margin-top:0}
+ul.tight{margin:4px 0 0;padding-left:19px} ul.tight li{margin:3px 0}
+/* ---------- forms ---------- */
+input,textarea,select{width:100%;padding:12px 13px;border:1.5px solid var(--line2);border-radius:11px;
+ font:inherit;font-family:inherit;background:var(--card);color:var(--ink);min-height:48px}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--blue2);outline-offset:-1px;border-color:var(--blue2)}
+textarea{min-height:70px;resize:vertical}
+.f{margin-bottom:11px}
+.f label{display:block;font-size:13px;font-weight:700;color:var(--blue2);margin-bottom:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+/* ---------- list items ---------- */
+.item{border:1px solid var(--line);background:var(--card);border-radius:11px;padding:12px 13px;
+ margin-bottom:9px;cursor:pointer;transition:all .13s}
+.item:hover{border-color:var(--blue2);transform:translateY(-1px);box-shadow:var(--sh)}
 .item h4{margin:0 0 3px;font-size:16px}
-.item .meta{font-size:13px;color:var(--mut)}
-.pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;margin-right:5px}
-.pill.ac{background:var(--redbg);color:var(--red)} .pill.pep{background:var(--yelbg);color:var(--yel)}
-.pill.cond{background:#e3f2fd;color:#1565c0} .pill.free{background:var(--grnbg);color:var(--grn)}
-.kv{margin:7px 0} .kv b{display:block;font-size:13px;color:var(--blue);margin-bottom:1px}
-.back{background:none;border:0;color:var(--blue2);font:inherit;font-weight:700;padding:6px 0;cursor:pointer;font-family:inherit}
-.q{font-weight:700;margin-bottom:9px}
-.opt{display:block;width:100%;text-align:right;border:1.5px solid var(--line);background:#fff;border-radius:10px;
-padding:12px;margin-bottom:7px;font:inherit;cursor:pointer;font-family:inherit;text-align:inherit}
+.item .meta{font-size:13.5px;color:var(--mut)}
+.pill{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;
+ margin:3px 5px 0 0;border:1px solid transparent}
+.pill.ac{background:var(--redbg);color:var(--red);border-color:var(--redln)}
+.pill.pep{background:var(--yelbg);color:var(--yel);border-color:var(--yelln)}
+.pill.cond{background:var(--blue3);color:var(--blue2)}
+.pill.free{background:var(--grnbg);color:var(--grn);border-color:var(--grnln)}
+.pill.link{background:#efe9f8;color:#5733a8}
+@media (prefers-color-scheme:dark){.pill.link{background:#241b38;color:#b9a4e8}}
+.kv{margin:9px 0} .kv b{display:block;font-size:13px;color:var(--blue2);margin-bottom:2px}
+.back{background:none;border:0;color:var(--blue2);font:inherit;font-weight:700;padding:8px 0;
+ cursor:pointer;font-family:inherit;font-size:16px}
+.note{font-size:14px;background:var(--blue3);border-radius:10px;padding:11px 12px;margin-top:10px}
+.warnbox{background:var(--redbg);border:1px solid var(--redln);border-radius:11px;padding:11px 12px;
+ font-size:14.5px;margin-top:10px}
+/* ---------- quiz & segs ---------- */
+.q{font-weight:700;margin-bottom:10px;font-size:17px}
+.opt{display:block;width:100%;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);
+ border-radius:11px;padding:13px;margin-bottom:8px;font:inherit;cursor:pointer;
+ font-family:inherit;text-align:inherit;min-height:50px;transition:all .13s}
+.opt:hover:not(:disabled){border-color:var(--blue2)}
 .opt.ok{border-color:var(--grn);background:var(--grnbg)} .opt.no{border-color:var(--red);background:var(--redbg)}
-.note{font-size:13px;background:#eef4fa;border-radius:8px;padding:9px;margin-top:8px}
-.warnbox{background:var(--redbg);border:1px solid #f3c0ba;border-radius:9px;padding:10px;font-size:14px;margin-top:9px}
-.foot{text-align:center;color:var(--mut);font-size:12px;padding:14px 0 4px}
-textarea{width:100%;min-height:150px;padding:11px;border:1.5px solid var(--line);border-radius:10px;font:inherit;font-family:inherit}
+.segs{display:flex;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.segs button{flex:1;min-width:98px;border:1.5px solid var(--line2);background:var(--card);color:var(--mut);
+ border-radius:11px;padding:11px 8px;font:inherit;font-size:14.5px;cursor:pointer;
+ font-family:inherit;min-height:46px;transition:all .13s}
+.segs button[aria-selected=true]{background:var(--blue2);border-color:var(--blue2);color:#fff;font-weight:700}
+.rec{border:1px solid var(--line);border-radius:12px;padding:13px;margin-bottom:10px;
+ background:var(--card);box-shadow:var(--sh)}
+.rec .hd{display:flex;justify-content:space-between;gap:9px;font-size:13.5px;color:var(--mut);
+ margin-bottom:5px;align-items:center}
+.lvb{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 11px;border-radius:999px;color:#fff}
+/* ---------- iPad / desktop ---------- */
+@media (min-width:860px){
+ :root{--side:232px;--nav:0px}
+ body{padding-bottom:0}
+ header{padding-left:calc(var(--side) + 20px)}
+ .hwrap{max-width:none;margin:0}
+ nav{top:0;bottom:0;right:auto;width:var(--side);flex-direction:column;border-top:0;
+  border-right:1px solid var(--line);padding:14px 10px;gap:4px;box-shadow:2px 0 12px rgba(21,33,43,.04)}
+ nav button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;
+  padding:12px 14px;border-radius:11px;font-size:15.5px}
+ nav button svg{width:21px;height:21px}
+ nav button[aria-selected=true]{background:var(--blue3)}
+ nav button[aria-selected=true]::before{top:18%;bottom:18%;left:0;right:auto;height:auto;width:3px;
+  border-radius:0 3px 3px 0}
+ nav::before{content:"Safe-HERB";display:block;font-size:12px;font-weight:800;color:var(--mut);
+  letter-spacing:1.2px;padding:6px 14px 12px}
+ main{margin-left:var(--side);padding:20px 24px 40px;max-width:none}
+ main>*{max-width:860px}
+ .grid2{gap:14px}
+ .card{padding:18px}
+}
+@media (min-width:1280px){
+ main{padding:26px 40px 50px}
+ main>*{max-width:960px}
+ body{font-size:17.5px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* ---------- print ---------- */
+#rpt{display:none}
+.doc{background:#fff;color:#000;padding:24px;border:1px solid var(--line);border-radius:12px;
+ font-size:15px;line-height:1.65}
+.doc h1{font-size:20px;margin:0 0 2px;text-align:center}
+.doc .dsub{text-align:center;font-size:13px;color:#666;margin-bottom:15px}
+.doc h2{font-size:15px;color:#1F4E79;border-bottom:1.5px solid #1F4E79;padding-bottom:3px;margin:17px 0 7px}
+.doc table{width:100%;border-collapse:collapse;margin:5px 0;font-size:14px}
+.doc th,.doc td{border:1px solid #bbb;padding:6px 8px;text-align:left;vertical-align:top}
+.doc th{background:#eaf1f8;width:30%;font-weight:700}
+.doc .sig{margin-top:30px;display:flex;justify-content:space-between;gap:22px;font-size:14px}
+.doc .sig div{flex:1;text-align:center}
+.doc .ft{margin-top:18px;border-top:1px solid #ccc;padding-top:7px;font-size:12px;color:#666}
+@media print{
+ @page{size:A4;margin:14mm}
+ body{background:#fff;color:#000;padding:0;font-size:12pt}
+ header,nav,main,.noprint{display:none !important}
+ #rpt{display:block !important}
+ .doc{border:0;border-radius:0;padding:0;box-shadow:none}
+}
 </style>
 </head>
 <body>
 <header>
-  <h1>Safe-HERB Stroke</h1>
-  <div class="sub">คัดกรองยาตีกับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง · ใช้ได้โดยไม่ต้องมีอินเทอร์เน็ต</div>
+  <div class="hwrap">
+    <div class="hmark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 4C11 4 4 9.5 4 17c0 1.1.2 2.1.5 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20 4c0 9-6 15-14 15 0-9 6-15 14-15z" fill="#fff"/></svg></div>
+    <div>
+      <h1>Safe-HERB Stroke</h1>
+      <div class="sub">คัดกรองยาตีกับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง</div>
+    </div>
+    <span class="vchip">รุ่น 3.0</span>
+  </div>
 </header>
 <main id="main"></main>
+<div id="rpt"></div>
 <nav>
-  <button data-tab="scr" aria-selected="true"><span class="ic">&#9634;</span>คัดกรอง</button>
-  <button data-tab="find"><span class="ic">&#9906;</span>ค้นหา</button>
-  <button data-tab="form"><span class="ic">&#9635;</span>ตำรับ</button>
-  <button data-tab="flag"><span class="ic">&#9888;</span>อาการเตือน</button>
-  <button data-tab="quiz"><span class="ic">&#10003;</span>ทดสอบ</button>
-  <button data-tab="hist"><span class="ic">&#9776;</span>ประวัติ</button>
+  <button data-tab="scr" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M16 5h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"/><path d="m9 13 2 2 4-4"/></svg>คัดกรอง</button>
+  <button data-tab="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>ค้นหา</button>
+  <button data-tab="know"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M9 7.5h6M9 11h4"/></svg>ความรู้</button>
+  <button data-tab="flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg>อาการเตือน</button>
+  <button data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="m8 12 2.5 2.5L16 9"/></svg>ทดสอบ</button>
+  <button data-tab="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg>ประวัติ</button>
 </nav>
 <script>
+const APP = {
+  name: "Safe-HERB Stroke",
+  version: "3.0",
+  kb: "23 ธันวาคม 2569",
+  dev: "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ",
+  org: "สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
+  proj: "โครงการวิชาการรับใช้สังคม Safe-HERB Stroke",
+  src: [
+    "แนวทางการรักษาอาการเจ็บป่วยด้วยยาสมุนไพรในระบบบริการปฐมภูมิ ฉบับ พ.ศ. 2568 กรมการแพทย์แผนไทยและการแพทย์ทางเลือก",
+    "ประกาศคณะกรรมการพัฒนาระบบยาแห่งชาติ เรื่อง บัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ. 2566",
+    "รายการสมุนไพรในงานสาธารณสุขมูลฐาน 62 รายการ สำนักงานคณะกรรมการการสาธารณสุขมูลฐาน พ.ศ. 2537",
+    "Herbal–Drug Interactions in Stroke Patients — Review Article v3.0 (เอกสารภายในโครงการ)"
+  ]
+};
+
 const KB_VERSION = "2.0 (22 ธ.ค. 2569)";
 
 const DRUGS = [
@@ -603,26 +753,202 @@ const RULES = [
   n:"ไม่ว่าผู้ป่วยใช้ยาแผนปัจจุบันตัวใด ให้ถือเป็นสีแดงไว้ก่อนเสมอ"}
 ];
 
+/* ===== ประวัติผู้ป่วย : โรคประจำตัวและภาวะที่ต้องถาม =====
+   คำเตือนที่ผูกกับภาวะเหล่านี้ ดึงมาจากข้อความ "ข้อห้ามใช้" และ "ข้อควรระวัง"
+   ที่ถอดไว้ในแต่ละตำรับตามแนวทางเวชปฏิบัติปฐมภูมิ พ.ศ. 2568 โดยตรง
+   ไม่ได้สร้างข้อความใหม่ขึ้นเอง                                            */
+const CONDS = [
+ {id:"htn",      th:"ความดันโลหิตสูง",            g:"c"},
+ {id:"dm",       th:"เบาหวาน",                    g:"c"},
+ {id:"lipid",    th:"ไขมันในเลือดสูง",            g:"c"},
+ {id:"af",       th:"หัวใจเต้นผิดจังหวะ",          g:"c"},
+ {id:"ihd",      th:"โรคหัวใจขาดเลือด / หัวใจวาย", g:"c"},
+ {id:"ckd",      th:"โรคไตเรื้อรัง",              g:"c"},
+ {id:"liver",    th:"โรคตับ",                     g:"c"},
+ {id:"peptic",   th:"แผลในกระเพาะ / กรดไหลย้อน",   g:"c"},
+ {id:"epilepsy", th:"โรคลมชัก",                   g:"c"},
+ {id:"asthma",   th:"หอบหืด / ถุงลมโป่งพอง",       g:"c"},
+ {id:"tb",       th:"วัณโรค (กินยาวัณโรคอยู่)",    g:"c"},
+ {id:"depress",  th:"ซึมเศร้า / นอนไม่หลับ",       g:"c"},
+ {id:"constip",  th:"ท้องผูกเรื้อรัง",            g:"c"},
+
+ {id:"dysphagia",th:"กลืนลำบาก สำลักง่าย",         g:"s"},
+ {id:"bedbound", th:"ติดเตียง ช่วยเหลือตัวเองไม่ได้",g:"s"},
+ {id:"aphasia",  th:"พูดสื่อสารไม่ได้ ต้องถามญาติ", g:"s"},
+ {id:"fever",    th:"ขณะนี้มีไข้",                g:"s"},
+ {id:"pregnant", th:"ตั้งครรภ์ หรือให้นมบุตร",     g:"s"},
+ {id:"pollen",   th:"แพ้ละอองเกสรดอกไม้",          g:"s"},
+ {id:"elderly",  th:"อายุ 65 ปีขึ้นไป",            g:"s"}
+];
+const CGROUPS = {c:"โรคประจำตัว", s:"ภาวะอื่นที่ต้องถาม"};
+
+/* คำสำคัญที่ใช้จับข้อความในตำรับ — เจอคำไหนในตำรับ แปลว่าตำรับนั้นมีคำเตือนของภาวะนั้นอยู่จริง */
+const CMATCH = [
+ {c:"fever",    where:"no_use",  kw:["ไข้"],                      sev:3, lead:"แนวทางฯ ระบุผู้ที่มีไข้ไว้ใน ข้อห้ามใช้ ของตำรับนี้"},
+ {c:"pregnant", where:"no_use",  kw:["ตั้งครรภ์","ให้นมบุตร"],     sev:3, lead:"แนวทางฯ ระบุหญิงตั้งครรภ์หรือให้นมบุตรไว้ใน ข้อห้ามใช้ ของตำรับนี้"},
+ {c:"peptic",   where:"caution", kw:["เพปติก","กรดไหลย้อน","กระเพาะ"], sev:2, lead:"ตำรับนี้เป็นยารสร้อน แนวทางฯ ให้ระวังในผู้ป่วยแผลเปื่อยเพปติกและกรดไหลย้อน"},
+ {c:"htn",      where:"caution", kw:["ความดันเลือดสูง"],          sev:2, lead:"แนวทางฯ ให้ระวังการใช้ตำรับนี้ในผู้ป่วยความดันเลือดสูง"},
+ {c:"af",       where:"caution", kw:["หัวใจเต้นผิดจังหวะ"],        sev:2, lead:"แนวทางฯ ให้ระวังการใช้ตำรับนี้ในผู้ที่หัวใจเต้นผิดจังหวะที่คุมไม่ได้"},
+ {c:"liver",    where:"caution", kw:["ตับ"],                      sev:2, lead:"แนวทางฯ ให้ระวังการใช้ตำรับนี้ต่อเนื่องในผู้ป่วยตับบกพร่อง"},
+ {c:"ckd",      where:"caution", kw:["ไต"],                       sev:2, lead:"แนวทางฯ ให้ระวังการใช้ตำรับนี้ต่อเนื่องในผู้ป่วยไตบกพร่อง"},
+ {c:"pollen",   where:"caution", kw:["ละอองเกสร"],                sev:2, lead:"แนวทางฯ ให้ระวังการใช้ตำรับนี้ในผู้ที่แพ้ละอองเกสรดอกไม้"},
+ {c:"elderly",  where:"caution", kw:["ผู้สูงอายุ"],               sev:2, lead:"แนวทางฯ ให้ระวังการใช้ตำรับนี้ในผู้สูงอายุ"},
+ {c:"dm",       where:"caution", kw:["เบาหวาน"],                  sev:2, lead:"แนวทางฯ ระบุวิธีใช้เฉพาะสำหรับผู้ป่วยเบาหวาน"},
+ {c:"epilepsy", where:"caution", kw:["ชัก"],                      sev:3, lead:"แนวทางฯ ให้ระวังการใช้ตำรับนี้ร่วมกับยาต้านการชัก"},
+ {c:"ihd",      where:"caution", kw:["โรคหัวใจ"],                 sev:2, lead:"แนวทางฯ ให้ระวังการใช้ตำรับนี้ในผู้ป่วยโรคหัวใจ"}
+];
+
+/* กฎระดับสมุนไพรเดี่ยว ที่ผูกกับภาวะของผู้ป่วยโดยตรง */
+const CRULES = [
+ {c:"ckd", t:["starfruit"], sev:3, ban:true,
+  m:"มะเฟืองมีสารพิษต่อระบบประสาทที่ไตเสื่อมขับออกไม่ได้",
+  w:"ห้ามกินมะเฟืองและน้ำมะเฟืองเด็ดขาด แม้เพียงแก้วเดียวก็เคยมีรายงานทำให้สะอึกไม่หยุด สับสน และชักจนเสียชีวิต"},
+ {c:"ckd", t:["highk","durian"], sev:3,
+  m:"ไตเสื่อมขับโพแทสเซียมออกได้น้อยลง",
+  w:"จำกัดผลไม้โพแทสเซียมสูง และแจ้ง รพ.สต. เพื่อให้ทบทวนรายการอาหาร"},
+ {c:"ckd", t:["derris","roselle"], sev:2,
+  m:"เถาวัลย์เปรียงออกฤทธิ์คล้ายยาแก้อักเสบซึ่งกระทบไต ส่วนกระเจี๊ยบแดงมีฤทธิ์ขับปัสสาวะ",
+  w:"แจ้ง รพ.สต. ให้ทราบว่าผู้ป่วยไตเสื่อมใช้ของกลุ่มนี้อยู่"},
+ {c:"htn", t:["licorice"], sev:3,
+  m:"ชะเอมเทศทำให้ร่างกายคั่งเกลือและขับโพแทสเซียมออก",
+  w:"ผู้ป่วยความดันสูงไม่ควรใช้ต่อเนื่อง ให้ดูยาแก้ไอที่ผู้ป่วยใช้ด้วยว่ามีชะเอมเทศผสมหรือไม่"},
+ {c:"htn", t:["ginseng"], sev:2,
+  m:"โสมอาจทำให้ความดันสูงขึ้นในบางราย",
+  w:"แจ้ง รพ.สต. และติดตามค่าความดันที่วัดได้ที่บ้าน"},
+ {c:"dm", t:["bittermelon","ginseng","garlic","turmeric","andro"], sev:2,
+  m:"ของกลุ่มนี้มีฤทธิ์ลดน้ำตาลในตัวเอง จึงเสริมฤทธิ์ยาเบาหวาน",
+  w:"เฝ้าดูอาการน้ำตาลต่ำ ใจสั่น เหงื่อแตก หน้ามืด โดยเฉพาะช่วงก่อนอาหาร"},
+ {c:"liver", t:["camphor","ryr","sjw"], sev:3,
+  m:"การบูร ข้าวยีสต์แดง และเซนต์จอห์นเวิร์ต ล้วนมีผลต่อตับ",
+  w:"แจ้ง รพ.สต. ทันที ผู้ป่วยโรคตับไม่ควรใช้ของกลุ่มนี้"},
+ {c:"epilepsy", t:["cannabis","sjw","starfruit"], sev:3,
+  m:"ของกลุ่มนี้รบกวนยากันชัก และมะเฟืองกระตุ้นให้ชักได้เอง",
+  w:"แจ้ง รพ.สต. ทันที เพราะยากันชักเป็นยาที่ระดับยาต้องคงที่"},
+ {c:"asthma", t:["pepper"], sev:2,
+  m:"พริกไทยและดีปลีทำให้ยาขยายหลอดลมกลุ่มธีโอฟิลลีนค้างในร่างกายมากขึ้น",
+  w:"เฝ้าดูใจสั่น มือสั่น นอนไม่หลับ คลื่นไส้"},
+ {c:"tb", t:["pepper"], sev:3,
+  m:"พริกไทยเปลี่ยนระดับยาวัณโรคไรแฟมพิซิน",
+  w:"แจ้ง รพ.สต. ทันที เพราะยาวัณโรคที่ได้ผลไม่เต็มที่ทำให้เชื้อดื้อยา"},
+ {c:"depress", t:["sjw"], sev:3,
+  m:"เซนต์จอห์นเวิร์ตเสริมฤทธิ์ยาต้านซึมเศร้ามากเกินไป",
+  w:"แจ้ง รพ.สต. ทันที เสี่ยงภาวะสารสื่อประสาทเกินซึ่งอันตรายถึงชีวิต"},
+ {c:"constip", t:["senna"], sev:3,
+  m:"ใช้ยาระบายกลุ่มนี้ต่อเนื่องทำให้เสียโพแทสเซียมและลำไส้ชินยา",
+  w:"ถามว่าใช้ติดต่อกันมานานเท่าไร ถ้าเกิน 2 สัปดาห์ให้แจ้ง รพ.สต."}
+];
+
+/* ภาวะที่เป็นคำเตือนในตัวเอง ไม่ต้องรอว่าใช้สมุนไพรอะไร */
+const CFLAGS = [
+ {c:"dysphagia", sev:3,
+  m:"ผู้ป่วยกลืนลำบากหรือสำลักง่าย",
+  w:"ห้ามป้อนยาเม็ด ยาลูกกลอน หรือยาต้มเองที่บ้าน เสี่ยงสำลักลงปอด ให้แจ้ง รพ.สต. ก่อนทุกครั้ง และถ้าซึมลงหรือสับสนร่วมด้วย ห้ามป้อนอะไรทางปากเลย ให้โทร 1669"},
+ {c:"aphasia", sev:2,
+  m:"ผู้ป่วยสื่อสารเองไม่ได้",
+  w:"ต้องถามจากญาติหรือผู้ดูแล และขอดูของจริงทุกชิ้น เพราะผู้ป่วยบอกเองไม่ได้ว่ากินอะไรอยู่"},
+ {c:"bedbound", sev:2,
+  m:"ผู้ป่วยติดเตียง",
+  w:"ถามผู้ดูแลเรื่องยาหม้อ ยาต้ม และยาทาภายนอก ซึ่งมักไม่ถูกนับว่าเป็นยา"},
+ {c:"pregnant", sev:3,
+  m:"ตั้งครรภ์หรือให้นมบุตร",
+  w:"แจ้ง รพ.สต. ทุกราย เพราะตำรับยาแผนไทยส่วนใหญ่ในหมวดนี้ระบุหญิงตั้งครรภ์ไว้ในข้อห้ามใช้"},
+ {c:"fever", sev:2,
+  m:"ขณะนี้มีไข้",
+  w:"ตำรับยาแผนไทยหลายตำรับห้ามใช้ขณะมีไข้ ให้หยุดตำรับไว้ก่อนและแจ้ง รพ.สต."}
+];
+
+/* ===== สมุนไพรในงานสาธารณสุขมูลฐาน =====
+   รายชื่อ 61 ชนิด เรียงตามลำดับในรายการของกระทรวงสาธารณสุข คัดเลือกโดย
+   สำนักงานคณะกรรมการการสาธารณสุขมูลฐาน พ.ศ. 2537 รายการที่ 62 คือ น้ำแข็ง
+   การแบ่งกลุ่มตามระบบ อ้างอิงเอกสารกรมการแพทย์แผนไทยและการแพทย์ทางเลือก
+   ข้อความ "ใช้ทำอะไร" เป็นการใช้ตามภูมิปัญญาพื้นบ้านและตำราสาธารณสุขมูลฐาน
+   link = เชื่อมไปยังสมุนไพรตัวเดียวกันในฐานข้อมูลอันตรกิริยาของแอปนี้          */
+const PSYS = {gi:"ระบบทางเดินอาหาร", resp:"ระบบทางเดินหายใจ", uri:"ระบบทางเดินปัสสาวะ",
+              skin:"ระบบผิวหนังและแผล", other:"อาการอื่น ๆ"};
+const PHC = [
+ {no:1, n:"กะเพรา", sys:"gi", sym:"ท้องอืด ท้องเฟ้อ จุกเสียด", part:"ใบ", use:"ใบสดคั้นน้ำหรือชงดื่ม ขับลม แก้ท้องอืด ใช้ได้ในเด็กเล็ก"},
+ {no:2, n:"กระเจี๊ยบแดง", sys:"uri", sym:"ขับปัสสาวะ นิ่ว", part:"กลีบเลี้ยง", use:"ต้มน้ำดื่ม ขับปัสสาวะ ลดความดัน", link:"roselle"},
+ {no:3, n:"กระชาย", sys:"gi", sym:"ท้องอืด ท้องเฟ้อ", part:"เหง้า", use:"ต้มน้ำดื่ม ขับลม บำรุงกำลัง"},
+ {no:4, n:"กระทือ", sys:"gi", sym:"ท้องอืด ท้องเฟ้อ", part:"เหง้า", use:"เหง้าสดย่างไฟ ตำคั้นน้ำดื่ม แก้ท้องอืด"},
+ {no:5, n:"กระเทียม", sys:"other", sym:"กลาก เกลื้อน ลดไขมัน", part:"หัว", use:"กินสด หรือฝนทาที่ผิวสำหรับกลากเกลื้อน", link:"garlic"},
+ {no:6, n:"กระวานไทย", sys:"gi", sym:"ท้องอืด ท้องเฟ้อ", part:"ผล", use:"ผลแก่บดชงน้ำร้อนดื่ม ขับลม"},
+ {no:7, n:"กานพลู", sys:"gi", sym:"ท้องอืด ปวดฟัน", part:"ดอกตูม", use:"ชงน้ำร้อนดื่มแก้ท้องอืด หรืออมดอกตูมแก้ปวดฟัน"},
+ {no:8, n:"กล้วยน้ำว้า", sys:"gi", sym:"โรคกระเพาะ ท้องเสีย", part:"ผลดิบ", use:"กล้วยดิบฝานตากแห้งบดเป็นผง ชงดื่ม มีแทนนินช่วยสมานแผลในกระเพาะ"},
+ {no:9, n:"แก้ว", sys:"other", sym:"แก้ปวด ฟกช้ำ", part:"ใบ", use:"ใบตำพอกบริเวณที่ฟกช้ำ"},
+ {no:10, n:"ข่า", sys:"skin", sym:"กลาก เกลื้อน ท้องอืด", part:"เหง้า", use:"เหง้าสดตำแช่เหล้าทาที่ผิว หรือต้มดื่มขับลม"},
+ {no:11, n:"ขิง", sys:"gi", sym:"ท้องอืด คลื่นไส้ อาเจียน", part:"เหง้า", use:"เหง้าสดทุบต้มน้ำดื่ม แก้ท้องอืดและคลื่นไส้", link:"ginger"},
+ {no:12, n:"ขี้เหล็ก", sys:"other", sym:"ท้องผูก นอนไม่หลับ", part:"ใบ ดอก", use:"ใบอ่อนและดอกต้มแกง ช่วยระบายและช่วยให้หลับ", warn:"เป็นยาระบายกลุ่มเดียวกับมะขามแขก ใช้ต่อเนื่องนานทำให้เสียโพแทสเซียม"},
+ {no:13, n:"ขมิ้น", sys:"gi", sym:"โรคกระเพาะ ท้องอืด", part:"เหง้า", use:"ผงเหง้าแห้ง 1.5–4 กรัมต่อวัน แบ่ง 3–4 ครั้งหลังอาหารและก่อนนอน", link:"turmeric"},
+ {no:14, n:"ขลู่", sys:"uri", sym:"ขับปัสสาวะ", part:"ใบ", use:"ใบชงดื่มแทนน้ำชา ขับปัสสาวะ"},
+ {no:15, n:"ข่อย", sys:"other", sym:"ปวดฟัน เหงือกอักเสบ", part:"เปลือกต้น", use:"เปลือกต้มอมบ้วนปาก หรือกิ่งสดใช้สีฟัน"},
+ {no:16, n:"คูน", sys:"gi", sym:"ท้องผูก", part:"เนื้อในฝัก", use:"เนื้อในฝักแก่ต้มน้ำดื่มเป็นยาระบาย", warn:"ยาระบายกลุ่มแอนทราควิโนน ใช้นานเสียโพแทสเซียม"},
+ {no:17, n:"ชุมเห็ดเทศ", sys:"gi", sym:"ท้องผูก กลากเกลื้อน", part:"ใบ ดอก", use:"ใบและดอกตากแห้งชงดื่มเป็นยาระบาย หรือใบสดตำทาแก้กลากเกลื้อน", link:"senna"},
+ {no:18, n:"ดีปลี", sys:"gi", sym:"ท้องอืด ท้องเฟ้อ", part:"ผล", use:"ผลแก่แห้ง 10–15 ผล ต้มน้ำดื่ม ขับลม", link:"pepper"},
+ {no:19, n:"ตำลึง", sys:"skin", sym:"คัน ผื่น แมลงกัดต่อย", part:"ใบ", use:"ใบสดตำคั้นน้ำทาบริเวณที่คัน"},
+ {no:20, n:"ตะไคร้", sys:"gi", sym:"ท้องอืด ขับปัสสาวะ", part:"ลำต้น", use:"ลำต้นสดทุบ 1 กำมือ ต้มน้ำดื่ม"},
+ {no:21, n:"เทียนบ้าน", sys:"skin", sym:"เล็บขบ ฝี", part:"ใบ ดอก", use:"ใบสดตำพอกบริเวณเล็บขบ"},
+ {no:22, n:"ทองพันชั่ง", sys:"skin", sym:"กลาก เกลื้อน", part:"ใบ ราก", use:"ใบสดตำแช่เหล้าทาบริเวณที่เป็น"},
+ {no:23, n:"ทับทิม", sys:"gi", sym:"ท้องเสีย", part:"เปลือกผล", use:"เปลือกผลแห้งต้มน้ำดื่ม แก้ท้องเสีย", link:"pomegranate"},
+ {no:24, n:"น้อยหน่า", sys:"skin", sym:"เหา", part:"ใบ เมล็ด", use:"ใบหรือเมล็ดตำคลุกน้ำมันพืช ชโลมผมฆ่าเหา", warn:"ห้ามเข้าตา"},
+ {no:25, n:"บอระเพ็ด", sys:"other", sym:"ไข้ เบื่ออาหาร", part:"เถา", use:"เถาสดต้มน้ำดื่ม แก้ไข้ เจริญอาหาร"},
+ {no:26, n:"บัวบก", sys:"skin", sym:"แผล ฟกช้ำ", part:"ทั้งต้น", use:"ต้นสดตำคั้นน้ำดื่มหรือทาแผล ช่วยให้แผลหายเร็ว"},
+ {no:27, n:"ฝรั่ง", sys:"gi", sym:"ท้องเสีย", part:"ใบอ่อน ผลอ่อน", use:"ใบอ่อนต้มน้ำดื่ม แก้ท้องเสียแบบไม่รุนแรง"},
+ {no:28, n:"ผักคราดหัวแหวน", sys:"other", sym:"ปวดฟัน", part:"ดอก ทั้งต้น", use:"ดอกสดเคี้ยวอมบริเวณฟันที่ปวด"},
+ {no:29, n:"ผักบุ้งทะเล", sys:"skin", sym:"แมงกะพรุนไฟ พิษ", part:"ใบ", use:"ใบสดตำพอกบริเวณที่สัมผัสแมงกะพรุน"},
+ {no:30, n:"เพกา", sys:"gi", sym:"เบื่ออาหาร", part:"ฝักอ่อน", use:"ฝักอ่อนเผากินเป็นผัก ช่วยเจริญอาหาร"},
+ {no:31, n:"พญายอ", sys:"skin", sym:"เริม งูสวัด แมลงกัดต่อย", part:"ใบ", use:"ใบสดตำคั้นน้ำทา หรือใช้ครีมพญายอทาบริเวณที่เป็น"},
+ {no:32, n:"พลู", sys:"skin", sym:"ลมพิษ คัน", part:"ใบ", use:"ใบสดตำทาบริเวณที่คัน"},
+ {no:33, n:"ไพล", sys:"other", sym:"ปวดเมื่อย เคล็ดขัดยอก", part:"เหง้า", use:"เหง้าสดตำประคบ หรือใช้น้ำมันไพลนวด"},
+ {no:34, n:"พริกไทย", sys:"gi", sym:"ท้องอืด ท้องเฟ้อ", part:"ผล", use:"ผลป่นใส่อาหารหรือชงดื่ม ขับลม", link:"pepper"},
+ {no:35, n:"ฟักทอง", sys:"other", sym:"บำรุงร่างกาย", part:"เนื้อ เมล็ด", use:"กินเป็นอาหาร เมล็ดใช้ขับพยาธิ"},
+ {no:36, n:"ฟ้าทะลายโจร", sys:"resp", sym:"ไข้หวัด เจ็บคอ ท้องเสีย", part:"ใบ ทั้งต้น", use:"ใบแห้งบดบรรจุแคปซูล กินเมื่อเริ่มมีอาการ ไม่ใช้ต่อเนื่องนาน", link:"andro"},
+ {no:37, n:"มะเกลือ", sys:"other", sym:"ขับพยาธิ", part:"ผลสด", use:"ผลสดตำคั้นน้ำกินขับพยาธิ", warn:"ห้ามใช้ในเด็ก หญิงตั้งครรภ์ และผู้สูงอายุ เคยมีรายงานทำให้ตาบอด"},
+ {no:38, n:"มะขาม", sys:"gi", sym:"ท้องผูก", part:"เนื้อในฝัก", use:"เนื้อในฝักแก่แช่น้ำดื่ม เป็นยาระบายอ่อน ๆ"},
+ {no:39, n:"มะขามแขก", sys:"gi", sym:"ท้องผูก", part:"ใบ ฝัก", use:"ใบแห้งชงน้ำดื่มเป็นยาระบาย", link:"senna"},
+ {no:40, n:"มะขามป้อม", sys:"resp", sym:"ไอ เจ็บคอ", part:"ผล", use:"ผลสดเคี้ยวอม หรือต้มน้ำดื่ม แก้ไอ ขับเสมหะ"},
+ {no:41, n:"มะคำดีควาย", sys:"skin", sym:"ชันนะตุ รังแค", part:"ผล", use:"ผลต้มน้ำสระผม แก้ชันนะตุและรังแค"},
+ {no:42, n:"มะนาว", sys:"resp", sym:"ไอ เจ็บคอ", part:"ผล", use:"น้ำมะนาวผสมเกลือจิบแก้ไอ"},
+ {no:43, n:"มะพร้าว", sys:"skin", sym:"แผลไฟไหม้", part:"น้ำมัน", use:"น้ำมันมะพร้าวทาแผลไฟไหม้ที่ไม่รุนแรง"},
+ {no:44, n:"มะระขี้นก", sys:"other", sym:"เบาหวาน เบื่ออาหาร", part:"ผล", use:"ผลอ่อนกินเป็นผัก หรือต้มน้ำดื่ม", link:"bittermelon"},
+ {no:45, n:"มะแว้งเครือ", sys:"resp", sym:"ไอ ขับเสมหะ", part:"ผล", use:"ผลสุกเคี้ยวกลืนน้ำ หรือตำคั้นน้ำผสมเกลือจิบ"},
+ {no:46, n:"มะแว้งต้น", sys:"resp", sym:"ไอ ขับเสมหะ", part:"ผล", use:"ใช้เหมือนมะแว้งเครือ"},
+ {no:47, n:"มะหาด", sys:"other", sym:"ขับพยาธิ", part:"แก่น", use:"ผงปวกหาดละลายน้ำกิน ขับพยาธิตัวตืด"},
+ {no:48, n:"มังคุด", sys:"gi", sym:"ท้องเสีย แผล", part:"เปลือกผล", use:"เปลือกผลแห้งต้มน้ำดื่มแก้ท้องเสีย หรือใช้ล้างแผล"},
+ {no:49, n:"แมงลัก", sys:"gi", sym:"ท้องผูก", part:"เมล็ด", use:"เมล็ดแช่น้ำให้พองแล้วดื่ม เป็นยาระบายชนิดเพิ่มกาก", warn:"ต้องดื่มน้ำตามมาก ๆ ไม่เหมาะกับผู้ที่กลืนลำบาก"},
+ {no:50, n:"ยอ", sys:"gi", sym:"คลื่นไส้ อาเจียน", part:"ผล", use:"ผลดิบฝานย่างไฟต้มน้ำดื่ม แก้คลื่นไส้"},
+ {no:51, n:"เร่ว", sys:"gi", sym:"ท้องอืด ท้องเฟ้อ", part:"ผล", use:"ผลแก่บดชงน้ำร้อนดื่ม ขับลม"},
+ {no:52, n:"เล็บมือนาง", sys:"other", sym:"ขับพยาธิเส้นด้าย", part:"เมล็ด", use:"เมล็ดแก่ทุบต้มน้ำดื่ม ขับพยาธิ", warn:"ห้ามดื่มร่วมกับน้ำชา ทำให้สะอึกและเวียนหัว"},
+ {no:53, n:"ว่านมหากาฬ", sys:"skin", sym:"ฝี แผลอักเสบ", part:"ใบ หัว", use:"ใบสดตำพอกบริเวณที่อักเสบ"},
+ {no:54, n:"ว่านหางจระเข้", sys:"skin", sym:"แผลไฟไหม้น้ำร้อนลวก", part:"วุ้นในใบ", use:"ปอกเปลือกล้างยางออกให้หมด แล้วใช้วุ้นสดทาแผล", warn:"ยางสีเหลืองจากใบเป็นยาระบายแรง ถ้ากินจะเสียเกลือแร่ ส่วนการทาวุ้นภายนอกไม่มีปัญหา"},
+ {no:55, n:"สับปะรด", sys:"uri", sym:"ขับปัสสาวะ", part:"เหง้า", use:"เหง้าต้มน้ำดื่ม ขับปัสสาวะ"},
+ {no:56, n:"สะเดา", sys:"other", sym:"เบื่ออาหาร ไข้", part:"ใบ ดอก", use:"ยอดและดอกลวกกินเป็นผัก ช่วยเจริญอาหาร"},
+ {no:57, n:"เสลดพังพอน", sys:"skin", sym:"แมลงกัดต่อย เริม", part:"ใบ", use:"ใบสดตำคั้นน้ำทาบริเวณที่เป็น"},
+ {no:58, n:"สีเสียดเหนือ", sys:"gi", sym:"ท้องเสีย", part:"ก้อนสีเสียด", use:"ละลายน้ำดื่ม แก้ท้องเสีย"},
+ {no:59, n:"หญ้าคา", sys:"uri", sym:"ขับปัสสาวะ", part:"ราก", use:"รากต้มน้ำดื่ม ขับปัสสาวะ"},
+ {no:60, n:"หญ้าแห้วหมู", sys:"gi", sym:"ท้องอืด ท้องเฟ้อ", part:"หัว", use:"หัวใต้ดินต้มน้ำดื่ม ขับลม"},
+ {no:61, n:"อ้อยแดง", sys:"uri", sym:"ขับปัสสาวะ", part:"ลำต้น", use:"ลำต้นต้มน้ำดื่ม ขับปัสสาวะ"},
+ {no:62, n:"น้ำแข็ง", sys:"skin", sym:"แผลไฟไหม้น้ำร้อนลวก", part:"— ไม่ใช่พืช",
+  use:"ประคบบริเวณที่ถูกไฟไหม้หรือน้ำร้อนลวกทันที เป็นรายการเดียวในบัญชีนี้ที่ไม่ใช่พืช",
+  warn:"ประคบผ่านผ้า อย่าวางน้ำแข็งลงบนผิวโดยตรง และห้ามใช้กับแผลเปิด"}
+];
+
 var $=function(s,r){return (r||document).querySelector(s)};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var M=$("#main");
-var TAB="scr";
-var sel={drugs:[],herbs:[],forms:[],flags:[]};
-var step=1;
+var M=$("#main"), RPT=$("#rpt");
+var TAB="scr", step=1, KSUB="form", q="";
+var P={code:"",vol:"",site:"",date:new Date().toISOString().slice(0,10),age:"",sex:"",allergy:"",note:""};
+var sel={conds:[],drugs:[],herbs:[],forms:[],flags:[]};
 
 function store(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");
  localStorage.setItem(k,JSON.stringify(v));}catch(e){return null}}
+function byId(a,id){for(var i=0;i<a.length;i++)if(a[i].id===id)return a[i];return null}
+function nameOf(id){var x=byId(HERBS,id)||byId(FORMULAS,id)||byId(DRUGS,id)||byId(CONDS,id);return x?x.th:id}
+function thDate(iso){if(!iso)return "-";var p=String(iso).split("-");if(p.length<3)return iso;
+ var m=["ม.ค.","ก.พ.","มี.ค.","เม.ย.","พ.ค.","มิ.ย.","ก.ค.","ส.ค.","ก.ย.","ต.ค.","พ.ย.","ธ.ค."];
+ return (+p[2])+" "+m[(+p[1])-1]+" "+((+p[0])+543);}
 
-/* ---------- helpers ---------- */
-function byId(arr,id){for(var i=0;i<arr.length;i++)if(arr[i].id===id)return arr[i];return null}
-function allItems(){
- var a=[];
- HERBS.forEach(function(h){a.push({kind:"h",id:h.id,th:h.th,alt:h.alt||[],sub:h.k==="f"?"ผลไม้และอาหาร":(h.k==="x"?"ต้องระวังเป็นพิเศษ":"สมุนไพรและยาแผนไทย")})});
- FORMULAS.forEach(function(f){a.push({kind:"f",id:f.id,th:f.th,alt:[],sub:"ตำรับที่ รพ.สต. จ่ายได้"})});
- DRUGS.forEach(function(d){a.push({kind:"d",id:d.id,th:d.th,alt:[d.en],sub:DGROUPS[d.g]})});
- return a;
-}
+/* ---------- เครื่องมือวิเคราะห์ ---------- */
 function matchRules(drugIds,itemIds){
  var out=[];
  RULES.forEach(function(r){
@@ -633,129 +959,328 @@ function matchRules(drugIds,itemIds){
  out.sort(function(a,b){return b.r.sev-a.r.sev});
  return out;
 }
-function nameOf(id){
- var h=byId(HERBS,id); if(h)return h.th;
- var f=byId(FORMULAS,id); if(f)return f.th;
- var d=byId(DRUGS,id); if(d)return d.th; return id;
+/* คำเตือนที่เกิดจากประวัติผู้ป่วย */
+function condAlerts(conds,forms,herbs,age){
+ var out=[], cset=conds.slice();
+ if(age!==""&&+age>=65&&cset.indexOf("elderly")<0)cset.push("elderly");
+ CFLAGS.forEach(function(f){ if(cset.indexOf(f.c)<0)return;
+  out.push({sev:f.sev,ttl:nameOf(f.c),m:f.m,w:f.w,src:"ภาวะของผู้ป่วย"});});
+ CMATCH.forEach(function(m){ if(cset.indexOf(m.c)<0)return;
+  forms.forEach(function(fid){ var f=byId(FORMULAS,fid); if(!f)return;
+   var s=m.where==="no_use"?(f.no_use||""):(f.caution||[]).join(" ");
+   if(!m.kw.some(function(k){return s.indexOf(k)>=0}))return;
+   out.push({sev:m.sev,ttl:f.th+" กับภาวะ "+nameOf(m.c),m:m.lead,
+    w:m.where==="no_use"?"ตำรับนี้มีข้อห้ามใช้ตรงกับภาวะของผู้ป่วย ให้หยุดตำรับไว้ก่อนและแจ้ง รพ.สต. ทันที"
+                        :"แจ้ง รพ.สต. ให้ทราบว่าผู้ป่วยมีภาวะนี้และยังได้รับตำรับนี้อยู่",
+    src:"แนวทางเวชปฏิบัติปฐมภูมิ 2568 — "+(m.where==="no_use"?"ข้อห้ามใช้":"ข้อควรระวัง")+" ของตำรับ"});});});
+ CRULES.forEach(function(r){ if(cset.indexOf(r.c)<0)return;
+  var hit=r.t.filter(function(t){return herbs.indexOf(t)>=0});
+  if(!hit.length)return;
+  out.push({sev:r.sev,ttl:hit.map(nameOf).join(", ")+" กับภาวะ "+nameOf(r.c),
+   m:r.m,w:r.w,src:r.ban?"ข้อห้ามเด็ดขาด":"ข้อควรระวังตามภาวะของผู้ป่วย"});});
+ out.sort(function(a,b){return b.sev-a.sev});
+ return out;
 }
-function levelOf(res){
- if(!res.length)return {k:0,t:"สีเขียว",d:"ไม่พบคู่ที่ต้องเฝ้าระวังในฐานข้อมูลนี้"};
- if(res[0].r.sev===3)return {k:3,t:"สีแดง",d:"ต้องปรึกษาเจ้าหน้าที่หรือส่งต่อ"};
- return {k:2,t:"สีเหลือง",d:"เฝ้าระวังและติดตามอาการ"};
+function levelOf(res,ca,usedAny){
+ if(!usedAny&&!ca.length)return {k:"w",t:"ขาว",d:"ผู้ป่วยไม่ได้ใช้สมุนไพรหรือตำรับใดเลยในขณะนี้"};
+ var mx=0;
+ res.forEach(function(x){if(x.r.sev>mx)mx=x.r.sev});
+ ca.forEach(function(x){if(x.sev>mx)mx=x.sev});
+ if(mx>=3)return {k:3,t:"แดง",d:"ต้องแจ้งเจ้าหน้าที่ รพ.สต. หรือส่งต่อ"};
+ if(mx===2)return {k:2,t:"เหลือง",d:"เฝ้าระวังและติดตามอาการ"};
+ if(!usedAny)return {k:"w",t:"ขาว",d:"ผู้ป่วยไม่ได้ใช้สมุนไพรหรือตำรับใดเลยในขณะนี้"};
+ return {k:0,t:"เขียว",d:"ไม่พบคู่หรือภาวะที่ต้องเฝ้าระวังในฐานข้อมูลนี้"};
+}
+function flagList(){
+ return sel.flags.map(function(id){var p=id.split("_");
+  var arr=REDFLAGS.filter(function(f){return f.sev===(p[0]==="r3"?3:2)});return arr[+p[1]];}).filter(Boolean);
+}
+function analyse(){
+ var items=sel.herbs.concat(sel.forms);
+ var res=matchRules(sel.drugs,items);
+ var ca=condAlerts(sel.conds,sel.forms,sel.herbs,P.age);
+ var lv=levelOf(res,ca,items.length>0);
+ return {res:res,ca:ca,lv:lv,fl:flagList()};
 }
 
 /* ---------- 1 คัดกรอง ---------- */
-function chips(list,key){
+function chips(list,key,warnKeys){
  return list.map(function(x){
   var on=sel[key].indexOf(x.id)>=0;
-  return '<button class="chip" aria-pressed="'+on+'" data-k="'+key+'" data-v="'+esc(x.id)+'">'+esc(x.th)+'</button>';
+  var w=(warnKeys&&warnKeys.indexOf(x.id)>=0)?" warn":"";
+  return '<button class="chip'+w+'" aria-pressed="'+on+'" data-k="'+key+'" data-v="'+esc(x.id)+'">'+esc(x.th)+'</button>';
  }).join("");
+}
+function fld(id,label,type,ph){
+ return '<div class="f"><label for="p_'+id+'">'+esc(label)+'</label>'+
+  (type==="area"?'<textarea id="p_'+id+'" data-p="'+id+'" placeholder="'+esc(ph||"")+'">'+esc(P[id])+'</textarea>'
+   :'<input id="p_'+id+'" data-p="'+id+'" type="'+type+'" value="'+esc(P[id])+'" placeholder="'+esc(ph||"")+'">')+'</div>';
 }
 function viewScreen(){
  var h="";
- h+='<div class="steps">'+[1,2,3,4].map(function(i){return '<div class="'+(i<=step?"on":"")+'"></div>'}).join("")+'</div>';
+ if(step<=5)h+='<div class="steps">'+[1,2,3,4,5].map(function(i){return '<div class="'+(i<=step?"on":"")+'"></div>'}).join("")+'</div>';
  if(step===1){
-  h+='<div class="card"><h2>ขั้นที่ 1 ผู้ป่วยใช้ยาอะไรอยู่</h2><p class="muted">แตะเลือกได้หลายอย่าง ดูจากถุงยาหรือซองยาที่บ้าน</p>';
-  ["coag","anti","bp","dm","other"].forEach(function(g){
-   h+='<h3>'+esc(DGROUPS[g])+'</h3>'+chips(DRUGS.filter(function(d){return d.g===g}),"drugs");
-  });
-  h+='<button class="btn wide" id="next" '+(sel.drugs.length?"":"disabled")+'>ถัดไป</button></div>';
+  h+='<div class="card"><h2>ขั้นที่ 1 ข้อมูลผู้ป่วยและประวัติ</h2>';
+  h+='<div class="warnbox"><b>ห้ามใส่ชื่อ นามสกุล หรือเลขบัตรประชาชน</b> ใช้เฉพาะรหัสผู้ป่วยที่ รพ.สต. กำหนดให้เท่านั้น</div>';
+  h+='<h3>ข้อมูลการเยี่ยม</h3>';
+  h+=fld("code","รหัสผู้ป่วย","text","เช่น A-012");
+  h+='<div class="grid2">'+fld("vol","รหัส อสม. ผู้คัดกรอง","text","")+fld("site","รพ.สต.","text","")+'</div>';
+  h+='<div class="grid2">'+fld("date","วันที่เยี่ยม","date")+fld("age","อายุ (ปี)","number","")+'</div>';
+  h+='<div class="f"><label for="p_sex">เพศ</label><select id="p_sex" data-p="sex">'+
+     ["","ชาย","หญิง"].map(function(v){return '<option value="'+v+'"'+(P.sex===v?" selected":"")+'>'+(v||"— ไม่ระบุ —")+'</option>'}).join("")+'</select></div>';
+  h+='<h3>โรคประจำตัว</h3><p class="muted">ถามจากผู้ป่วยหรือญาติ ดูจากสมุดประจำตัวได้ ถ้าไม่มีโรคใดเลยให้ข้ามไป</p>';
+  h+=chips(CONDS.filter(function(c){return c.g==="c"}),"conds");
+  h+='<h3>ภาวะอื่นที่ต้องถาม</h3>';
+  h+=chips(CONDS.filter(function(c){return c.g==="s"}),"conds");
+  h+=fld("allergy","ประวัติแพ้ยาหรือแพ้อาหาร","area","เช่น แพ้เพนิซิลลิน ผื่นขึ้น · ถ้าไม่มีให้เว้นว่าง");
+  h+=fld("note","หมายเหตุอื่น ๆ","area","เช่น อยู่คนเดียว ลูกมาดูแลสัปดาห์ละครั้ง");
+  h+='<button class="btn wide" id="next">ถัดไป</button></div>';
  }
  if(step===2){
-  h+='<div class="card"><h2>ขั้นที่ 2 ผู้ป่วยใช้สมุนไพรหรืออาหารอะไร</h2>';
+  h+='<div class="card"><h2>ขั้นที่ 2 ผู้ป่วยใช้ยาอะไรอยู่</h2><p class="muted">แตะเลือกได้หลายอย่าง ดูจากถุงยาหรือซองยาที่บ้าน</p>';
+  ["coag","anti","bp","dm","other"].forEach(function(g){
+   h+='<h3>'+esc(DGROUPS[g])+'</h3>'+chips(DRUGS.filter(function(d){return d.g===g}),"drugs");});
+  h+='<button class="btn wide" id="next" '+(sel.drugs.length?"":"disabled")+'>ถัดไป</button>';
+  h+='<button class="btn sec wide" id="back">ย้อนกลับ</button></div>';
+ }
+ if(step===3){
+  h+='<div class="card"><h2>ขั้นที่ 3 ใช้สมุนไพรหรืออาหารอะไร</h2>';
   h+='<p class="muted">ถามให้ครบทั้งของที่ซื้อเอง ของที่ปลูกเอง และอาหารเสริม ถ้าไม่มีให้กดข้าม</p>';
   ["h","f","x"].forEach(function(k){
    var t=k==="h"?"สมุนไพรและยาแผนไทย":(k==="f"?"ผลไม้และอาหาร":"ต้องระวังเป็นพิเศษ");
-   h+='<h3>'+t+'</h3>'+chips(HERBS.filter(function(x){return x.k===k}),"herbs");
-  });
+   h+='<h3>'+t+'</h3>'+chips(HERBS.filter(function(x){return x.k===k}),"herbs");});
   h+='<button class="btn wide" id="next">ถัดไป</button><button class="btn sec wide" id="back">ย้อนกลับ</button></div>';
  }
- if(step===3){
-  h+='<div class="card"><h2>ขั้นที่ 3 ได้รับตำรับยาสมุนไพรจาก รพ.สต. ไหม</h2>';
+ if(step===4){
+  h+='<div class="card"><h2>ขั้นที่ 4 ได้ตำรับยาสมุนไพรจาก รพ.สต. ไหม</h2>';
   h+='<p class="muted">ดูจากซองยาที่ รพ.สต. จ่ายให้ ส่วนนี้สำคัญเพราะหลายตำรับมีคำเตือนอยู่ในแนวทางฯ เอง</p>';
   h+=chips(FORMULAS,"forms");
   h+='<button class="btn wide" id="next">ถัดไป</button><button class="btn sec wide" id="back">ย้อนกลับ</button></div>';
  }
- if(step===4){
-  h+='<div class="card"><h2>ขั้นที่ 4 พบอาการเหล่านี้ไหม</h2><p class="muted">แตะอาการที่พบ ถ้าไม่พบให้กดดูผลได้เลย</p>';
+ if(step===5){
+  h+='<div class="card"><h2>ขั้นที่ 5 พบอาการเหล่านี้ไหม</h2><p class="muted">แตะอาการที่พบ ถ้าไม่พบให้กดดูผลได้เลย</p>';
   h+='<h3>ต้องโทร 1669 ทันที</h3>'+chips(REDFLAGS.filter(function(f){return f.sev===3}).map(function(f,i){return {id:"r3_"+i,th:f.th}}),"flags");
   h+='<h3>แจ้ง รพ.สต. ภายในวันนั้น</h3>'+chips(REDFLAGS.filter(function(f){return f.sev===2}).map(function(f,i){return {id:"r2_"+i,th:f.th}}),"flags");
   h+='<button class="btn wide" id="go">ดูผลการคัดกรอง</button><button class="btn sec wide" id="back">ย้อนกลับ</button></div>';
  }
- if(step===5)h=viewResult();
+ if(step===6)h=viewResult();
  M.innerHTML=h;
 }
 function viewResult(){
- var items=sel.herbs.concat(sel.forms);
- var res=matchRules(sel.drugs,items);
- var lv=levelOf(res);
+ var a=analyse();
  var urgent=sel.flags.filter(function(f){return f.indexOf("r3_")===0}).length>0;
  var h='<div class="card"><h2>ผลการคัดกรอง</h2>';
- if(urgent){
-  h+='<div class="res s3"><span class="tag">ฉุกเฉิน</span><div><b>โทร 1669 ทันที</b>พบอาการในกลุ่มที่ต้องเรียกรถพยาบาล อย่ารอผลการตรวจคู่ยา และอย่าบอกให้ผู้ป่วยหยุดยาเอง</div></div>';
+ h+='<p class="muted">รหัสผู้ป่วย '+esc(P.code||"ยังไม่ได้ใส่")+' · วันที่ '+esc(thDate(P.date))+'</p>';
+ if(urgent)h+='<div class="res s3"><span class="tag">ฉุกเฉิน</span><div><b>โทร 1669 ทันที</b>พบอาการในกลุ่มที่ต้องเรียกรถพยาบาล อย่ารอผลการตรวจคู่ยา และอย่าบอกให้ผู้ป่วยหยุดยาเอง</div></div>';
+ h+='<div class="res s'+a.lv.k+'"><span class="tag">'+esc(a.lv.t)+'</span><div>'+esc(a.lv.d)+
+    ' · คู่ยากับสมุนไพร '+a.res.length+' คู่ · คำเตือนตามประวัติ '+a.ca.length+' ข้อ</div></div>';
+ if(a.res.length){
+  h+='<h3>คู่ยากับสมุนไพรที่ต้องเฝ้าระวัง</h3>';
+  a.res.forEach(function(x){
+   h+='<div class="res s'+x.r.sev+'"><span class="tag">'+(x.r.sev===3?"แดง":"เหลือง")+'</span>';
+   h+='<div><b>'+esc(nameOf(x.r.h))+' กับ '+x.hit.map(nameOf).map(esc).join(", ")+'</b></div>';
+   h+='<b>เกิดอะไรขึ้น</b>'+esc(x.r.m)+'<b>ผลที่ตามมา</b>'+esc(x.r.c);
+   if(x.r.w&&x.r.w.length)h+='<b>สิ่งที่ต้องเฝ้าดู</b><ul class="tight">'+x.r.w.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+"</ul>";
+   if(x.r.r&&x.r.r.length)h+='<div class="muted" style="margin-top:5px;font-size:12px">อ้างอิง '+x.r.r.map(esc).join(" · ")+'</div>';
+   h+='</div>';});
  }
- h+='<div class="res s'+(lv.k===0?"0":lv.k)+'"><span class="tag">'+esc(lv.t)+'</span><div>'+esc(lv.d)+
-    ' · พบคู่ที่ต้องเฝ้าระวัง '+res.length+' คู่</div></div>';
- res.forEach(function(x){
-  h+='<div class="res s'+x.r.sev+'"><span class="tag">'+(x.r.sev===3?"แดง":"เหลือง")+'</span>';
-  h+='<div><b>'+esc(nameOf(x.r.h))+' กับ '+x.hit.map(nameOf).map(esc).join(", ")+'</b></div>';
-  h+='<b>เกิดอะไรขึ้น</b>'+esc(x.r.m);
-  h+='<b>ผลที่ตามมา</b>'+esc(x.r.c);
-  if(x.r.w&&x.r.w.length){h+='<b>สิ่งที่ต้องเฝ้าดู</b><ul class="tight">'+x.r.w.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+"</ul>"}
-  if(x.r.r&&x.r.r.length){h+='<div class="muted" style="margin-top:5px;font-size:12px">อ้างอิง '+x.r.r.map(esc).join(" · ")+'</div>'}
-  h+='</div>';
- });
- var fl=sel.flags.map(function(id){
-  var p=id.split("_"); var arr=REDFLAGS.filter(function(f){return f.sev===(p[0]==="r3"?3:2)});
-  return arr[+p[1]];
- }).filter(Boolean);
- if(fl.length){
+ if(a.ca.length){
+  h+='<h3>คำเตือนจากประวัติและโรคประจำตัว</h3>';
+  a.ca.forEach(function(x){
+   h+='<div class="res s'+x.sev+'"><span class="tag">'+(x.sev===3?"แดง":"เหลือง")+'</span>';
+   h+='<div><b>'+esc(x.ttl)+'</b></div>'+esc(x.m)+'<b>ต้องทำอย่างไร</b>'+esc(x.w);
+   h+='<div class="muted" style="margin-top:5px;font-size:12px">ที่มา '+esc(x.src)+'</div></div>';});
+ }
+ if(P.allergy)h+='<div class="res s2"><span class="tag">แพ้ยา</span><div><b>ประวัติแพ้</b>'+esc(P.allergy)+'</div>ตรวจสอบกับเจ้าหน้าที่ก่อนให้ผู้ป่วยได้รับตำรับใหม่ทุกครั้ง</div>';
+ if(a.fl.length){
   h+='<h3>อาการที่พบและสิ่งที่ต้องทำ</h3>';
-  fl.forEach(function(f){h+='<div class="res s'+f.sev+'"><b>'+esc(f.th)+'</b>'+esc(f.why)+'<br><b>ทำอย่างไร</b>'+esc(f.act)+'</div>'});
+  a.fl.forEach(function(f){h+='<div class="res s'+f.sev+'"><b>'+esc(f.th)+'</b>'+esc(f.why)+'<br><b>ทำอย่างไร</b>'+esc(f.act)+'</div>';});
  }
  h+='<div class="warnbox"><b>สิ่งที่ อสม. ไม่ทำ</b><br>ไม่บอกให้ผู้ป่วยหยุดยาแผนปัจจุบันเอง ไม่วินิจฉัยเอง หน้าที่เราคือสังเกต บันทึก และแจ้ง</div>';
- h+='<button class="btn wide" id="copy">คัดลอกข้อความสำหรับส่ง LINE</button>';
- h+='<button class="btn sec wide" id="save">บันทึกลงประวัติ</button>';
+ h+='<div class="row2"><button class="btn" id="copy">คัดลอกส่ง LINE</button><button class="btn sec" id="save">บันทึก</button></div>';
+ h+='<div class="row2"><button class="btn sec" id="prt">พิมพ์ / PDF</button><button class="btn sec" id="word">ดาวน์โหลด Word</button></div>';
  h+='<button class="btn sec wide" id="reset">เริ่มคัดกรองรายใหม่</button></div>';
  return h;
 }
-function summaryText(){
- var items=sel.herbs.concat(sel.forms);
- var res=matchRules(sel.drugs,items); var lv=levelOf(res);
+function summaryText(rec){
+ var a=rec?rec.a:analyse(), p=rec?rec.p:P, s=rec?rec.sel:sel;
  var L=["[คัดกรองยา-สมุนไพร Safe-HERB Stroke]"];
- L.push("ผลรวม: "+lv.t+" — "+lv.d);
- L.push("ยาที่ใช้: "+(sel.drugs.map(nameOf).join(", ")||"-"));
- L.push("สมุนไพร/อาหาร: "+(sel.herbs.map(nameOf).join(", ")||"-"));
- L.push("ตำรับจาก รพ.สต.: "+(sel.forms.map(nameOf).join(", ")||"-"));
- if(res.length){L.push("คู่ที่ต้องเฝ้าระวัง:");
-  res.forEach(function(x){L.push(" - ["+(x.r.sev===3?"แดง":"เหลือง")+"] "+nameOf(x.r.h)+" + "+x.hit.map(nameOf).join(", ")+" : "+x.r.c)})}
- var fl=sel.flags.map(function(id){var p=id.split("_");
-  var arr=REDFLAGS.filter(function(f){return f.sev===(p[0]==="r3"?3:2)});return arr[+p[1]]}).filter(Boolean);
- if(fl.length){L.push("อาการที่พบ:");fl.forEach(function(f){L.push(" - "+f.th+" ("+f.act+")")})}
- L.push("","(สร้างจากแอป Safe-HERB Stroke ฐานข้อมูลรุ่น "+KB_VERSION+")");
+ L.push("รหัสผู้ป่วย: "+(p.code||"-")+" · รพ.สต. "+(p.site||"-")+" · วันที่ "+thDate(p.date));
+ L.push("ผลรวม: "+a.lv.t+" — "+a.lv.d);
+ if(p.age)L.push("อายุ "+p.age+" ปี"+(p.sex?" · "+p.sex:""));
+ if(s.conds.length)L.push("โรคประจำตัว/ภาวะ: "+s.conds.map(nameOf).join(", "));
+ if(p.allergy)L.push("แพ้ยา/อาหาร: "+p.allergy);
+ L.push("ยาที่ใช้: "+(s.drugs.map(nameOf).join(", ")||"-"));
+ L.push("สมุนไพร/อาหาร: "+(s.herbs.map(nameOf).join(", ")||"-"));
+ L.push("ตำรับจาก รพ.สต.: "+(s.forms.map(nameOf).join(", ")||"-"));
+ if(a.res.length){L.push("คู่ที่ต้องเฝ้าระวัง:");
+  a.res.forEach(function(x){L.push(" - ["+(x.r.sev===3?"แดง":"เหลือง")+"] "+nameOf(x.r.h)+" + "+x.hit.map(nameOf).join(", ")+" : "+x.r.c)});}
+ if(a.ca.length){L.push("คำเตือนตามประวัติ:");
+  a.ca.forEach(function(x){L.push(" - ["+(x.sev===3?"แดง":"เหลือง")+"] "+x.ttl+" : "+x.w)});}
+ if(a.fl.length){L.push("อาการที่พบ:");a.fl.forEach(function(f){L.push(" - "+f.th+" ("+f.act+")")});}
+ if(p.note)L.push("หมายเหตุ: "+p.note);
+ L.push("","("+APP.name+" รุ่น "+APP.version+" ฐานข้อมูล "+APP.kb+")");
  return L.join("\n");
 }
 
+/* ---------- รายงานสำหรับพิมพ์ / Word ---------- */
+function reportHTML(rec){
+ var a=rec?rec.a:analyse(), p=rec?rec.p:P, s=rec?rec.sel:sel;
+ var rows=function(t,v){return '<tr><th>'+esc(t)+'</th><td>'+(v||"-")+'</td></tr>'};
+ var lvc={3:"#c62828",2:"#e08a00",0:"#2e7d32",w:"#90a4ae"}[a.lv.k];
+ var h='<div class="doc">';
+ h+='<h1>แบบบันทึกการคัดกรองยากับสมุนไพรรายผู้ป่วย</h1>';
+ h+='<div class="dsub">'+esc(APP.proj)+' · '+esc(APP.org)+'</div>';
+ h+='<h2>ส่วนที่ 1 ข้อมูลการเยี่ยม</h2><table>';
+ h+=rows("รหัสผู้ป่วย",esc(p.code));
+ h+=rows("รหัส อสม. ผู้คัดกรอง",esc(p.vol));
+ h+=rows("รพ.สต.",esc(p.site));
+ h+=rows("วันที่เยี่ยม",esc(thDate(p.date)));
+ h+=rows("อายุ / เพศ",esc((p.age?p.age+" ปี":"-")+(p.sex?" · "+p.sex:"")));
+ h+='</table>';
+ h+='<h2>ส่วนที่ 2 ประวัติผู้ป่วย</h2><table>';
+ h+=rows("โรคประจำตัวและภาวะอื่น",esc(s.conds.map(nameOf).join(" · ")));
+ h+=rows("ประวัติแพ้ยาหรือแพ้อาหาร",esc(p.allergy));
+ h+=rows("หมายเหตุ",esc(p.note));
+ h+='</table>';
+ h+='<h2>ส่วนที่ 3 สิ่งที่ผู้ป่วยใช้อยู่</h2><table>';
+ h+=rows("ยาแผนปัจจุบัน",esc(s.drugs.map(nameOf).join(" · ")));
+ h+=rows("สมุนไพรและอาหาร",esc(s.herbs.map(nameOf).join(" · ")));
+ h+=rows("ตำรับจาก รพ.สต.",esc(s.forms.map(nameOf).join(" · ")));
+ h+='</table>';
+ h+='<h2>ส่วนที่ 4 ผลการคัดกรอง</h2>';
+ h+='<p><b style="color:'+lvc+'">ระดับ '+esc(a.lv.t)+'</b> — '+esc(a.lv.d)+
+    ' (คู่ยากับสมุนไพร '+a.res.length+' คู่ · คำเตือนตามประวัติ '+a.ca.length+' ข้อ)</p>';
+ if(a.res.length){
+  h+='<table><tr><th style="width:26%">คู่ที่พบ</th><th style="width:12%">ระดับ</th><th>ผลที่ตามมาและสิ่งที่ต้องเฝ้าดู</th></tr>';
+  a.res.forEach(function(x){h+='<tr><td>'+esc(nameOf(x.r.h))+' + '+x.hit.map(nameOf).map(esc).join(", ")+
+   '</td><td>'+(x.r.sev===3?"แดง":"เหลือง")+'</td><td>'+esc(x.r.c)+
+   (x.r.w&&x.r.w.length?'<br><i>เฝ้าดู: '+x.r.w.map(esc).join(" · ")+'</i>':"")+'</td></tr>';});
+  h+='</table>';
+ }
+ if(a.ca.length){
+  h+='<p style="margin:10px 0 3px"><b>คำเตือนจากประวัติและโรคประจำตัว</b></p>';
+  h+='<table><tr><th style="width:34%">เรื่อง</th><th style="width:10%">ระดับ</th><th>ต้องทำอย่างไร</th></tr>';
+  a.ca.forEach(function(x){h+='<tr><td>'+esc(x.ttl)+'</td><td>'+(x.sev===3?"แดง":"เหลือง")+
+   '</td><td>'+esc(x.w)+'</td></tr>';});
+  h+='</table>';
+ }
+ h+='<h2>ส่วนที่ 5 อาการที่พบและการจัดการ</h2>';
+ h+='<p>'+(a.fl.length?a.fl.map(function(f){return esc(f.th)+" — "+esc(f.act)}).join("<br>"):"ไม่พบอาการเตือน")+'</p>';
+ h+='<table>'+rows("การจัดการ",'☐ แจ้ง รพ.สต. วันนี้&nbsp;&nbsp; ☐ ปรึกษาทาง LINE&nbsp;&nbsp; ☐ โทร 1669&nbsp;&nbsp; ☐ ติดตามเยี่ยมซ้ำ')+
+    rows("ใช้แอปช่วยคัดกรองครั้งนี้",'☑ ใช้')+'</table>';
+ h+='<div class="sig"><div>ลงชื่อ ..............................................<br>ผู้คัดกรอง (อสม.)</div>'+
+    '<div>ลงชื่อ ..............................................<br>เจ้าหน้าที่ รพ.สต. ผู้รับรายงาน</div></div>';
+ h+='<div class="ft">สร้างจาก '+esc(APP.name)+' รุ่น '+esc(APP.version)+' ฐานข้อมูล '+esc(APP.kb)+
+    ' · ผู้พัฒนา '+esc(APP.dev)+' '+esc(APP.org)+
+    '<br>เอกสารนี้ไม่มีชื่อหรือเลขประจำตัวผู้ป่วย เป็นเครื่องมือช่วยเฝ้าระวังและส่งต่อ ไม่ใช่เครื่องมือวินิจฉัย</div>';
+ h+='</div>';
+ return h;
+}
+function doPrint(rec){
+ RPT.innerHTML=reportHTML(rec);
+ setTimeout(function(){ try{window.print();}catch(e){ alert("เครื่องนี้สั่งพิมพ์จากแอปไม่ได้ ให้ใช้ปุ่ม ดาวน์โหลด Word แทน"); } },60);
+}
+function doWord(rec){
+ var p=rec?rec.p:P;
+ var html='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">'+
+  '<head><meta charset="utf-8"><title>แบบบันทึกการคัดกรอง</title><style>'+
+  'body{font-family:"TH Sarabun New","Sarabun",sans-serif;font-size:15pt}'+
+  'h1{font-size:18pt;text-align:center;margin:0 0 2px}.dsub{text-align:center;font-size:12pt;color:#666;margin-bottom:12px}'+
+  'h2{font-size:14pt;color:#1F4E79;border-bottom:1pt solid #1F4E79;padding-bottom:2px;margin:14px 0 6px}'+
+  'table{width:100%;border-collapse:collapse;font-size:13pt;margin:4px 0}'+
+  'th,td{border:1pt solid #999;padding:4px 6px;text-align:left;vertical-align:top}th{background:#eaf1f8;width:30%}'+
+  '.sig{margin-top:24px}.ft{margin-top:14px;border-top:1pt solid #ccc;padding-top:5px;font-size:11pt;color:#666}'+
+  '</style></head><body>'+reportHTML(rec).replace(/class="doc"/,'')+'<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function(){
+    navigator.serviceWorker.register("sw.js").catch(function(){ /* ใช้งานต่อได้ตามปกติ */ });
+  });
+}
+</script>
+</body></html>';
+ var fn="คัดกรอง_"+(p.code||"ไม่ระบุรหัส")+"_"+(p.date||"")+".doc";
+ dl(new Blob(["\ufeff"+html],{type:"application/msword"}),fn);
+}
+function dl(blob,fn){
+ try{
+  var u=URL.createObjectURL(blob), a=document.createElement("a");
+  a.href=u; a.download=fn; document.body.appendChild(a); a.click();
+  setTimeout(function(){document.body.removeChild(a);URL.revokeObjectURL(u);},1500);
+ }catch(e){ alert("เครื่องนี้ดาวน์โหลดไฟล์จากแอปไม่ได้ ให้ใช้ปุ่ม คัดลอกส่ง LINE แทน"); }
+}
+function exportCSV(){
+ var hist=store("sh_hist")||[];
+ if(!hist.length){alert("ยังไม่มีประวัติให้ส่งออก");return;}
+ var head=["วันที่บันทึก","รหัสผู้ป่วย","รหัส อสม.","รพ.สต.","วันที่เยี่ยม","อายุ","เพศ","โรคประจำตัวและภาวะ",
+  "แพ้ยา/อาหาร","ยาแผนปัจจุบัน","สมุนไพรและอาหาร","ตำรับ รพ.สต.","อาการที่พบ","ระดับ",
+  "จำนวนคู่เสี่ยง","รายละเอียดคู่เสี่ยง","จำนวนคำเตือนตามประวัติ","รายละเอียดคำเตือนตามประวัติ","หมายเหตุ"];
+ var qte=function(v){return '"'+String(v==null?"":v).replace(/"/g,'""')+'"'};
+ var lines=[head.map(qte).join(",")];
+ hist.forEach(function(r){
+  var a=r.a,p=r.p,s=r.sel;
+  lines.push([r.t,p.code,p.vol,p.site,p.date,p.age,p.sex,s.conds.map(nameOf).join(" | "),p.allergy,
+   s.drugs.map(nameOf).join(" | "),s.herbs.map(nameOf).join(" | "),s.forms.map(nameOf).join(" | "),
+   (a.fl||[]).map(function(f){return f.th}).join(" | "),a.lv.t,
+   a.res.length,a.res.map(function(x){return nameOf(x.r.h)+"+"+x.hit.map(nameOf).join("/")+"("+(x.r.sev===3?"แดง":"เหลือง")+")"}).join(" | "),
+   a.ca.length,a.ca.map(function(x){return x.ttl+"("+(x.sev===3?"แดง":"เหลือง")+")"}).join(" | "),p.note
+  ].map(qte).join(","));
+ });
+ dl(new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}),
+    "SafeHERB_ประวัติคัดกรอง_"+new Date().toISOString().slice(0,10)+".csv");
+}
+
 /* ---------- 2 ค้นหา ---------- */
-var q="";
+function allItems(){
+ var a=[];
+ HERBS.forEach(function(h){a.push({kind:"h",id:h.id,th:h.th,alt:h.alt||[],sub:h.k==="f"?"ผลไม้และอาหาร":(h.k==="x"?"ต้องระวังเป็นพิเศษ":"สมุนไพรและยาแผนไทย")})});
+ FORMULAS.forEach(function(f){a.push({kind:"f",id:f.id,th:f.th,alt:[],sub:"ตำรับที่ รพ.สต. จ่ายได้"})});
+ DRUGS.forEach(function(d){a.push({kind:"d",id:d.id,th:d.th,alt:[d.en],sub:DGROUPS[d.g]})});
+ PHC.forEach(function(p){a.push({kind:"p",id:"phc"+p.no,th:p.n,alt:[],sub:"สมุนไพรสาธารณสุขมูลฐาน · "+p.sym})});
+ return a;
+}
 function viewSearch(){
  var items=allItems();
  var list=q?items.filter(function(x){
   var s=(x.th+" "+(x.alt||[]).join(" ")+" "+x.sub).toLowerCase();
   return s.indexOf(q.toLowerCase())>=0}):items;
- var h='<div class="card"><h2>ค้นหา</h2><input type="search" id="q" placeholder="พิมพ์ชื่อยา สมุนไพร หรือตำรับ" value="'+esc(q)+'">';
- h+='<p class="muted" style="margin:8px 0 0">พบ '+list.length+' รายการ</p></div>';
+ var h='<div class="card"><h2>ค้นหา</h2><input type="search" id="q" placeholder="พิมพ์ชื่อยา สมุนไพร ตำรับ หรืออาการ" value="'+esc(q)+'">';
+ h+='<p class="muted" style="margin:8px 0 0">พบ '+list.length+' รายการ จากทั้งหมด '+items.length+'</p></div>';
  list.slice(0,80).forEach(function(x){
   h+='<div class="item" data-open="'+x.kind+":"+esc(x.id)+'"><h4>'+esc(x.th)+'</h4><div class="meta">'+esc(x.sub)+
-     (x.alt&&x.alt.length?" · "+esc(x.alt.join(", ")):"")+'</div></div>';
- });
+     (x.alt&&x.alt.length?" · "+esc(x.alt.join(", ")):"")+'</div></div>';});
  if(list.length>80)h+='<p class="muted">แสดง 80 รายการแรก พิมพ์เพิ่มเพื่อค้นให้แคบลง</p>';
  M.innerHTML=h;
- var el=$("#q"); if(el){el.oninput=function(){q=el.value;var p=el.selectionStart;viewSearch();
-  var n=$("#q"); if(n){n.focus();try{n.setSelectionRange(p,p)}catch(e){}}}}
+ var el=$("#q"); if(el){el.oninput=function(){q=el.value;var pos=el.selectionStart;viewSearch();
+  var n=$("#q"); if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(e){}}};}
+}
+function condsForFormula(f){
+ var out=[];
+ CMATCH.forEach(function(m){
+  var s=m.where==="no_use"?(f.no_use||""):(f.caution||[]).join(" ");
+  if(m.kw.some(function(k){return s.indexOf(k)>=0}))
+   out.push({c:nameOf(m.c),kind:m.where==="no_use"?"ห้ามใช้":"ระวัง"});});
+ return out;
 }
 function viewDetail(kind,id){
  var h='<button class="back" id="bk">← กลับ</button>';
+ if(kind==="p"){
+  var x=null; PHC.forEach(function(v){if("phc"+v.no===id)x=v});
+  if(!x){M.innerHTML=h+'<div class="card">ไม่พบรายการ</div>';return;}
+  h+='<div class="card"><h2>'+esc(x.n)+'</h2>';
+  h+='<p class="muted">รายการที่ '+x.no+' ในบัญชีสมุนไพรสาธารณสุขมูลฐาน · '+esc(PSYS[x.sys])+'</p>';
+  h+='<div class="kv"><b>ใช้ดูแลอาการ</b>'+esc(x.sym)+'</div>';
+  h+='<div class="kv"><b>ส่วนที่ใช้</b>'+esc(x.part)+'</div>';
+  h+='<div class="kv"><b>วิธีใช้ตามภูมิปัญญา</b>'+esc(x.use)+'</div>';
+  if(x.warn)h+='<div class="res s2"><span class="tag">ข้อควรระวัง</span><div>'+esc(x.warn)+'</div></div>';
+  if(x.link){
+   h+='<div class="res s3"><span class="tag">มีในฐานอันตรกิริยา</span><div>สมุนไพรชนิดนี้อยู่ในฐานข้อมูลคู่ยาของแอปด้วย แตะดูรายละเอียดได้</div></div>';
+   h+='<button class="btn wide" data-open="h:'+esc(x.link)+'">ดูคู่ยาที่ต้องเฝ้าระวังของ'+esc(x.n)+'</button>';
+  } else {
+   h+='<div class="note">ยังไม่พบรายงานอันตรกิริยาที่ชัดเจนของสมุนไพรชนิดนี้กับยาที่ผู้ป่วยสโตรกใช้ แต่หลักสามข้อยังใช้เสมอ คือ ปริมาณเป็นตัวตัดสิน กินให้สม่ำเสมอ และของที่ไม่มีฉลากให้ถือเป็นสีแดงไว้ก่อน</div>';
+  }
+  h+='</div>'; M.innerHTML=h; return;
+ }
  if(kind==="f"){
   var f=byId(FORMULAS,id);
   h+='<div class="card"><h2>'+esc(f.th)+'</h2>';
@@ -769,17 +1294,23 @@ function viewDetail(kind,id){
   h+='<div class="kv"><b>ข้อควรระวัง</b><ul class="tight">'+f.caution.map(function(c){return "<li>"+esc(c)+"</li>"}).join("")+'</ul></div>';
   h+='<div class="kv"><b>อาการไม่พึงประสงค์</b>'+esc(f.ae)+'</div>';
   if(f.note)h+='<div class="note">'+esc(f.note)+'</div>';
-  h+='<div class="muted" style="margin-top:9px;font-size:12px">ที่มา แนวทางการรักษาอาการเจ็บป่วยด้วยยาสมุนไพรในระบบบริการปฐมภูมิ ฉบับ พ.ศ. 2568 กรมการแพทย์แผนไทยและการแพทย์ทางเลือก</div></div>';
+  var cf=condsForFormula(f);
+  if(cf.length){h+='<div class="kv"><b>ภาวะของผู้ป่วยที่ต้องถามก่อนจ่ายตำรับนี้</b>'+
+    cf.map(function(c){return '<span class="pill '+(c.kind==="ห้ามใช้"?"ac":"pep")+'">'+esc(c.c)+" — "+c.kind+'</span>'}).join(" ")+'</div>';}
+  h+='<div class="muted" style="margin-top:9px;font-size:12px">ที่มา แนวทางการรักษาอาการเจ็บป่วยด้วยยาสมุนไพรในระบบบริการปฐมภูมิ ฉบับ พ.ศ. 2568</div></div>';
  } else if(kind==="h"){
-  var x=byId(HERBS,id);
-  h+='<div class="card"><h2>'+esc(x.th)+'</h2>';
-  if(x.alt&&x.alt.length)h+='<p class="muted">เรียกอีกชื่อว่า '+esc(x.alt.join(", "))+'</p>';
-  h+='<div class="kv"><b>ชาวบ้านใช้ทำอะไร</b>'+esc(x.use||"-")+'</div>';
-  h+='<div class="kv"><b>รูปแบบที่พบ</b>'+esc(x.form||"-")+'</div>';
-  h+='<div class="kv"><b>เรื่องที่ต้องระวัง</b>'+esc(x.risk||"-")+'</div></div>';
+  var x2=byId(HERBS,id);
+  h+='<div class="card"><h2>'+esc(x2.th)+'</h2>';
+  if(x2.alt&&x2.alt.length)h+='<p class="muted">เรียกอีกชื่อว่า '+esc(x2.alt.join(", "))+'</p>';
+  h+='<div class="kv"><b>ชาวบ้านใช้ทำอะไร</b>'+esc(x2.use||"-")+'</div>';
+  h+='<div class="kv"><b>รูปแบบที่พบ</b>'+esc(x2.form||"-")+'</div>';
+  h+='<div class="kv"><b>เรื่องที่ต้องระวัง</b>'+esc(x2.risk||"-")+'</div>';
+  var ph=null; PHC.forEach(function(v){if(v.link===id)ph=v});
+  if(ph)h+='<div class="note">อยู่ในบัญชีสมุนไพรสาธารณสุขมูลฐานด้วย (รายการที่ '+ph.no+') ใช้ดูแลอาการ '+esc(ph.sym)+'</div>';
+  h+='</div>';
  } else {
-  var d=byId(DRUGS,id);
-  h+='<div class="card"><h2>'+esc(d.th)+'</h2><p class="muted">'+esc(d.en)+' · '+esc(DGROUPS[d.g])+'</p></div>';
+  var dd=byId(DRUGS,id);
+  h+='<div class="card"><h2>'+esc(dd.th)+'</h2><p class="muted">'+esc(dd.en)+' · '+esc(DGROUPS[dd.g])+'</p></div>';
  }
  var rs=RULES.filter(function(r){return r.h===id||(kind==="d"&&(r.d||[]).indexOf(id)>=0)});
  if(rs.length){
@@ -787,25 +1318,64 @@ function viewDetail(kind,id){
   rs.sort(function(a,b){return b.sev-a.sev}).forEach(function(r){
    var other=kind==="d"?nameOf(r.h):(r.d||[]).map(nameOf).join(", ");
    h+='<div class="res s'+r.sev+'"><span class="tag">'+(r.sev===3?"แดง":"เหลือง")+'</span><div><b>'+esc(other)+'</b></div>'+
-      esc(r.c)+(r.w&&r.w.length?'<b>สิ่งที่ต้องเฝ้าดู</b><ul class="tight">'+r.w.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+"</ul>":"")+'</div>';
-  });
+      esc(r.c)+(r.w&&r.w.length?'<b>สิ่งที่ต้องเฝ้าดู</b><ul class="tight">'+r.w.map(function(w){return "<li>"+esc(w)+"</li>"}).join("")+"</ul>":"")+'</div>';});
   h+='</div>';
  }
  M.innerHTML=h;
 }
 
-/* ---------- 3 ตำรับ ---------- */
-function viewFormulas(){
- var h='<div class="card"><h2>ตำรับที่ รพ.สต. และอนามัย จ่ายได้</h2>'+
-  '<p class="muted">14 ตำรับในหมวดผู้ป่วยระยะกลางและโรคหลอดเลือดสมอง ตามแนวทางเวชปฏิบัติปฐมภูมิ พ.ศ. 2568 แตะเพื่อดูฉบับเต็ม</p>'+
-  '<div class="note"><b>6 จาก 12 ตำรับในหมวดนี้ มีคำเตือนเรื่องยาต้านการแข็งตัวของเลือดและยาต้านเกล็ดเลือดเขียนไว้ในแนวทางฯ เอง</b> และ 4 ใน 6 ตำรับนั้นเป็นตำรับที่ผู้ประกอบวิชาชีพทั่วไปสั่งใช้ได้</div></div>';
- FORMULAS.forEach(function(f){
-  h+='<div class="item" data-open="f:'+esc(f.id)+'"><h4>'+esc(f.no)+'. '+esc(f.th)+'</h4>'+
-     '<div class="meta">'+esc(f.ind)+'</div><div style="margin-top:6px">'+
-     (f.cond?'<span class="pill cond">ต้องมีแพทย์แผนไทย</span>':'<span class="pill free">สั่งใช้ได้ทั่วไป</span>')+
-     (f.flagAC?'<span class="pill ac">'+(f.flagAC==="ห้าม"?"ห้ามใช้กับวาร์ฟาริน":"เตือนยาต้านการแข็งตัว")+'</span>':"")+
-     (f.flagPepper?'<span class="pill pep">พริกไทยสูง</span>':"")+'</div></div>';
- });
+/* ---------- 3 ความรู้ ---------- */
+function viewKnow(){
+ var h='<div class="segs">'+
+  [["form","ตำรับ รพ.สต."],["phc","สมุนไพรพื้นฐาน"],["about","เกี่ยวกับแอป"]].map(function(s){
+   return '<button data-sub="'+s[0]+'" aria-selected="'+(KSUB===s[0])+'">'+s[1]+'</button>'}).join("")+'</div>';
+ if(KSUB==="form"){
+  h+='<div class="card"><h2>ตำรับที่ รพ.สต. และอนามัยจ่ายได้</h2>'+
+   '<p class="muted">14 ตำรับในหมวดผู้ป่วยระยะกลางและโรคหลอดเลือดสมอง ตามแนวทางเวชปฏิบัติปฐมภูมิ พ.ศ. 2568 แตะเพื่อดูฉบับเต็ม</p>'+
+   '<div class="note"><b>6 จาก 12 ตำรับในหมวดนี้ มีคำเตือนเรื่องยาต้านการแข็งตัวของเลือดและยาต้านเกล็ดเลือดเขียนไว้ในแนวทางฯ เอง</b> และ 4 ใน 6 ตำรับนั้นเป็นตำรับที่ผู้ประกอบวิชาชีพทั่วไปสั่งใช้ได้</div></div>';
+  FORMULAS.forEach(function(f){
+   h+='<div class="item" data-open="f:'+esc(f.id)+'"><h4>'+esc(f.no)+'. '+esc(f.th)+'</h4>'+
+      '<div class="meta">'+esc(f.ind)+'</div><div style="margin-top:6px">'+
+      (f.cond?'<span class="pill cond">ต้องมีแพทย์แผนไทย</span>':'<span class="pill free">สั่งใช้ได้ทั่วไป</span>')+
+      (f.flagAC?'<span class="pill ac">'+(f.flagAC==="ห้าม"?"ห้ามใช้กับวาร์ฟาริน":"เตือนยาต้านการแข็งตัว")+'</span>':"")+
+      (f.flagPepper?'<span class="pill pep">พริกไทยสูง</span>':"")+'</div></div>';});
+ }
+ if(KSUB==="phc"){
+  h+='<div class="card"><h2>สมุนไพรในงานสาธารณสุขมูลฐาน</h2>'+
+   '<p class="muted">62 รายการที่กระทรวงสาธารณสุขคัดเลือกไว้ให้ประชาชนใช้ดูแลอาการเจ็บป่วยเบื้องต้นที่บ้าน เป็นพืช 61 ชนิด และอีกหนึ่งรายการคือน้ำแข็ง ใช้เป็นความรู้ให้ผู้ป่วยและญาติ แตะเพื่อดูวิธีใช้</p>'+
+   '<div class="note">ส่วนนี้ใช้ถามผู้ป่วยได้ตรงจุด เพราะของเหล่านี้อยู่ในบ้านจริง ปลูกเองบ้าง ซื้อตลาดบ้าง และผู้ป่วยมักไม่คิดว่าเป็นยา เมื่อถามว่าใช้สมุนไพรไหม จะตอบว่าไม่ใช้ ทั้งที่กินขิงกินกระเทียมอยู่ทุกวัน<br><b>'+
+   PHC.filter(function(p){return p.link}).length+' รายการในบัญชีนี้อยู่ในฐานข้อมูลคู่ยาของแอปด้วย</b> จะมีป้ายกำกับไว้</div></div>';
+  Object.keys(PSYS).forEach(function(sys){
+   var list=PHC.filter(function(p){return p.sys===sys});
+   if(!list.length)return;
+   h+='<div class="card"><h2>'+esc(PSYS[sys])+' <span class="muted">('+list.length+')</span></h2>';
+   list.forEach(function(p){
+    h+='<div class="item" data-open="p:phc'+p.no+'"><h4>'+p.no+'. '+esc(p.n)+'</h4>'+
+       '<div class="meta">'+esc(p.sym)+' · ส่วนที่ใช้ '+esc(p.part)+'</div>'+
+       ((p.link||p.warn)?'<div style="margin-top:6px">'+
+         (p.link?'<span class="pill link">มีในฐานคู่ยา</span>':"")+
+         (p.warn?'<span class="pill pep">มีข้อควรระวัง</span>':"")+'</div>':"")+'</div>';});
+   h+='</div>';});
+ }
+ if(KSUB==="about"){
+  h+='<div class="card"><h2>เกี่ยวกับแอปนี้</h2>';
+  h+='<div class="kv"><b>ชื่อแอป</b>'+esc(APP.name)+'</div>';
+  h+='<div class="kv"><b>รุ่น</b>'+esc(APP.version)+' · ฐานข้อมูลปรับปรุง '+esc(APP.kb)+'</div>';
+  h+='<div class="kv"><b>ผู้พัฒนา</b>'+esc(APP.dev)+'</div>';
+  h+='<div class="kv"><b>หน่วยงาน</b>'+esc(APP.org)+'</div>';
+  h+='<div class="kv"><b>โครงการ</b>'+esc(APP.proj)+'</div>';
+  h+='<h3>ขนาดฐานข้อมูล</h3><ul class="tight">'+
+     '<li>ยาแผนปัจจุบัน '+DRUGS.length+' รายการ</li>'+
+     '<li>สมุนไพรและอาหาร '+HERBS.length+' รายการ</li>'+
+     '<li>ตำรับที่ รพ.สต. จ่ายได้ '+FORMULAS.length+' ตำรับ</li>'+
+     '<li>คู่ยากับสมุนไพรที่ต้องเฝ้าระวัง '+RULES.length+' คู่</li>'+
+     '<li>โรคประจำตัวและภาวะที่ตรวจสอบ '+CONDS.length+' รายการ</li>'+
+     '<li>สมุนไพรสาธารณสุขมูลฐาน '+PHC.length+' รายการ</li>'+
+     '<li>อาการเตือน '+REDFLAGS.length+' รายการ · แบบทดสอบ '+QUIZ.length+' ข้อ</li></ul>';
+  h+='<h3>แหล่งอ้างอิง</h3><ul class="tight">'+APP.src.map(function(s){return "<li>"+esc(s)+"</li>"}).join("")+'</ul>';
+  h+='<div class="warnbox"><b>ข้อจำกัด</b><br>แอปนี้เป็นเครื่องมือช่วยคัดกรองเพื่อการเฝ้าระวังและส่งต่อ ไม่ใช่เครื่องมือวินิจฉัย และไม่ใช้แทนการตัดสินใจของเภสัชกรหรือแพทย์ ข้อมูลทั้งหมดเก็บอยู่ในเครื่องของผู้ใช้เท่านั้น ไม่ถูกส่งออกไปยังเซิร์ฟเวอร์ใด</div>';
+  h+='</div>';
+ }
  M.innerHTML=h;
 }
 
@@ -814,10 +1384,10 @@ function viewFlags(){
  var h='<div class="card"><h2>อาการเตือนที่ต้องรู้</h2><p class="muted">แบ่งเป็นสองกลุ่มตามความเร่งด่วน</p></div>';
  h+='<div class="card"><h2 style="color:var(--red)">โทร 1669 ทันที</h2>';
  REDFLAGS.filter(function(f){return f.sev===3}).forEach(function(f){
-  h+='<div class="res s3"><b>'+esc(f.th)+'</b>'+esc(f.why)+'</div>'});
+  h+='<div class="res s3"><b>'+esc(f.th)+'</b>'+esc(f.why)+'</div>';});
  h+='</div><div class="card"><h2 style="color:var(--yel)">แจ้ง รพ.สต. ภายในวันนั้น</h2>';
  REDFLAGS.filter(function(f){return f.sev===2}).forEach(function(f){
-  h+='<div class="res s2"><b>'+esc(f.th)+'</b>'+esc(f.why)+'</div>'});
+  h+='<div class="res s2"><b>'+esc(f.th)+'</b>'+esc(f.why)+'</div>';});
  h+='</div><div class="card"><div class="warnbox"><b>จำสามข้อนี้</b><br>'+
   '1. ปริมาณเป็นตัวตัดสิน กระเทียมในกับข้าวไม่ใช่ปัญหา แคปซูลและยาลูกกลอนคือปัญหา<br>'+
   '2. ผักใบเขียวกับวาร์ฟาริน ให้กินสม่ำเสมอ ไม่ใช่ให้งด<br>'+
@@ -834,6 +1404,7 @@ function viewQuiz(){
   h='<div class="card"><h2>ผลการทดสอบ</h2>'+
    '<div class="res s'+(pct>=70?"0":"2")+'"><span class="tag">'+pct+'%</span><div>ตอบถูก '+qscore+' จาก '+QUIZ.length+' ข้อ'+
    (pct>=70?" ผ่านเกณฑ์":" ยังไม่ถึงเกณฑ์ 70% ลองทบทวนแล้วทำใหม่")+'</div></div>'+
+   '<div class="note">คะแนนนี้เป็นการฝึกฝนส่วนตัว ไม่ใช่คะแนนแบบทดสอบก่อน-หลังอบรมของงานวิจัย</div>'+
    '<button class="btn wide" id="again">ทำใหม่อีกครั้ง</button></div>';
   M.innerHTML=h; return;
  }
@@ -842,12 +1413,10 @@ function viewQuiz(){
  h+='<div class="q">'+esc(Q.q)+'</div>';
  Q.a.forEach(function(a,i){
   var cls=""; if(qans!==null){ if(i===Q.c)cls="ok"; else if(i===qans)cls="no"; }
-  h+='<button class="opt '+cls+'" data-a="'+i+'" '+(qans!==null?"disabled":"")+'>'+esc(a)+'</button>';
- });
+  h+='<button class="opt '+cls+'" data-a="'+i+'" '+(qans!==null?"disabled":"")+'>'+esc(a)+'</button>';});
  if(qans!==null){
   h+='<div class="note"><b>'+(qans===Q.c?"ถูกต้อง":"ยังไม่ใช่")+'</b><br>'+esc(Q.why)+'</div>';
-  h+='<button class="btn wide" id="nextq">ข้อถัดไป</button>';
- }
+  h+='<button class="btn wide" id="nextq">ข้อถัดไป</button>';}
  h+='</div>';
  M.innerHTML=h;
 }
@@ -855,15 +1424,20 @@ function viewQuiz(){
 /* ---------- 6 ประวัติ ---------- */
 function viewHistory(){
  var hist=store("sh_hist")||[];
- var h='<div class="card"><h2>ประวัติการคัดกรอง</h2><p class="muted">เก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งออกไปไหน ไม่มีชื่อผู้ป่วย</p>';
- if(!hist.length)h+='<p class="muted">ยังไม่มีรายการ</p>';
+ var h='<div class="card"><h2>ประวัติการคัดกรอง</h2>'+
+  '<p class="muted">เก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งออกไปไหน ไม่มีชื่อผู้ป่วย มีทั้งหมด '+hist.length+' รายการ</p>';
+ if(hist.length)h+='<div class="row2"><button class="btn sec" id="csv">ส่งออกทั้งหมดเป็น CSV</button><button class="btn sec" id="clr">ลบทั้งหมด</button></div>';
+ else h+='<p class="muted">ยังไม่มีรายการ</p>';
  h+='</div>';
- hist.slice().reverse().forEach(function(x,i){
-  h+='<div class="card"><div class="muted">'+esc(x.t)+'</div><div class="res s'+(x.lv===0?"0":x.lv)+'">'+
-     '<span class="tag">'+esc(x.lvt)+'</span><div>'+esc(x.sum)+'</div></div>'+
-     '<textarea readonly>'+esc(x.txt)+'</textarea></div>';
- });
- if(hist.length)h+='<div class="card"><button class="btn sec wide" id="clr">ลบประวัติทั้งหมด</button></div>';
+ var lvc={3:"#c62828",2:"#e08a00",0:"#2e7d32",w:"#90a4ae"};
+ hist.slice().reverse().forEach(function(r,i){
+  var idx=hist.length-1-i;
+  h+='<div class="rec"><div class="hd"><span>'+esc(r.p.code||"ไม่ระบุรหัส")+' · '+esc(thDate(r.p.date))+'</span>'+
+     '<span class="lvb" style="background:'+lvc[r.a.lv.k]+'">'+esc(r.a.lv.t)+'</span></div>';
+  h+='<div class="muted">'+esc(r.p.site||"-")+' · คู่เสี่ยง '+r.a.res.length+' คู่ · คำเตือนตามประวัติ '+r.a.ca.length+' ข้อ</div>';
+  h+='<div class="row2"><button class="btn sec" data-rp="'+idx+'">พิมพ์ / PDF</button>'+
+     '<button class="btn sec" data-rw="'+idx+'">Word</button>'+
+     '<button class="btn sec" data-rc="'+idx+'">คัดลอก</button></div></div>';});
  M.innerHTML=h;
 }
 
@@ -871,36 +1445,50 @@ function viewHistory(){
 function render(){
  if(TAB==="scr")viewScreen();
  else if(TAB==="find")viewSearch();
- else if(TAB==="form")viewFormulas();
+ else if(TAB==="know")viewKnow();
  else if(TAB==="flag")viewFlags();
  else if(TAB==="quiz")viewQuiz();
  else if(TAB==="hist")viewHistory();
- document.querySelectorAll("nav button").forEach(function(b){
-  b.setAttribute("aria-selected", b.dataset.tab===TAB);});
+ document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected", b.dataset.tab===TAB);});
  window.scrollTo(0,0);
 }
+document.addEventListener("input",function(e){
+ var t=e.target; if(t.dataset&&t.dataset.p!==undefined)P[t.dataset.p]=t.value;
+});
+document.addEventListener("change",function(e){
+ var t=e.target; if(t.dataset&&t.dataset.p!==undefined)P[t.dataset.p]=t.value;
+});
 document.addEventListener("click",function(e){
  var t=e.target.closest("button, .item"); if(!t)return;
- if(t.dataset.tab){TAB=t.dataset.tab; if(TAB==="scr"&&step===5){} render(); return;}
+ var hist=store("sh_hist")||[];
+ if(t.dataset.tab){TAB=t.dataset.tab;render();return;}
+ if(t.dataset.sub){KSUB=t.dataset.sub;render();return;}
  if(t.classList.contains("chip")){
   var k=t.dataset.k,v=t.dataset.v,a=sel[k],i=a.indexOf(v);
   if(i<0)a.push(v); else a.splice(i,1); render(); return;}
  if(t.id==="next"){step++;render();return;}
  if(t.id==="back"){step--;render();return;}
- if(t.id==="go"){step=5;render();return;}
- if(t.id==="reset"){sel={drugs:[],herbs:[],forms:[],flags:[]};step=1;render();return;}
+ if(t.id==="go"){step=6;render();return;}
+ if(t.id==="reset"){P={code:"",vol:P.vol,site:P.site,date:P.date,age:"",sex:"",allergy:"",note:""};
+  sel={conds:[],drugs:[],herbs:[],forms:[],flags:[]};step=1;render();return;}
  if(t.id==="copy"){var txt=summaryText();
-  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){t.textContent="คัดลอกแล้ว"},function(){prompt("คัดลอกข้อความนี้",txt)});}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(function(){t.textContent="คัดลอกแล้ว"},function(){prompt("คัดลอกข้อความนี้",txt)});
   else prompt("คัดลอกข้อความนี้",txt); return;}
  if(t.id==="save"){
-  var items=sel.herbs.concat(sel.forms),res=matchRules(sel.drugs,items),lv=levelOf(res);
-  var hist=store("sh_hist")||[];
-  hist.push({t:new Date().toLocaleString("th-TH"),lv:lv.k,lvt:lv.t,
-   sum:"พบคู่ที่ต้องเฝ้าระวัง "+res.length+" คู่",txt:summaryText()});
-  if(hist.length>60)hist=hist.slice(-60);
+  var rec={t:new Date().toLocaleString("th-TH"),p:JSON.parse(JSON.stringify(P)),
+           sel:JSON.parse(JSON.stringify(sel)),a:analyse()};
+  hist.push(rec); if(hist.length>200)hist=hist.slice(-200);
   store("sh_hist",hist); t.textContent="บันทึกแล้ว"; return;}
- if(t.id==="clr"){store("sh_hist",[]);render();return;}
- if(t.dataset.open){var p=t.dataset.open.split(":");viewDetail(p[0],p[1]);return;}
+ if(t.id==="prt"){doPrint(null);return;}
+ if(t.id==="word"){doWord(null);return;}
+ if(t.id==="csv"){exportCSV();return;}
+ if(t.id==="clr"){if(confirm("ลบประวัติทั้งหมดในเครื่องนี้ ยืนยันหรือไม่")){store("sh_hist",[]);render();}return;}
+ if(t.dataset.rp!==undefined){doPrint(hist[+t.dataset.rp]);return;}
+ if(t.dataset.rw!==undefined){doWord(hist[+t.dataset.rw]);return;}
+ if(t.dataset.rc!==undefined){var x=summaryText(hist[+t.dataset.rc]);
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(x).then(function(){t.textContent="คัดลอกแล้ว"},function(){prompt("คัดลอก",x)});
+  else prompt("คัดลอก",x); return;}
+ if(t.dataset.open){var pr=t.dataset.open.split(":");viewDetail(pr[0],pr[1]);return;}
  if(t.id==="bk"){render();return;}
  if(t.dataset.a!==undefined){qans=+t.dataset.a; if(qans===QUIZ[qi].c)qscore++; viewQuiz(); return;}
  if(t.id==="nextq"){qi++;qans=null;viewQuiz();return;}
