@@ -4343,7 +4343,7 @@ function viewDetail(kind,id){
 /* ---------- 3 ความรู้ ---------- */
 function viewKnow(){
  var h='<div class="segs">'+
-  [["form","ตำรับยาแผนไทย"],["phc","สมุนไพรพื้นฐาน"],["ref","เอกสารอ้างอิง"],["man","คู่มือ"],["about","เกี่ยวกับแอป"]].map(function(s){
+  [["form","ตำรับยาไทย"],["phc","สมุนไพร"],["ref","อ้างอิง"],["man","คู่มือ"],["about","เกี่ยวกับ"]].map(function(s){
    return '<button data-sub="'+s[0]+'" aria-selected="'+(KSUB===s[0])+'">'+s[1]+'</button>'}).join("")+'</div>';
  if(KSUB==="form"){
   var nrisk=FORMULAS.filter(function(f){return f.herbs&&f.herbs.length}).length;
