@@ -286,8 +286,8 @@ textarea{min-height:70px;resize:vertical}
 <script>
 const APP = {
   name: "Safe-HERB Stroke",
-  version: "5.13",
-  kb: "3.11 (24 ธ.ค. 2569)",
+  version: "5.14",
+  kb: "3.12 (24 ธ.ค. 2569)",
   dev: "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ",
   org: "สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
   proj: "โครงการวิชาการรับใช้สังคม Safe-HERB Stroke",
@@ -314,7 +314,7 @@ const APP = {
   ]
 };
 
-const KB_VERSION = "3.11 (24 ธ.ค. 2569)";
+const KB_VERSION = "3.12 (24 ธ.ค. 2569)";
 
 const DRUGS = [
  {id:"aspirin",th:"แอสไพริน",en:"aspirin",g:"anti"},
@@ -367,7 +367,7 @@ const HERBS = [
  {id:"mango", k:"f", th:"มะม่วง", syn:[], en:"Mango", sci:"Mangifera indica L.", fam:"Anacardiaceae", part:"ผล", act:"mangiferin", warn:"ผลไม้ที่กินกันทั่วไป จึงควรถามในผู้ป่วยคลินิกวาร์ฟาริน", ref:[11]},
  {id:"papaya", k:"f", th:"มะละกอ", syn:[], en:"Papaya", sci:"Carica papaya L.", fam:"Caricaceae", part:"ผล ยาง", act:"papain, chymopapain", warn:"ระดับรุนแรงมากในฐานมหิดล และเป็นผลไม้ที่กินกันทั่วไป", ref:[11, 53]},
  {id:"noni", k:"h", th:"ยอ", syn:["ลูกยอ"], en:"Noni, Indian mulberry", sci:"Morinda citrifolia L.", fam:"Rubiaceae", part:"ผล", act:"โพแทสเซียมสูง, anthraquinones, scopoletin", phc:50, phcuse:"คลื่นไส้ อาเจียน", sys:"gi", ppart:"ผล", puse:"ผลดิบฝานย่างไฟต้มน้ำดื่ม แก้คลื่นไส้", warn:"น้ำลูกยอเป็นผลิตภัณฑ์ที่ผู้ป่วยสโตรกนิยมมาก และเป็นจุดเสี่ยงโพแทสเซียมที่มักถูกมองข้าม", ref:[5, 11, 24, 29, 43]},
- {id:"aloe_latex", k:"h", th:"ยาดำ", syn:["ว่านหางจระเข้เคี่ยว","ยาดำสะตุ"], en:"Aloe (dried latex)", sci:"Aloe vera (L.) Burm.f. — ยางเคี่ยวแห้ง", fam:"Asphodelaceae", part:"ยางจากใบที่เคี่ยวแห้ง", act:"anthraquinones: barbaloin (aloin)", fors:["ยาถ่ายดีเกลือฝรั่ง","ยาธรณีสันฑะฆาต","ยามหาจักรใหญ่"], warn:"คนละอย่างกับวุ้นว่านหางจระเข้ที่ใช้ทาแผล ยาดำคือยางเคี่ยวซึ่งเป็นยาถ่ายแรง", ref:[2, 33]},
+ {id:"aloe_latex", k:"h", th:"ยาดำ", syn:["ว่านหางจระเข้เคี่ยว","ยาดำสะตุ"], en:"Aloe (dried latex)", sci:"Aloe vera (L.) Burm.f.", fam:"Asphodelaceae", part:"ยางจากใบที่เคี่ยวแห้ง", act:"anthraquinones: barbaloin (aloin)", fors:["ยาถ่ายดีเกลือฝรั่ง","ยาธรณีสันฑะฆาต","ยามหาจักรใหญ่"], warn:"คนละอย่างกับวุ้นว่านหางจระเข้ที่ใช้ทาแผล ยาดำคือยางเคี่ยวซึ่งเป็นยาถ่ายแรง", ref:[2, 33]},
  {id:"unknown_prep", k:"p", th:"ยาลูกกลอน ยาชุด ยาดองเหล้า", syn:["ยาหม้อ","ยาสมุนไพรไม่ทราบส่วนประกอบ"], en:"Unlabelled herbal preparations", sci:"ไม่ทราบ", fam:"ไม่ทราบ", part:"ไม่ทราบ", act:"มักพบสเตียรอยด์และยาต้านอักเสบปลอมปน", warn:"ต้องถามทุกรายและแนะนำให้นำผลิตภัณฑ์มาให้ดู", ref:[20]},
  {id:"fenugreek", k:"h", th:"ลูกซัด", syn:[], en:"Fenugreek", sci:"Trigonella foenum-graecum L.", fam:"Fabaceae", part:"เมล็ด", act:"4-hydroxyisoleucine, coumarins", warn:"เป็นเครื่องเทศและอยู่ในผลิตภัณฑ์เสริมอาหารลดน้ำตาล", ref:[11, 19, 53]},
  {id:"haematococcus", k:"p", th:"สาหร่ายฮีมาโตค็อกคัส", syn:[], en:"Haematococcus (astaxanthin source)", sci:"Haematococcus pluvialis", fam:"Haematococcaceae", part:"เซลล์สาหร่าย", act:"astaxanthin", warn:"เป็นแหล่งแอสตาแซนธินในผลิตภัณฑ์เสริมอาหารบำรุงผิวและสายตา", ref:[11, 51]},
@@ -389,7 +389,7 @@ const HERBS = [
  {id:"h6536ac", k:"h", th:"คูน", syn:["ราชพฤกษ์"], en:"Golden shower", sci:"Cassia fistula L.", fam:"Fabaceae", part:"เนื้อในฝัก", act:"anthraquinones", phc:16, phcuse:"ท้องผูก", sys:"gi", ppart:"เนื้อในฝัก", puse:"เนื้อในฝักแก่ต้มน้ำดื่มเป็นยาระบาย", fors:["ยาถ่ายดีเกลือฝรั่ง"], ref:[5]},
  {id:"pomegranate", k:"f", th:"ทับทิม", syn:[], en:"Pomegranate", sci:"Punica granatum L.", fam:"Lythraceae", part:"ผล น้ำคั้น", act:"punicalagins, ellagic acid", phc:23, phcuse:"ท้องเสีย", sys:"gi", ppart:"เปลือกผล", puse:"เปลือกผลแห้งต้มน้ำดื่ม แก้ท้องเสีย", fors:["ยาเหลืองปิดสมุทร"], ref:[5, 6]},
  {id:"durian", k:"f", th:"ทุเรียน", syn:[], en:"Durian", sci:"Durio zibethinus L.", fam:"Malvaceae", part:"เนื้อผล", act:"โพแทสเซียมสูง, น้ำตาลสูง, sulfur compounds", ref:[18]},
- {id:"greens", k:"f", th:"ผักใบเขียวเข้ม", syn:["คะน้า","บรอกโคลี","ผักโขม","อะโวคาโด"], en:"Dark leafy greens", sci:"หลายชนิด", fam:"หลายวงศ์", part:"ใบ ผล", act:"วิตามินเคสูง", warn:"ไม่ต้องงด แต่ต้องกินให้สม่ำเสมอ การกินมากบ้างน้อยบ้างคือปัญหาที่แท้จริง", ref:[6]},
+ {id:"greens", k:"f", th:"ผักใบเขียวเข้ม", syn:["คะน้า","บรอกโคลี","ผักโขม","อะโวคาโด"], en:"Dark leafy greens", sci:"", fam:"", part:"ใบ ผล (รวมหลายชนิด เช่น คะน้า บรอกโคลี ผักโขม อะโวคาโด จึงไม่มีชื่อวิทยาศาสตร์เดี่ยว)", act:"วิตามินเคสูง", warn:"ไม่ต้องงด แต่ต้องกินให้สม่ำเสมอ การกินมากบ้างน้อยบ้างคือปัญหาที่แท้จริง", ref:[6]},
  {id:"chilli", k:"h", th:"พริก", syn:["พริกขี้หนู","พริกชี้ฟ้า"], en:"Chilli, Cayenne pepper", sci:"Capsicum annuum L.; C. frutescens L.", fam:"Solanaceae", part:"ผลแห้ง", act:"capsaicinoids: capsaicin, dihydrocapsaicin, nordihydrocapsaicin", nf:1, fors:["ยาพริก"], warn:"ทายาแล้วร้อนมาก ห้ามล้างน้ำหรือฟอกสบู่ ให้ทาทับด้วยน้ำมัน ครีม หรือโลชัน", ref:[4, 6]},
  {id:"h437da5", k:"h", th:"พุทรา", syn:[], en:"Jujube", sci:"Ziziphus jujuba Mill.", fam:"Rhamnaceae", part:"ผล", act:"jujubosides", ref:[11]},
  {id:"asafoetida", k:"h", th:"มหาหิงคุ์", syn:["อาเซฟิติดา"], en:"Asafoetida", sci:"Ferula assa-foetida L.", fam:"Apiaceae", part:"ยางจากราก", act:"ferulic acid esters, coumarins", fors:["ยาธรณีสันฑะฆาต","ยาประสะกะเพรา","ยาสหัศธารา"], ref:[2, 6]},
@@ -4544,8 +4544,8 @@ function render(){
  try{
   if(SETT){ viewSettings(); }
   else if(DETAIL){ viewDetail(DETAIL.k, DETAIL.i); }
-  if(TAB==="home")viewHome();
- else if(TAB==="scr")viewScreen();
+  else if(TAB==="home")viewHome();
+  else if(TAB==="scr")viewScreen();
   else if(TAB==="find")viewSearch();
   else if(TAB==="know")viewKnow();
   else if(TAB==="flag")viewFlags();
