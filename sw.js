@@ -2,7 +2,7 @@
    หน้าเว็บหลักใช้วิธี "ลองเน็ตก่อน" เพื่อให้ได้เวอร์ชันใหม่ทันทีที่ออนไลน์
    ส่วนไอคอนและไฟล์ตั้งค่าใช้ "ในเครื่องก่อน" เพื่อให้เปิดเร็วและใช้ออฟไลน์ได้
    เวลาออกเวอร์ชันใหม่ ให้เปลี่ยนเลข CACHE ด้านล่าง */
-const CACHE = "safeherb-v5.9";
+const CACHE = "safeherb-v5.10";
 const FILES = ["./", "./index.html", "./manifest.webmanifest",
                "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",
                "./safeherb-handbook.pdf"];
