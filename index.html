@@ -44,19 +44,25 @@ header{background:linear-gradient(135deg,var(--blue) 0%,#2a6396 100%);color:#fff
  display:grid;place-items:center}
 header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.1px}
 header .sub{font-size:12px;opacity:.85;margin-top:1px}
-/* ตราสำนักวิชาบนหัวเรื่อง วางบนแผ่นขาวเพราะตราเป็นตัวอักษรสีเข้ม */
-.hlogo{margin-left:auto;display:flex;align-items:center;background:#fff;border-radius:8px;
- padding:5px 9px;flex:0 0 auto}
-.hlogo img{display:block;height:22px;width:auto}
-.vchip{margin-left:10px;font-size:11px;font-weight:700;background:rgba(255,255,255,.16);
+/* แถบตราสำนักวิชา พื้นขาวเต็มความกว้าง ตราจึงอ่านออกและเด่นโดยไม่ต้องมีแผ่นรอง */
+.mast{background:#fff;margin:calc(-12px - env(safe-area-inset-top,0px)) -16px 12px;
+ padding:calc(9px + env(safe-area-inset-top,0px)) 16px 9px;
+ border-bottom:1px solid rgba(0,0,0,.07)}
+.mast .mlogo{display:block;max-width:900px;margin:0 auto}
+.mast .mlogo img{display:block;height:50px;width:auto}
+.vchip{margin-left:auto;font-size:11px;font-weight:700;background:rgba(255,255,255,.16);
  padding:4px 9px;border-radius:999px;white-space:nowrap}
 /* ---------- ท้ายหน้า ---------- */
-#foot{max-width:900px;margin:10px auto 0;padding:18px 16px calc(78px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;
- gap:14px;border-top:1px solid var(--line)}
-#foot .flogo img{display:block;height:40px;width:auto}
-#foot .ftx{display:flex;flex-direction:column;gap:2px;font-size:12px;color:var(--mut)}
-#foot .ftx b{font-size:13px;color:var(--ink);font-weight:600}
-@media (max-width:460px){ .hlogo{display:none} .vchip{margin-left:auto} }
+#foot{max-width:900px;margin:16px auto 0;padding:22px 16px calc(80px + env(safe-area-inset-bottom,0px));
+ display:flex;align-items:center;gap:18px;border-top:1px solid var(--line)}
+#foot .flogo img{display:block;height:70px;width:auto}
+#foot .ftx{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mut)}
+#foot .ftx b{font-size:16px;color:var(--ink);font-weight:600;letter-spacing:.1px}
+@media (max-width:460px){
+ .mast .mlogo img{height:38px}
+ #foot{flex-direction:column;align-items:flex-start;gap:12px}
+ #foot .flogo img{height:58px}
+}
 /* ---------- nav ---------- */
 nav{position:fixed;bottom:0;left:0;right:0;z-index:30;display:flex;
  background:var(--card);border-top:1px solid var(--line);
@@ -163,6 +169,9 @@ textarea{min-height:70px;resize:vertical}
  body{padding-bottom:0}
  header{padding-left:calc(var(--side) + 20px)}
  .hwrap{max-width:none;margin:0}
+ .mast{margin-left:calc(-16px);padding-left:16px}
+ .mast .mlogo{max-width:none;margin:0}
+ .mast .mlogo img{height:62px}
  nav{top:0;bottom:0;right:auto;width:var(--side);flex-direction:column;border-top:0;
   border-right:1px solid var(--line);padding:14px 10px;gap:4px;box-shadow:2px 0 12px rgba(21,33,43,.04)}
  nav button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;
@@ -307,13 +316,13 @@ details.cite[open]>summary::after{content:"  \25b4  \0e22\0e48\0e2d"}
 </head>
 <body>
 <header>
+  <div class="mast"><span class="mlogo" id="hlogo"></span></div>
   <div class="hwrap">
     <div class="hmark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 4C11 4 4 9.5 4 17c0 1.1.2 2.1.5 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20 4c0 9-6 15-14 15 0-9 6-15 14-15z" fill="#fff"/></svg></div>
     <div>
       <h1>Safe-HERB Stroke</h1>
       <div class="sub">คัดกรองยาตีกับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง</div>
     </div>
-    <span class="hlogo" id="hlogo"></span>
     <span class="vchip" id="vchip">รุ่น</span>
   </div>
 </header>
@@ -321,7 +330,7 @@ details.cite[open]>summary::after{content:"  \25b4  \0e22\0e48\0e2d"}
 <div id="rpt"></div>
 <footer id="foot" class="noprint">
   <span class="flogo" id="flogo"></span>
-  <div class="ftx"><b>สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์</b><span>School of Pharmacy, Walailak University</span><span>โครงการ Safe-HERB Stroke · บริการวิชาการรับใช้สังคม</span></div>
+  <div class="ftx"><b>สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์</b><span>โครงการ Safe-HERB Stroke · บริการวิชาการรับใช้สังคม</span></div>
 </footer>
 <nav>
   <button data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.5 9-7 9 7"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>หน้าแรก</button>
@@ -335,7 +344,7 @@ details.cite[open]>summary::after{content:"  \25b4  \0e22\0e48\0e2d"}
 <script>
 const APP = {
   name: "Safe-HERB Stroke",
-  version: "5.16",
+  version: "5.17",
   kb: "3.12 (24 ธ.ค. 2569)",
   dev: "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ",
   org: "สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
