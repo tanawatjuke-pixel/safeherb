@@ -44,8 +44,16 @@ header{background:linear-gradient(135deg,var(--blue) 0%,#2a6396 100%);color:#fff
  display:grid;place-items:center}
 header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.1px}
 header .sub{font-size:12px;opacity:.85;margin-top:1px}
-.vchip{margin-left:auto;font-size:11px;font-weight:700;background:rgba(255,255,255,.16);
+.langbtn{margin-left:auto;font-size:12px;font-weight:700;color:#fff;cursor:pointer;
+ background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);
+ padding:5px 11px;border-radius:999px;line-height:1;white-space:nowrap}
+.langbtn:hover{background:rgba(255,255,255,.3)}
+.vchip{margin-left:8px;font-size:11px;font-weight:700;background:rgba(255,255,255,.16);
  padding:4px 9px;border-radius:999px;white-space:nowrap}
+.lnote{background:#fff8e1;border:1px solid #f0d49a;border-left:4px solid var(--yel);
+ border-radius:10px;padding:11px 14px;margin:0 0 14px;font-size:12.5px;line-height:1.55;color:#5b4409}
+.lnote b{display:block;margin-bottom:3px;color:var(--yel)}
+@media (prefers-color-scheme:dark){.lnote{background:#2d2518;color:#e8d9b4}}
 /* ---------- ท้ายหน้า ---------- */
 #foot{max-width:900px;margin:16px auto 0;padding:22px 16px calc(80px + env(safe-area-inset-bottom,0px));
  display:flex;align-items:center;gap:18px;border-top:1px solid var(--line)}
@@ -102,11 +110,15 @@ main{padding:14px 14px 20px;max-width:900px;margin:0 auto}
  border-radius:11px;padding:12px 13px;margin-bottom:10px}
 .res.s3{border-color:var(--redln);border-left-color:var(--red);background:var(--redbg)}
 .res.s2{border-color:var(--yelln);border-left-color:var(--yel);background:var(--yelbg)}
+/* ระดับ 1 เดิมไม่มีสไตล์ ป้ายจึงเป็นตัวอักษรขาวบนพื้นใส มองไม่เห็น
+   แอปใช้ป้ายสองสีคือ แดง กับ เหลือง โดยระดับ 1 และ 2 เป็นเหลืองทั้งคู่ จึงให้หน้าตาเหมือน s2 */
+.res.s1{border-color:var(--yelln);border-left-color:var(--yel);background:var(--yelbg)}
 .res.s0{border-color:var(--grnln);border-left-color:var(--grn);background:var(--grnbg)}
 .res.sw{border-left-color:#90a4ae;background:var(--grybg)}
 .res .tag{display:inline-block;font-size:11.5px;font-weight:800;padding:3px 10px;border-radius:999px;
  color:#fff;margin-bottom:6px;letter-spacing:.3px}
-.s3 .tag{background:var(--red)} .s2 .tag{background:var(--yel)} .s0 .tag{background:var(--grn)} .sw .tag{background:#90a4ae}
+.s3 .tag{background:var(--red)} .s2 .tag{background:var(--yel)} .s1 .tag{background:var(--yel)}
+.s0 .tag{background:var(--grn)} .sw .tag{background:#90a4ae}
 .res b{display:block;margin:7px 0 1px;font-size:13.5px;color:var(--mut);font-weight:700;
  text-transform:none;letter-spacing:.2px}
 .res b:first-child{margin-top:0}
@@ -297,6 +309,8 @@ details.cite>summary{cursor:pointer;list-style:none;padding:2px 0}
 details.cite>summary::-webkit-details-marker{display:none}
 details.cite>summary::after{content:"  \25be  \0e01\0e32\0e07\0e14\0e39\0e09\0e1a\0e31\0e1a\0e40\0e15\0e47\0e21";color:var(--blue2,#1f6feb)}
 details.cite[open]>summary::after{content:"  \25b4  \0e22\0e48\0e2d"}
+html[lang="en"] details.cite>summary::after{content:"  \25be  show full citation"}
+html[lang="en"] details.cite[open]>summary::after{content:"  \25b4  hide"}
 .cfull{margin:5px 0 0;padding:6px 9px;background:var(--grybg,#f4f6f9);border-radius:7px;
  font-size:11.5px;line-height:1.55;color:var(--ink,#1b2430);word-break:break-word}
 .refitem{padding:9px 0;border-bottom:1px solid var(--line,#e5e9ef);font-size:.9rem;line-height:1.55}
@@ -310,8 +324,9 @@ details.cite[open]>summary::after{content:"  \25b4  \0e22\0e48\0e2d"}
     <div class="hmark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 4C11 4 4 9.5 4 17c0 1.1.2 2.1.5 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20 4c0 9-6 15-14 15 0-9 6-15 14-15z" fill="#fff"/></svg></div>
     <div>
       <h1>Safe-HERB Stroke</h1>
-      <div class="sub">คัดกรองยาตีกับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง</div>
+      <div class="sub" data-th="คัดกรองยาตีกับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง">คัดกรองยาตีกับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง</div>
     </div>
+    <button class="langbtn" id="langbtn" type="button" aria-label="Switch language / สลับภาษา">EN</button>
     <span class="vchip" id="vchip">รุ่น</span>
   </div>
 </header>
@@ -319,21 +334,21 @@ details.cite[open]>summary::after{content:"  \25b4  \0e22\0e48\0e2d"}
 <div id="rpt"></div>
 <footer id="foot" class="noprint">
   <span class="flogo" id="flogo"></span>
-  <div class="ftx"><b>สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์</b><span>โครงการ Safe-HERB Stroke · บริการวิชาการรับใช้สังคม</span></div>
+  <div class="ftx"><b data-th="สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์">สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์</b><span data-th="โครงการ Safe-HERB Stroke · บริการวิชาการรับใช้สังคม">โครงการ Safe-HERB Stroke · บริการวิชาการรับใช้สังคม</span></div>
 </footer>
 <nav>
-  <button data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.5 9-7 9 7"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg>หน้าแรก</button>
-  <button data-tab="scr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M16 5h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"/><path d="m9 13 2 2 4-4"/></svg>คัดกรอง</button>
-  <button data-tab="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>ค้นหา</button>
-  <button data-tab="know"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M9 7.5h6M9 11h4"/></svg>ความรู้</button>
-  <button data-tab="flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg>อาการเตือน</button>
-  <button data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="m8 12 2.5 2.5L16 9"/></svg>ทดสอบ</button>
-  <button data-tab="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg>ประวัติ</button>
+  <button data-tab="home" aria-selected="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 10.5 9-7 9 7"/><path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5"/><path d="M9.5 21v-6h5v6"/></svg><span data-th="หน้าแรก">หน้าแรก</span></button>
+  <button data-tab="scr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M16 5h1a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h1"/><path d="m9 13 2 2 4-4"/></svg><span data-th="คัดกรอง">คัดกรอง</span></button>
+  <button data-tab="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg><span data-th="ค้นหา">ค้นหา</span></button>
+  <button data-tab="know"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5z"/><path d="M9 7.5h6M9 11h4"/></svg><span data-th="ความรู้">ความรู้</span></button>
+  <button data-tab="flag"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.3 2.8 17a2 2 0 0 0 1.7 3h15a2 2 0 0 0 1.7-3L13.7 4.3a2 2 0 0 0-3.4 0z"/><path d="M12 9.5v4"/><circle cx="12" cy="16.8" r=".9" fill="currentColor" stroke="none"/></svg><span data-th="อาการเตือน">อาการเตือน</span></button>
+  <button data-tab="quiz"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z"/><path d="m8 12 2.5 2.5L16 9"/></svg><span data-th="ทดสอบ">ทดสอบ</span></button>
+  <button data-tab="hist"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3 4v4h4"/><path d="M12 7.5V12l3 2"/></svg><span data-th="ประวัติ">ประวัติ</span></button>
 </nav>
 <script>
 const APP = {
   name: "Safe-HERB Stroke",
-  version: "5.18",
+  version: "5.19",
   kb: "3.12 (24 ธ.ค. 2569)",
   dev: "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ",
   org: "สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
@@ -3800,10 +3815,589 @@ const NEWS = [
 /* ---------- ตราสำนักวิชาเภสัชศาสตร์ ฝังไว้ในไฟล์เพื่อให้พิมพ์ได้แม้ไม่มีอินเทอร์เน็ต ---------- */
 const LOGO = "data:image/png;base64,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";
 
+/* ตารางคำแปล ไทย -> อังกฤษ สร้างจาก tr/batch*.py อย่าแก้ไฟล์นี้โดยตรง */
+var EN = {
+"%d ตำรับมีตัวยาที่ต้องเฝ้าระวังเมื่อใช้ร่วมกับยาแผนปัจจุบัน": "%d formulas contain constituents to watch when taken with modern medicines",
+"%d ตำรับในบัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ. 2566 แตะเพื่อดูฉบับเต็ม": "%d formulas in the 2023 National List of Essential Herbal Medicines. Tap to read the full entry.",
+"ก.ค.": "Jul",
+"ก.พ.": "Feb",
+"ก.ย.": "Sep",
+"กรกฎาคม": "July",
+"กรมการแพทย์แผนไทยและการแพทย์ทางเลือก. แนวทางการรักษาอาการเจ็บป่วยด้วยยาสมุนไพรในระบบบริการปฐมภูมิ ฉบับ พ.ศ.": "Department of Thai Traditional and Alternative Medicine. Guideline for treating illness with herbal medicines in primary care services, edition B.E.",
+"กรมการแพทย์แผนไทยและการแพทย์ทางเลือก. แนวทางการรักษาอาการเจ็บป่วยด้วยยาสมุนไพรในหน่วยบริการปฐมภูมิ": "Department of Thai Traditional and Alternative Medicine. Guideline for treating illness with herbal medicines in primary care units",
+"กระชาย": "Fingerroot",
+"กระชายดำ": "Black galingale",
+"กระทือ": "Shampoo ginger",
+"กระวานไทย": "Siam cardamom",
+"กระเจี๊ยบแดง": "Roselle",
+"กระเทียม": "Garlic",
+"กรัม": "g",
+"กรัม ประกอบด้วย": "g contains",
+"กรัม วันละ": "g,",
+"กรุงเทพฯ": "Bangkok",
+"กลับ": "Back",
+"กลับหน้าคัดกรอง": "Back to screening",
+"กลุ่มยา": "Drug class",
+"กล้วยน้ำว้า": "Banana",
+"กล้ามเนื้ออ่อนแรง ลุกนั่งลำบาก": "Muscle weakness, difficulty rising from a chair",
+"กะเพรา": "Holy basil",
+"กัญชา": "Cannabis",
+"กันยายน": "September",
+"กานพลู": "Clove",
+"การบูร": "Camphor",
+"กุมภาพันธ์": "February",
+"ขณะนี้มีไข้ — ห้ามใช้": "Currently febrile — contraindicated",
+"ขมิ้นชัน": "Turmeric",
+"ขลู่": "Indian camphorweed",
+"ขาว": "White",
+"ขิง": "Ginger",
+"ขี้เหล็ก": "Siamese cassia",
+"ขึ้นฉ่าย": "Celery",
+"ข่อย": "Siamese rough bush",
+"ข่า": "Galangal",
+"ข้อควรระวัง": "Precautions",
+"ข้อควรระวังตามภาวะของผู้ป่วย": "Precaution based on patient condition",
+"ข้อบ่งใช้": "Indications",
+"ข้อห้ามเด็ดขาด": "Absolute contraindication",
+"ข้อห้ามใช้": "Contraindications",
+"ข้าวยีสต์แดง": "Red yeast rice",
+"คณะกรรมการพัฒนาระบบยาแห่งชาติ. ประกาศคณะกรรมการพัฒนาระบบยาแห่งชาติ เรื่อง บัญชียาหลักแห่งชาติด้านสมุนไพร": "National Drug System Development Committee. Notification on the National List of Essential Herbal Medicines",
+"คณะกรรมการพัฒนาระบบยาแห่งชาติ. ประกาศคณะกรรมการพัฒนาระบบยาแห่งชาติ เรื่อง บัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ.": "National Drug System Development Committee. Notification of the National Drug System Development Committee on the National List of Essential Herbal Medicines, B.E.",
+"คณะทำงานเฉพาะกิจเพื่อจัดทำคู่มือการใช้ยาและมอโนกราฟจากสมุนไพรในบัญชียาหลักแห่งชาติ. คู่มือการใช้ยาและมอโนกราฟจากสมุนไพรในบัญชียาหลักแห่งชาติ. ภายใต้คณะอนุกรรมการพัฒนาบัญชียาหลักแห่งชาติ รอบปี พ.ศ.": "Ad hoc working group on the manual and monographs of herbal medicines in the National List of Essential Medicines. Manual and monographs of herbal medicines in the National List of Essential Medicines. Under the Subcommittee for Development of the National List of Essential Medicines, year B.E.",
+"คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล.": "Faculty of Pharmacy, Mahidol University.",
+"ครั้ง": "times",
+"คลื่นไส้ อาเจียน เบื่ออาหาร": "Nausea, vomiting, loss of appetite",
+"ควรระวังการรับประทานร่วมกับยาในกลุ่มสารกันเลือดเป็นลิ่ม": "Use with caution together with anticoagulant drugs",
+"ควรระวังการใช้ยาอย่างต่อเนื่อง โดยเฉพาะอย่างยิ่งในผู้ป่วยที่มีความผิดปกติของตับ ไตเนื่องจากอาจเกิดการสะสมของการบูรและเกิดพิษได้": "Use with caution on a continuous basis, particularly in patients with hepatic or renal impairment, because camphor may accumulate and cause toxicity",
+"ความดันโลหิตคุมไม่อยู่ สูงกว่าเดิม": "Blood pressure becomes uncontrolled and higher than before",
+"ความดันโลหิตต่ำเกินไป": "Blood pressure may fall too low",
+"ความรู้": "Knowledge",
+"คัดกรอง": "Screening",
+"คัดกรองยาตีกับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง": "Screening for herb–drug interactions in stroke patients",
+"คำฝอย": "Safflower",
+"คูน": "Golden shower",
+"คู่": "pairs",
+"คู่ที่ต้องเฝ้าระวัง": "Interaction pairs to watch",
+"คู่ที่ต้องเฝ้าระวัง %d คู่": "%d interaction pairs to watch",
+"คู่ที่เฝ้าระวัง": "Interaction pairs",
+"คู่มือ": "Handbook",
+"คู่มือการใช้งาน": "User guide",
+"ค้นหา": "Search",
+"ง (": "Ngor (",
+"ง่วงจัดในเวลากลางวัน": "Marked daytime sleepiness",
+"ง่วงซึมมากผิดปกติ": "Unusual drowsiness",
+"ง่วงซึมมากเกินไป และเสี่ยงหกล้ม": "Excessive drowsiness and risk of falls",
+"ฉบับ ได้แก่ กระเจี๊ยบแดง กล้วย ขมิ้นชัน มังคุด มะขามแขก รางจืด ว่านหางจระเข้ เถาวัลย์เปรียง ทองพันชั่ง พริก พลู ไพล ฟ้าทะลายโจร บัวบก หญ้าดอกขาว หญ้าหนวดแมว และหญ้าปักกิ่ง)": "monographs, covering roselle, banana, turmeric, mangosteen, senna, Thunbergia laurifolia, aloe vera, Derris scandens, Rhinacanthus nasutus, chilli, betel, Phlai, andrographis, gotu kola, Vernonia cinerea, Java tea and Murdannia loriformis)",
+"ชนิด": "items",
+"ชนิด. กระทรวงสาธารณสุข": "items. Ministry of Public Health",
+"ชะเอมเทศ": "Liquorice",
+"ชาวบ้านใช้ทำอะไร": "Traditional community use",
+"ชีพจรเต้นช้าผิดปกติ หรือเต้นไม่สม่ำเสมอ": "Unusually slow or irregular pulse",
+"ชื่อพ้องไทย": "Thai synonyms",
+"ชื่อวิทยาศาสตร์": "Scientific name",
+"ชื่ออังกฤษ": "English name",
+"ชื่อไทย": "Thai name",
+"ชุมเห็ดเทศ": "Ringworm bush, Candle bush",
+"ฐานข้อมูล": "Database",
+"ฐานข้อมูลมหิดล": "Mahidol database",
+"ฐานข้อมูลมหิดล ·": "Mahidol database ·",
+"ดองดึง": "Glory lily",
+"ดิจอกซิน": "Digoxin",
+"ดีปลี": "Long pepper",
+"ดึงข้อมูลหน้ายา วาร์ฟาริน แอสไพริน อะทอร์วาสแตติน แอมโลดิพีน และหน้าสมุนไพร ขิง)": "data retrieved from the warfarin, aspirin, atorvastatin and amlodipine drug pages and the ginger herb page)",
+"ต.ค.": "Oct",
+"ตอนพิเศษ": "special issue",
+"ตะไคร้": "Lemongrass",
+"ตัวยา": "constituent",
+"ตัวยาในตำรับที่ฐานข้อมูลนี้เฝ้าระวัง": "Constituents in this formula flagged by the database",
+"ตัวยาในตำรับที่ต้องเฝ้าระวัง": "Constituents to watch in this formula",
+"ตัวเหลือง ตาเหลือง": "Yellowing of the skin or eyes",
+"ตั้งครรภ์ หรือให้นมบุตร — ห้ามใช้": "Pregnant or breastfeeding — contraindicated",
+"ตากระตุก เห็นภาพซ้อน": "Eye twitching or double vision",
+"ตาพร่า มองเห็นเป็นสีเหลืองหรือเขียว": "Blurred vision, or yellow or green visual tinge",
+"ตำรับยาแผนไทย": "Thai traditional formulas",
+"ตำรับยาแผนไทย · รายการที่": "Thai traditional formula · item no.",
+"ตำรับยาแผนไทย · รายการที่ %d": "Thai traditional formula · item %d",
+"ตำรับยาแผนไทยที่มีสมุนไพรนี้": "Thai traditional formulas containing this herb",
+"ตำรับยาแผนไทยที่มีสมุนไพรนี้เป็นส่วนประกอบ": "Thai traditional formulas containing this herb",
+"ตำรับยาไทย": "Thai formulas",
+"ตำลึง": "Ivy gourd",
+"ตุลาคม": "October",
+"ถ้าพบอาการเหล่านี้ให้หยุดสมุนไพรแล้วแจ้งเจ้าหน้าที่": "If any of these appear, stop the herb and tell the health officer",
+"ถ้าพบอาการเหล่านี้ให้แจ้งเจ้าหน้าที่ทันที": "If any of these appear, tell the health officer immediately",
+"ถ้าพบอาการเหล่านี้ให้โทร": "If any of these appear, call",
+"ถ้ามีอาการให้กินของหวานทันที แล้วแจ้งเจ้าหน้าที่": "If these occur, give something sweet at once, then tell the health officer",
+"ถ้าอาการของโรคประจำตัวเปลี่ยนไปให้แจ้งเจ้าหน้าที่": "If the patient's underlying condition changes, tell the health officer",
+"ทดสอบ": "Quiz",
+"ทองพันชั่ง": "Snake jasmine",
+"ทันที": "immediately",
+"ทับทิม": "Pomegranate",
+"ทิคากรีลอร์": "Ticagrelor",
+"ที่มา บัญชีสมุนไพรในงานสาธารณสุขมูลฐาน กรมการแพทย์แผนไทยและการแพทย์ทางเลือก": "Source: List of herbs in primary health care, Department of Thai Traditional and Alternative Medicine",
+"ที่มา ประกาศคณะกรรมการพัฒนาระบบยาแห่งชาติ เรื่อง บัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ.": "Source: Notification of the National Drug System Development Committee on the National List of Essential Herbal Medicines, B.E.",
+"ที่มา ประกาศคณะกรรมการพัฒนาระบบยาแห่งชาติ เรื่อง บัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ. 2566": "Source: Notification of the National Drug System Development Committee on the National List of Essential Herbal Medicines, B.E. 2566 (2023)",
+"ทุเรียน": "Durian",
+"ท้องอืด ท้องเฟ้อ": "Bloating and flatulence",
+"ธ.ค.": "Dec",
+"ธันวาคม": "December",
+"นนทบุรี": "Nonthaburi",
+"น่องบวม แดง ร้อน เจ็บเวลากด": "Calf swelling, redness, warmth, tenderness",
+"น้อยหน่า": "Sugar apple",
+"น้ำตาลในเลือดต่ำเกินไป": "Blood glucose may fall too low",
+"บอระเพ็ด": "Heart-leaved moonseed",
+"บัญชียาหลักฯ": "National List of Essential Medicines",
+"บัวบก": "Asiatic pennywort, Gotu kola",
+"ประวัติ": "History",
+"ปวดศีรษะบริเวณท้ายทอย โดยเฉพาะตอนเช้า": "Headache at the back of the head, especially in the morning",
+"ปวดเมื่อยกล้ามเนื้อผิดปกติ โดยเฉพาะต้นขาและต้นแขน": "Unusual muscle aching, especially thighs and upper arms",
+"ปวดแสบปวดร้อนยอดอก หรือจุกแน่นลิ้นปี่": "Burning chest pain or epigastric discomfort",
+"ปัสสาวะสีเข้มคล้ายน้ำปลา": "Dark brown urine",
+"ปานกลาง": "Moderate",
+"ปีรับประทานครั้งละ": "years: take",
+"ผล": "fruit",
+"ผักคราดหัวแหวน": "Toothache plant",
+"ผักบุ้งทะเล": "Beach morning glory",
+"ผักใบเขียวเข้ม": "Dark leafy greens",
+"ผู้พัฒนา ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์": "Developed by Asst. Prof. Dr. Thanawat Kongyot, School of Pharmacy, Walailak University",
+"ฝรั่ง": "Guava",
+"พ.ค.": "May",
+"พ.ย.": "Nov",
+"พ.ศ.": "B.E.",
+"พญายอ": "Clinacanthus",
+"พรมมิ": "Brahmi, Water hyssop",
+"พริก": "Chilli, Cayenne pepper",
+"พริกไทย": "Black pepper",
+"พฤศจิกายน": "November",
+"พฤษภาคม": "May",
+"พลู": "Betel vine",
+"พิมพ์ / บันทึกเป็น": "Print / save as",
+"พุทรา": "Jujube",
+"ฟักทอง": "Pumpkin",
+"ฟ้าทะลายโจร": "Kariyat, Green chiretta",
+"ภาวะของผู้ป่วย": "Patient condition",
+"ภาวะของผู้ป่วยที่ต้องถามก่อน": "Patient conditions to ask about first",
+"ภาวะของผู้ป่วยที่ต้องถามก่อนจ่ายตำรับนี้": "Patient conditions to ask about before dispensing this formula",
+"ม.ค.": "Jan",
+"มกราคม": "January",
+"มหาหิงคุ์": "Asafoetida",
+"มอโนกราฟบัญชียาหลักฯ": "NLEM monograph",
+"มอโนกราฟบัญชียาหลักฯ ·": "NLEM monograph ·",
+"มะขาม": "Tamarind",
+"มะขามป้อม": "Indian gooseberry",
+"มะขามแขก": "Senna, Alexandrian senna",
+"มะคำดีควาย": "Soapnut",
+"มะนาว": "Lime",
+"มะพร้าว": "Coconut",
+"มะม่วง": "Mango",
+"มะระขี้นก": "Bitter gourd",
+"มะละกอ": "Papaya",
+"มะหาด": "Lakoocha",
+"มะเกลือ": "Ebony tree",
+"มะเฟือง": "Star fruit",
+"มะแว้งต้น": "Yellow-fruit nightshade",
+"มะแว้งเครือ": "Climbing nightshade",
+"มังคุด": "Mangosteen",
+"มิ.ย.": "Jun",
+"มิถุนายน": "June",
+"มิลลิกรัม": "mg",
+"มี.ค.": "Mar",
+"มีจ้ำเขียวตามตัวโดยไม่ได้กระแทก": "Bruising without injury",
+"มีตัวยาที่ต้องเฝ้าระวัง": "Contains constituents to watch:",
+"มีตัวยาที่ต้องเฝ้าระวัง %d ชนิด": "Contains %d constituents to watch",
+"มีนาคม": "March",
+"มีในฐานคู่ยา": "In the interaction database",
+"มีในฐานอันตรกิริยา": "In the interaction database",
+"มึนศีรษะ ตาพร่า": "Dizziness or blurred vision",
+"ยอ": "Noni, Indian mulberry",
+"ยากระเจี๊ยบแดง": "Roselle formula",
+"ยากล้วย": "Banana formula",
+"ยากษัยเส้น": "Ya Kasai Sen",
+"ยากันชัก": "Anticonvulsants",
+"ยากันเลือดแข็งตัวกลุ่มใหม่": "Direct oral anticoagulants (DOACs)",
+"ยากันเลือดแข็งตัวหรือยาต้านเกล็ดเลือดได้ผลน้อยลง เสี่ยงเกิดลิ่มเลือดอุดตันซ้ำ": "Anticoagulant or antiplatelet effect is reduced, with a risk of recurrent thrombosis",
+"ยาขมิ้นชัน": "Turmeric formula",
+"ยาขยายหลอดลมชนิดกิน": "Oral bronchodilators",
+"ยาขับปัสสาวะ": "Diuretics",
+"ยาขิง": "Ginger formula",
+"ยาจันทลีลา": "Ya Chantha Lila",
+"ยาชุมเห็ดเทศ": "Candle bush formula",
+"ยาดำ": "Aloe",
+"ยาตรีผลา": "Ya Tri Phala",
+"ยาตรีพิกัด": "Ya Tri Phikat",
+"ยาตรีเกสรมาส": "Ya Tri Keson Mat",
+"ยาต้านซึมเศร้ากลุ่มเอสเอสอาร์ไอ": "SSRI",
+"ยาถ่ายดีเกลือฝรั่ง": "Ya Thai Di Kluea Farang (saline purgative formula)",
+"ยาทาขมิ้นชันและกัญชา": "Turmeric and cannabis topical formula",
+"ยาทำลายพระสุเมรุ": "Ya Thamlai Phra Sumen",
+"ยาธรณีสันฑะฆาต": "Ya Thoranee Santhakhat",
+"ยาธาตุบรรจบ": "Ya That Banchop",
+"ยาธาตุอบเชย": "Ya That Op Choei (cinnamon digestive formula)",
+"ยานอนหลับ/ยากดประสาท": "Sedatives / CNS depressants",
+"ยาน้ำมันสารสกัดกัญชา (THC ไม่เกิน 0.5 และ 3 มก./หยด)": "Cannabis extract oil (THC not exceeding 0.5 and 3 mg/drop)",
+"ยาบรรเทาริดสีดวงทวารหนัก": "Haemorrhoid relief formula",
+"ยาบัวบก": "Gotu kola formula",
+"ยาบัวบก (ภายนอก)": "Gotu kola formula (topical)",
+"ยาบำรุงโลหิต": "Ya Bamrung Lohit (blood tonic formula)",
+"ยาประจำอาจได้ผลน้อยลงกว่าเดิม": "The patient's regular medicine may become less effective",
+"ยาประสะกะเพรา": "Ya Prasa Kaphrao (holy basil formula)",
+"ยาประสะกัญชา": "Ya Prasa Kancha (cannabis formula)",
+"ยาประสะกานพลู": "Ya Prasa Kan Phlu (clove formula)",
+"ยาประสะจันทน์แดง": "Ya Prasa Chan Daeng",
+"ยาประสะมะแว้ง": "Ya Prasa Mawaeng",
+"ยาประสะเจตพังคี": "Ya Prasa Chet Phang Khi",
+"ยาประสะเปราะใหญ่": "Ya Prasa Pro Yai",
+"ยาประสะไพล": "Ya Prasa Phlai",
+"ยาปราบชมพูทวีป": "Ya Prap Chomphu Thawip",
+"ยาปลูกไฟธาตุ": "Ya Pluk Fai That",
+"ยาผสมหญ้าดอกขาว": "Vernonia cinerea compound formula",
+"ยาผสมเถาวัลย์เปรียงสูตรตำรับที่": "Derris scandens compound formula no.",
+"ยาผสมเถาวัลย์เปรียงสูตรตำรับที่ 1": "Derris scandens compound formula no. 1",
+"ยาผสมเถาวัลย์เปรียงสูตรตำรับที่ 2": "Derris scandens compound formula no. 2",
+"ยาผสมเพชรสังฆาตสูตรที่": "Cissus quadrangularis compound formula no.",
+"ยาผสมเพชรสังฆาตสูตรที่ 1": "Cissus quadrangularis compound formula no. 1",
+"ยาผสมเพชรสังฆาตสูตรที่ 2": "Cissus quadrangularis compound formula no. 2",
+"ยาผสมโคคลานสูตรตำรับที่": "Khokhlan compound formula no.",
+"ยาผสมโคคลานสูตรตำรับที่ 1": "Khokhlan compound formula no. 1",
+"ยาผสมโคคลานสูตรตำรับที่ 2": "Khokhlan compound formula no. 2",
+"ยาผสมโคคลานสูตรตำรับที่ 3": "Khokhlan compound formula no. 3",
+"ยาพญายอ": "Clinacanthus nutans formula",
+"ยาพริก": "Chilli (capsicum) formula",
+"ยาฟ้าทะลายโจร": "Andrographis formula",
+"ยามหาจักรใหญ่": "Ya Maha Chak Yai",
+"ยามหานิลแท่งทอง": "Ya Maha Nin Thaeng Thong",
+"ยามะขามแขก": "Senna formula",
+"ยามะระขี้นก": "Bitter melon formula",
+"ยามันทธาตุ": "Ya Mantha That",
+"ยารักษาวัณโรค": "Anti-tuberculosis drugs",
+"ยารางจืด": "Thunbergia laurifolia formula",
+"ยาริดสีดวงมหากาฬ": "Ya Ritsiduang Maha Kan",
+"ยาลดกรดกลุ่มพีพีไอ": "omeprazole",
+"ยาลดความดันกลุ่มซีซีบี": "Calcium channel blockers",
+"ยาลดความดันกลุ่มเอซีอีไอ/เออาร์บี": "ACE inhibitors / ARBs",
+"ยาลดไขมันกลุ่มสแตติน": "Statins",
+"ยาลูกกลอน ยาชุด ยาดองเหล้า": "herbal pills, pre-packed drug sets, alcohol-steeped preparations",
+"ยาวิสัมพยาใหญ่": "Ya Wisamphaya Yai",
+"ยาว่านหางจระเข้": "Aloe vera formula",
+"ยาศุขไสยาศน์": "Ya Suk Saiyat",
+"ยาสตรีหลังคลอด": "Postpartum formula",
+"ยาสหัศธารา": "Ya Sahatsathara",
+"ยาสารสกัดขมิ้นชัน": "Turmeric extract formula",
+"ยาสารสกัดจากเถาวัลย์เปรียง": "Derris scandens extract formula",
+"ยาหญ้าดอกขาว": "Vernonia cinerea formula",
+"ยาหญ้าปักกิ่ง": "Murdannia loriformis formula",
+"ยาหญ้าหนวดแมว": "Java tea (Orthosiphon) formula",
+"ยาหอมทิพโอสถ": "Ya Hom Thip Osot",
+"ยาหอมนวโกฐ": "Ya Hom Nawakot",
+"ยาหอมอินทจักร์": "Ya Hom Inthachak",
+"ยาหอมเทพจิตร": "Ya Hom Thep Chit",
+"ยาหอมแก้ลมวิงเวียน": "Ya Hom for dizziness",
+"ยาห้าราก": "Ya Ha Rak (five-root formula)",
+"ยาอภัยสาลี": "Ya Aphai Sali",
+"ยาอัมฤตย์โอสถ": "Ya Ammarit Osot",
+"ยาอำมฤควาที": "Ya Ammaruek Wathi",
+"ยาเขียวหอม": "Ya Khiao Hom",
+"ยาเถาวัลย์เปรียง": "Derris scandens formula",
+"ยาเบญจกูล": "Ya Benchakun (five-spice formula)",
+"ยาเบาหวานกลุ่มซัลโฟนิลยูเรีย": "Sulfonylureas",
+"ยาเปลือกมังคุด": "Mangosteen pericarp formula",
+"ยาเมล็ดน้อยหน่า": "Custard apple seed formula",
+"ยาเลือดงาม": "Ya Lueat Ngam",
+"ยาเหลืองปิดสมุทร": "Ya Lueang Pit Samut",
+"ยาแก้ปวดข้อ/แก้อักเสบ": "NSAIDs",
+"ยาแก้ลมอัมพฤกษ์": "Ya Kae Lom Amphruek (for paresis)",
+"ยาแก้ลมแก้เส้น": "Ya Kae Lom Kae Sen",
+"ยาแก้โรคเชื้อราที่เล็บ": "Nail fungal infection formula",
+"ยาแก้ไอผสมกานพลู": "Clove cough formula",
+"ยาแก้ไอผสมกานพลูลูกกลอน (รพ.)": "Clove cough pill formula (hospital preparation)",
+"ยาแก้ไอผสมมะขามป้อมสูตรตำรับที่": "Indian gooseberry cough formula no.",
+"ยาแก้ไอผสมมะขามป้อมสูตรตำรับที่ 1": "Indian gooseberry cough formula no. 1",
+"ยาแก้ไอผสมมะขามป้อมสูตรตำรับที่ 2": "Indian gooseberry cough formula no. 2",
+"ยาแก้ไอผสมมะนาวดอง": "Pickled lime cough formula",
+"ยาแก้ไอพื้นบ้านอีสาน": "Isan folk cough formula",
+"ยาแผนปัจจุบัน": "Modern medicines",
+"ยาไพล": "Phlai (Zingiber montanum) formula",
+"ยาไฟประลัยกัลป์": "Ya Fai Pralai Kan",
+"ยาไฟห้ากอง": "Ya Fai Ha Kong",
+"ระคายกระเพาะอาหารมากขึ้น และเสี่ยงเลือดออกในทางเดินอาหาร": "Greater gastric irritation and risk of gastrointestinal bleeding",
+"ระดับ": "Severity",
+"ระดับยากันชักสูงขึ้น เสี่ยงยาเกินขนาด": "Anticonvulsant levels rise, with a risk of toxicity",
+"ระดับยาขยายหลอดลมเปลี่ยนไป": "Bronchodilator levels are altered",
+"ระดับยาที่ผ่านเอนไซม์ตับตัวนี้เปลี่ยนไป ซึ่งกระทบยาหลายชนิดพร้อมกัน": "Levels of drugs metabolised by this liver enzyme are altered, which affects several medicines at once",
+"ระดับยาวัณโรคเปลี่ยนไป ซึ่งกระทบผลการรักษา": "Anti-tuberculosis drug levels are altered, affecting treatment outcome",
+"ระบบทางเดินอาหาร": "Digestive system",
+"ระวัง": "Caution",
+"รับประทานครั้งละ": "Take",
+"รางจืด": "Laurel clock vine",
+"ราชกิจจานุเบกษา เล่ม": "Royal Gazette vol.",
+"รายการที่": "item no.",
+"รายการที่ %d": "Item %d",
+"รุ่น": "Version",
+"รูปแบบที่พบ": "Forms encountered",
+"ร้ายแรง": "Major",
+"ฤทธิ์หรือผลข้างเคียงของยาประจำอาจมากขึ้น": "The effect or side effects of the regular medicine may be increased",
+"ลบประวัติเก่าแล้วลองใหม่": "Clear the saved history and try again",
+"ลูกซัด": "Fenugreek",
+"วัดความดันได้สูงกว่าที่เคย": "Blood pressure readings higher than usual",
+"วาร์ฟาริน": "Warfarin",
+"วิธีใช้": "Dosage and administration",
+"วิธีใช้ตามภูมิปัญญา": "Traditional preparation",
+"ว่านมหากาฬ": "Purple passion plant",
+"ว่านหางจระเข้": "Aloe vera",
+"ศูนย์ข้อมูลสมุนไพร คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล. ฐานข้อมูลอันตรกิริยาระหว่างสมุนไพรกับยาแผนปัจจุบัน": "Medicinal Plant Information Center, Faculty of Pharmacy, Mahidol University. Database of interactions between herbs and modern medicines",
+"ศูนย์ข้อมูลสมุนไพร คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล. ฐานข้อมูลอันตรกิริยาระหว่างสมุนไพรกับยาแผนปัจจุบัน. กรุงเทพฯ": "Medicinal Plant Information Center, Faculty of Pharmacy, Mahidol University. Database of interactions between herbs and modern medicines. Bangkok",
+"ส.ค.": "Aug",
+"สถาบันการแพทย์แผนไทย กรมการแพทย์แผนไทยและการแพทย์ทางเลือก กระทรวงสาธารณสุข": "Institute of Thai Traditional Medicine, Department of Thai Traditional and Alternative Medicine, Ministry of Public Health",
+"สมุนไพร": "Herb",
+"สมุนไพรชนิดนี้อยู่ในฐานข้อมูลคู่ยาของแอปด้วย แตะดูรายละเอียดได้": "This herb also appears in the app's interaction database. Tap to see the details.",
+"สมุนไพรสาธารณสุขมูลฐาน · รายการที่": "Primary health care herb · item no.",
+"สมุนไพรสาธารณสุขมูลฐาน · รายการที่ %d": "Primary health care herb · item %d",
+"สมุนไพรและยาแผนไทย": "Herbs and Thai traditional medicines",
+"สมุนไพรและอาหาร": "Herbs and foods",
+"สร้างจาก": "Built from",
+"สะเดา": "Neem",
+"สังเกตอาการผิดปกติในช่วง": "Watch for unusual symptoms during",
+"สังเกตอาการผิดปกติในช่วง %d สัปดาห์แรกหลังเริ่มใช้สมุนไพร": "Watch for unusual symptoms during the first %d weeks after starting the herb",
+"สับปะรด": "Pineapple",
+"สับสน จำอะไรไม่ค่อยได้": "Confusion or poor memory",
+"สับสน พูดจาสับสน": "Confusion or incoherent speech",
+"สัปดาห์แรกหลังเริ่มใช้สมุนไพร": "the first weeks after starting the herb",
+"สาธารณสุขมูลฐาน": "Primary health care",
+"สาหร่ายฮีมาโตค็อกคัส": "Haematococcus",
+"สำนักงานคณะกรรมการการสาธารณสุขมูลฐาน. รายการสมุนไพรในงานสาธารณสุขมูลฐาน": "Office of the Primary Health Care Committee. List of herbs used in primary health care",
+"สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์": "School of Pharmacy, Walailak University",
+"สิงหาคม": "August",
+"สิ่งที่ต้องเฝ้าดู": "What to watch for",
+"สิ่งที่เกิดขึ้น สิ่งที่ต้องเฝ้าดู และเอกสารอ้างอิง": "What happens, what to watch for, and references",
+"สีเสียดเหนือ": "Cutch tree",
+"สูตรตำรับ": "Composition",
+"สไปโรโนแลคโตน": "spironolactone",
+"ส่วนที่ใช้": "Part used",
+"ส้มโอ": "Pomelo",
+"หญ้าคา": "Cogon grass",
+"หญ้าดอกขาว": "Little ironweed",
+"หญ้าปักกิ่ง": "Murdannia",
+"หญ้าหนวดแมว": "Java tea, Cat's whiskers",
+"หญ้าหวาน": "Stevia",
+"หญ้าแห้วหมู": "Nut grass",
+"หน่วยงาน": "Institution",
+"หน้า": "p.",
+"หน้า.": "p.",
+"หน้านี้เปิดไม่ได้": "This page could not be opened",
+"หน้ามืดเวลาลุกจากท่านั่งหรือนอน": "Light-headedness on standing up",
+"หน้าแรก": "Home",
+"หรือยาประจำได้ผลน้อยลงกว่าเดิม": "or the regular medicine working less well than before",
+"หรือหอบเหนื่อยมากขึ้นกว่าเดิม": "or worsening breathlessness",
+"หิวผิดปกติ หน้ามืด ตาลาย": "Unusual hunger, light-headedness, blurred vision",
+"ห้ามหยุดยาวัณโรคเอง ให้แจ้งเจ้าหน้าที่": "Never stop anti-tuberculosis treatment without advice; tell the health officer",
+"ห้ามใช้": "Contraindicated",
+"อยู่ในบัญชีสมุนไพรสาธารณสุขมูลฐานด้วย (รายการที่": "Also listed among the primary health care herbs (item no.",
+"อยู่ในบัญชีสมุนไพรสาธารณสุขมูลฐานด้วย (รายการที่ %d ) ใช้ดูแลอาการ": "Also listed among the primary health care herbs (item %d), used for",
+"อาการข้างเคียงของยาประจำมากขึ้นผิดปกติ": "Unusual increase in side effects from the regular medicine",
+"อาการเตือน": "Warning signs",
+"อาการไม่พึงประสงค์": "Adverse effects",
+"อาเจียนเป็นเลือดหรือสีกาแฟ": "Vomiting blood or coffee-ground material",
+"อินซูลิน": "Insulin",
+"อินเทอร์เน็ต": "Internet",
+"อุจจาระสีดำ": "Black stools",
+"อุจจาระสีดำเหมือนยางมะตอย หรือปัสสาวะมีเลือดปน": "Black tarry stools, or blood in the urine",
+"อู่เว่ยจื่อ": "Schisandra",
+"อ้อยแดง": "Red sugarcane",
+"อ้างอิง": "References",
+"อ้างอิงส่วนประกอบจากคำเตือนของตำรับในแนวทางเวชปฏิบัติปฐมภูมิ พ.ศ.": "Composition taken from the formula cautions in the primary care practice guideline, B.E.",
+"เกรปฟรุต": "Grapefruit",
+"เกี่ยวกับ": "About",
+"เข้าถึงเมื่อ": "accessed",
+"เครื่องมือคัดกรองความเสี่ยงระหว่างยาแผนปัจจุบันกับสมุนไพรและตำรับยาแผนไทย สำหรับ อสม. และเจ้าหน้าที่หน่วยบริการ ใช้ได้แม้ไม่มีอินเทอร์เน็ต": "A tool for screening interaction risk between modern medicines and Thai herbs and traditional formulas, for village health volunteers and health-unit staff. Works without an internet connection.",
+"เจตมูลเพลิงแดง": "Rosy-flowered leadwort",
+"เจ็บแน่นหน้าอก หอบเหนื่อยผิดปกติ": "Chest tightness or unusual breathlessness",
+"เซนต์จอห์นเวิร์ต": "St John's wort",
+"เดินเซ ทรงตัวไม่ดี": "Unsteady gait, poor balance",
+"เดินเซ พูดไม่ชัด": "Unsteady walking, slurred speech",
+"เถาวัลย์เปรียง": "Derris",
+"เทียนบ้าน": "Garden balsam",
+"เทียนเกล็ดหอย": "Ispaghula, Psyllium",
+"เฝ้าระวัง": "Monitor",
+"เฝ้าระวัง %d ตัวยา": "%d constituents to watch",
+"เพกา": "Broken bones tree",
+"เพลีย ใจสั่น": "Fatigue or palpitations",
+"เม.ย.": "Apr",
+"เมตฟอร์มิน": "Metformin",
+"เมษายน": "April",
+"เริ่มคัดกรองผู้ป่วย": "Start patient screening",
+"เรื่องที่ต้องระวัง": "Points of caution",
+"เร่ว": "Bastard cardamom",
+"เลือดออกง่ายกว่าเดิม และหยุดยาก": "Increased bleeding tendency, and bleeding is harder to stop",
+"เลือดออกตามไรฟัน เลือดกำเดาไหล": "Bleeding gums or nosebleeds",
+"เล็บมือนาง": "Rangoon creeper",
+"เสลดพังพอน": "Barleria",
+"เสี่ยงกล้ามเนื้ออักเสบจากยาลดไขมัน": "Risk of statin-associated muscle injury",
+"เสี่ยงดิจอกซินเป็นพิษ ซึ่งเป็นยาที่มีช่วงปลอดภัยแคบ": "Risk of digoxin toxicity; digoxin has a narrow therapeutic index",
+"เสี่ยงหกล้ม โดยเฉพาะตอนกลางคืน": "Risk of falls, especially at night",
+"เหลือง": "Yellow",
+"เอกสารอ้างอิง": "References",
+"เอกสารอ้างอิงที่ใช้ในหน้านี้": "References cited on this page",
+"แก้ว": "Orange jasmine",
+"แขนขาอ่อนแรงซีกใดซีกหนึ่ง ปากเบี้ยว พูดไม่ชัด": "One-sided limb weakness, facial droop, slurred speech",
+"แครนเบอร์รี": "Cranberry",
+"แดง": "Red",
+"แดนเซิน": "Danshen, Red sage",
+"แนวทางปฐมภูมิ": "Primary care guideline",
+"แปะก๊วย": "Ginkgo",
+"แผลในกระเพาะ / กรดไหลย้อน — ระวัง": "Peptic ulcer / reflux — use with caution",
+"แพ้ละอองเกสรดอกไม้ — ระวัง": "Pollen allergy — use with caution",
+"แมงลัก": "Hoary basil",
+"และ": "and",
+"และ ยาต้านการจับตัวของเกล็ดเลือด": "and antiplatelet drugs",
+"และคณะ.": "et al.",
+"และองค์ประกอบมาตรฐานของตำรับ": "and the standard composition of the formula",
+"แอสไพริน": "Aspirin",
+"โกจิเบอร์รี": "Goji berry, Wolfberry",
+"โกฐน้ำเต้า": "Chinese rhubarb",
+"โกฐเชียง": "Chinese angelica, Dong quai",
+"โครงการ Safe-HERB Stroke · บริการวิชาการรับใช้สังคม": "Safe-HERB Stroke · academic service for society",
+"โครงการวิชาการรับใช้สังคม Safe-HERB Stroke": "Safe-HERB Stroke — academic service for society",
+"โคลพิโดเกรล": "Clopidogrel",
+"โดยน้ำหนัก": "by weight",
+"โพรพราโนลอล": "Propranolol",
+"โรคตับ — ระวัง": "Liver disease — use with caution",
+"โรคไตเรื้อรัง — ระวัง": "Chronic kidney disease — use with caution",
+"โสม": "Ginseng",
+"ใจสั่น มือสั่น นอนไม่หลับ": "Palpitations, trembling hands, insomnia",
+"ใจสั่น เหงื่อแตก มือสั่น": "Palpitations, sweating, trembling hands",
+"ใช้": "Use",
+"ใช้ดูแลอาการ": "Used for",
+"ในบัญชีสมุนไพรสาธารณสุขมูลฐาน": "In the primary health care herb list",
+"ในผงยา": "of the powder",
+"ไพล": "Cassumunar ginger",
+"ไม่พบรายการ": "Not found",
+"ไม่พบในตำรับที่ฐานข้อมูลนี้ครอบคลุม": "not found in the formulas this database covers",
+"ไม่มีชื่อเรียกอื่น": "no other name recorded",
+"ไม่เกิน": "not exceeding",
+"ไอมากขึ้น มีไข้ต่ำ ๆ": "Increased cough with low-grade fever"
+};
+
+/* ระบบสองภาษา — แปลตอนแสดงผลเท่านั้น
+   ตรรกะทั้งหมด (กฎ การจับคู่ regex การค้นหา) ยังทำงานบนข้อความไทยเหมือนเดิม
+   จึงไม่มีทางที่การแปลจะทำให้ผลการคัดกรองเพี้ยน และโหมดไทยได้ผลเท่าเดิมทุกตัวอักษร */
+var LANG = (function(){ try{ return localStorage.getItem("safeherb-lang")==="en" ? "en" : "th"; }catch(e){ return "th"; } })();
+var MISS = {};   /* ข้อความที่ยังไม่มีคำแปล เก็บไว้ให้ตรวจความครบถ้วน */
+
+/* ตัวอักษรที่นับว่าอยู่ใน "ก้อนข้อความไทย" ก้อนเดียวกัน */
+var THCH = /[\u0E00-\u0E7F]/;
+var RUN  = /[\u0E00-\u0E7F][\u0E00-\u0E7F \u00a0\u00b7.,/()%–—\-]*/g;
+
+/* แปลเฉพาะเมื่อตรงทั้งก้อนเท่านั้น
+   ห้ามเดาจากคำย่อยเด็ดขาด เพราะเคยทำให้ "หน้าแรก" กลายเป็น "p.แรก"
+   และ "รับใช้สังคม" กลายเป็น "รับ Use สังคม" ซึ่งกับคำเตือนทางคลินิกถือว่าอันตราย
+   ก้อนไหนไม่มีคำแปล ให้คงภาษาไทยไว้ทั้งก้อน แล้วบันทึกไว้ใน MISS เพื่อตามเก็บให้ครบ */
+function trRun(t){
+  var lead = /^\s*/.exec(t)[0], tail = /\s*$/.exec(t)[0];
+  var key = t.replace(/\s+/g," ").trim();
+  if(!key) return t;
+  if(EN[key] !== undefined) return lead + EN[key] + tail;
+  /* รายการที่ต่อกันด้วย · คั่นเป็นชิ้น ๆ อยู่แล้ว แยกแปลทีละชิ้นได้อย่างปลอดภัย
+     เพราะ · เป็นตัวคั่นรายการ ไม่ใช่ตัวคั่นคำ จึงไม่มีทางตัดกลางคำ */
+  var SEP = [["\u00b7"," \u00b7 "], [",", ", "]];
+  for(var si=0; si<SEP.length; si++){
+    var ch = SEP[si][0];
+    if(key.indexOf(ch) < 0) continue;
+    var parts = key.split(ch), all = true, done = [];
+    for(var pi=0; pi<parts.length; pi++){
+      var k = parts[pi].trim();
+      if(!k){ all = false; break; }
+      if(EN[k] === undefined){ all = false; MISS[k] = (MISS[k]||0) + 1; }
+      else done.push(EN[k]);
+    }
+    /* แปลต่อเมื่อรู้จักครบทุกชิ้น ไม่งั้นคงภาษาไทยทั้งก้อน
+       เพื่อไม่ให้ได้รายการครึ่งไทยครึ่งอังกฤษซึ่งอ่านแล้วสับสนในทางคลินิก */
+    if(all) return lead + done.join(SEP[si][1]) + tail;
+  }
+  MISS[key] = (MISS[key]||0) + 1;
+  return t;
+}
+
+/* ข้อความที่มีตัวเลขคั่นกลาง เช่น "คู่ที่ต้องเฝ้าระวัง 3 คู่" ต้องแปลทั้งประโยค
+   ไม่งั้นลำดับคำภาษาอังกฤษจะผิด จึงลองจับคู่กับกุญแจที่ใช้ %d แทนตัวเลขก่อน */
+var NUMPAT = /([\u0E00-\u0E7F][\u0E00-\u0E7F \u00b7./()%–—\-]*?)(\s*)(\d[\d,.]*)(\s*)([\u0E00-\u0E7F][\u0E00-\u0E7F \u00b7./()%–—\-]*)/g;
+function trNums(seg){
+  return seg.replace(NUMPAT, function(m, a, s1, num, s2, b){
+    var key = (a.trim()+" %d "+b.trim()).replace(/\s+/g," ");
+    if(EN[key] !== undefined) return EN[key].replace("%d", num);
+    return m;
+  });
+}
+
+/* แปลเฉพาะข้อความที่ผู้ใช้มองเห็น ไม่แตะชื่อแท็ก แอตทริบิวต์ หรือสคริปต์ */
+function tr(html){
+  if(LANG!=="en" || html==null) return html;
+  var s=String(html), out="", i=0, n=s.length;
+  while(i<n){
+    var lt=s.indexOf("<",i);
+    if(lt<0){ out += trNums(s.slice(i)).replace(RUN,trRun); break; }
+    out += trNums(s.slice(i,lt)).replace(RUN,trRun);
+    var gt=s.indexOf(">",lt);
+    if(gt<0){ out += s.slice(lt); break; }
+    var tag=s.slice(lt,gt+1);
+    /* ข้อความที่ต้องคงภาษาไทยไว้เสมอ เช่น ช่อง "ชื่อไทย" ของสมุนไพร */
+    if(/^<span[^>]*\bdata-notr\b/i.test(tag)){
+      var end=s.indexOf("</span>", gt+1);
+      if(end<0) end=n;
+      out += tag + s.slice(gt+1, end) + "</span>";
+      i = (end<n ? end+7 : n);
+      continue;
+    }
+    /* แปลข้อความใน alt/title/placeholder ที่ผู้ใช้เห็นได้ */
+    tag=tag.replace(/\b(alt|title|placeholder|aria-label)="([^"]*)"/g,function(m,a,v){
+      return THCH.test(v) ? a+'="'+v.replace(RUN,trRun)+'"' : m; });
+    out += tag;
+    i=gt+1;
+    /* ข้ามเนื้อใน script/style ไปทั้งก้อน */
+    var nm=/^<\s*(script|style)\b/i.exec(tag);
+    if(nm){ var close=s.toLowerCase().indexOf("</"+nm[1].toLowerCase(), i);
+      if(close<0){ out+=s.slice(i); break; } out+=s.slice(i,close); i=close; }
+  }
+  return out;
+}
+
+/* ให้ทุกจุดที่เขียน innerHTML ถูกแปลอัตโนมัติ ไม่ต้องไล่แก้ทีละจุด */
+function i18nHook(elm){
+  if(!elm || typeof Element==="undefined") return elm;
+  var d=Object.getOwnPropertyDescriptor(Element.prototype,"innerHTML");
+  if(!d||!d.set) return elm;
+  try{
+    Object.defineProperty(elm,"innerHTML",{
+      configurable:true,
+      get:function(){ return d.get.call(this); },
+      set:function(v){ d.set.call(this, tr(v)); }
+    });
+  }catch(e){}
+  return elm;
+}
+
+/* ป้ายกำกับที่เขียนตรึงไว้ในหน้า HTML (แถบเมนู หัวเรื่อง ท้ายหน้า) */
+function paintStatic(){
+  if(typeof document==="undefined") return;
+  var nodes=document.querySelectorAll("[data-th]");
+  for(var i=0;i<nodes.length;i++){
+    var el=nodes[i], th=el.getAttribute("data-th");
+    el.textContent = (LANG==="en") ? trRun(th) : th;
+  }
+  var t=document.querySelector("#langbtn");
+  if(t) t.textContent = (LANG==="en") ? "ไทย" : "EN";
+  if(document.documentElement) document.documentElement.lang = LANG;
+}
+
+function setLang(l){
+  LANG = (l==="en") ? "en" : "th";
+  try{ localStorage.setItem("safeherb-lang", LANG); }catch(e){}
+  paintStatic();
+  if(typeof render==="function") render();
+}
+
 var $=function(s,r){return (r||document).querySelector(s)};
 var esc=function(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})};
-var M=$("#main"), RPT=$("#rpt");
+var M=i18nHook($("#main")), RPT=i18nHook($("#rpt"));
 var TAB="home", step=1, KSUB="form", q="";
 var DETAIL=null, NAV=[], BACKTO=null;   /* เส้นทางการเปิดหน้ารายละเอียด เพื่อให้ปุ่มกลับย้อนทีละชั้น */
 var P={code:"",vol:"",site:"",date:new Date().toISOString().slice(0,10),age:"",sex:"",
@@ -4079,8 +4673,17 @@ function citeLine(ns,plain){
 }
 
 /* ---------- หน้าแรก: แนะนำโครงการก่อน ไม่พาเข้าหน้าคัดกรองทันที ---------- */
+/* คำชี้แจงสำหรับผู้ใช้ภาษาอังกฤษ ฉบับไทยคือฉบับอ้างอิง และยังแปลไม่ครบทุกส่วน */
+function langNote(){
+ if(LANG!=="en") return "";
+ return '<div class="lnote" data-notr="1"><b>English version \u2014 for reference</b> '+
+  'This is a working translation of a Thai clinical tool. The Thai version is authoritative. '+
+  'Parts of the content, including the full National List of Essential Herbal Medicines entries, '+
+  'remain in Thai. Translations have not yet been verified by a reviewing pharmacist. '+
+  'Use clinical judgement and check the Thai source before acting on any warning.</div>';
+}
 function viewHome(){
- var h='';
+ var h=langNote();
  h+='<section class="hero">'+
     '<div class="hero-k">'+esc(APP.proj)+'</div>'+
     '<h1 class="hero-t">'+esc(APP.name)+'</h1>'+
@@ -4468,7 +5071,7 @@ function viewDetail(kind,id){
   var x2=byId(HERBS,id);
   h+='<div class="card"><h2>'+esc(x2.th)+'</h2>';
   h+='<div class="names">';
-  h+='<div class="nrow"><span class="nlab">ชื่อไทย</span><span class="nval">'+esc(x2.th)+'</span></div>';
+  h+='<div class="nrow"><span class="nlab">ชื่อไทย</span><span class="nval" data-notr="1">'+esc(x2.th)+'</span></div>';
   h+='<div class="nrow"><span class="nlab">ชื่อพ้องไทย</span><span class="nval">'+((x2.syn&&x2.syn.length)?esc(x2.syn.join(" / ")):'<i class="muted">ไม่มีชื่อเรียกอื่น</i>')+'</span></div>';
   h+='<div class="nrow"><span class="nlab">ชื่ออังกฤษ</span><span class="nval">'+(x2.en?esc(x2.en):'<i class="muted">—</i>')+'</span></div>';
   h+='<div class="nrow"><span class="nlab">ชื่อวิทยาศาสตร์</span><span class="nval sci">'+(x2.sci?esc(x2.sci):'<i class="muted">—</i>')+'</span></div>';
@@ -4721,6 +5324,7 @@ document.addEventListener("change",function(e){
 document.addEventListener("click",function(e){
  var t=e.target.closest("button, .item"); if(!t)return;
  var hist=store("sh_hist")||[];
+ if(t.id==="langbtn"){ setLang(LANG==="en"?"th":"en"); return; }
  if(t.dataset.tab){SETT=false;TAB=t.dataset.tab;DETAIL=null;NAV=[];BACKTO=null;render();return;}
  if(t.dataset.sub){
   /* มาจากหน้ารายละเอียด ให้จำไว้เพื่อให้กดกลับได้ ไม่ใช่ล้างทิ้งแล้วกลับไม่ได้ */
@@ -4800,6 +5404,7 @@ document.addEventListener("click",function(e){
 });
 (function(){var v=$("#vchip"); if(v)v.textContent="รุ่น "+APP.version;})();
 paintBrand();
+paintStatic();
 render();
 
 /* ---------- ป้าย SDG และคู่มือ ---------- */
