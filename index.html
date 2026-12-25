@@ -44,12 +44,6 @@ header{background:linear-gradient(135deg,var(--blue) 0%,#2a6396 100%);color:#fff
  display:grid;place-items:center}
 header h1{margin:0;font-size:19px;font-weight:700;letter-spacing:.1px}
 header .sub{font-size:12px;opacity:.85;margin-top:1px}
-/* แถบตราสำนักวิชา พื้นขาวเต็มความกว้าง ตราจึงอ่านออกและเด่นโดยไม่ต้องมีแผ่นรอง */
-.mast{background:#fff;margin:calc(-12px - env(safe-area-inset-top,0px)) -16px 12px;
- padding:calc(9px + env(safe-area-inset-top,0px)) 16px 9px;
- border-bottom:1px solid rgba(0,0,0,.07)}
-.mast .mlogo{display:block;max-width:900px;margin:0 auto}
-.mast .mlogo img{display:block;height:50px;width:auto}
 .vchip{margin-left:auto;font-size:11px;font-weight:700;background:rgba(255,255,255,.16);
  padding:4px 9px;border-radius:999px;white-space:nowrap}
 /* ---------- ท้ายหน้า ---------- */
@@ -59,7 +53,6 @@ header .sub{font-size:12px;opacity:.85;margin-top:1px}
 #foot .ftx{display:flex;flex-direction:column;gap:3px;font-size:12.5px;color:var(--mut)}
 #foot .ftx b{font-size:16px;color:var(--ink);font-weight:600;letter-spacing:.1px}
 @media (max-width:460px){
- .mast .mlogo img{height:38px}
  #foot{flex-direction:column;align-items:flex-start;gap:12px}
  #foot .flogo img{height:58px}
 }
@@ -169,9 +162,6 @@ textarea{min-height:70px;resize:vertical}
  body{padding-bottom:0}
  header{padding-left:calc(var(--side) + 20px)}
  .hwrap{max-width:none;margin:0}
- .mast{margin-left:calc(-16px);padding-left:16px}
- .mast .mlogo{max-width:none;margin:0}
- .mast .mlogo img{height:62px}
  nav{top:0;bottom:0;right:auto;width:var(--side);flex-direction:column;border-top:0;
   border-right:1px solid var(--line);padding:14px 10px;gap:4px;box-shadow:2px 0 12px rgba(21,33,43,.04)}
  nav button{flex:0 0 auto;flex-direction:row;justify-content:flex-start;gap:12px;
@@ -316,7 +306,6 @@ details.cite[open]>summary::after{content:"  \25b4  \0e22\0e48\0e2d"}
 </head>
 <body>
 <header>
-  <div class="mast"><span class="mlogo" id="hlogo"></span></div>
   <div class="hwrap">
     <div class="hmark"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 4C11 4 4 9.5 4 17c0 1.1.2 2.1.5 3" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="M20 4c0 9-6 15-14 15 0-9 6-15 14-15z" fill="#fff"/></svg></div>
     <div>
@@ -344,7 +333,7 @@ details.cite[open]>summary::after{content:"  \25b4  \0e22\0e48\0e2d"}
 <script>
 const APP = {
   name: "Safe-HERB Stroke",
-  version: "5.17",
+  version: "5.18",
   kb: "3.12 (24 ธ.ค. 2569)",
   dev: "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ",
   org: "สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
@@ -4172,7 +4161,58 @@ function refsDocHTML(){
 }
 
 /* ---------- เอกสารสำหรับพิมพ์: หน้ารายละเอียดสมุนไพรหรือยา ---------- */
+/* เอกสารพิมพ์ของตำรับยาแผนไทย */
+function formulaDocHTML(id){
+ var f=byId(FORMULAS,id); if(!f) return "";
+ var kv=function(t,v){return v?'<div class="kv"><b>'+esc(t)+'</b>'+v+'</div>':""};
+ var h='<div class="doc"><h1>'+esc(f.th)+'</h1>';
+ h+='<div class="dsub">'+esc(APP.name)+' \u00b7 \u0e15\u0e33\u0e23\u0e31\u0e1a\u0e22\u0e32\u0e41\u0e1c\u0e19\u0e44\u0e17\u0e22'+
+    (f.no?' \u00b7 \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e17\u0e35\u0e48 '+esc(f.no):'')+'</div>';
+ var tags=[];
+ if(f.herbs&&f.herbs.length)tags.push("\u0e21\u0e35\u0e15\u0e31\u0e27\u0e22\u0e32\u0e17\u0e35\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e40\u0e1d\u0e49\u0e32\u0e23\u0e30\u0e27\u0e31\u0e07 "+f.herbs.length+" \u0e0a\u0e19\u0e34\u0e14");
+ if(f.flagAC)tags.push(f.flagAC==="\u0e2b\u0e49\u0e32\u0e21"?"\u0e2b\u0e49\u0e32\u0e21\u0e43\u0e0a\u0e49\u0e01\u0e31\u0e1a\u0e27\u0e32\u0e23\u0e4c\u0e1f\u0e32\u0e23\u0e34\u0e19":"\u0e40\u0e15\u0e37\u0e2d\u0e19 \u0e22\u0e32\u0e15\u0e49\u0e32\u0e19\u0e01\u0e32\u0e23\u0e41\u0e02\u0e47\u0e07\u0e15\u0e31\u0e27/\u0e40\u0e01\u0e25\u0e47\u0e14\u0e40\u0e25\u0e37\u0e2d\u0e14");
+ if(f.flagPepper)tags.push("\u0e1e\u0e23\u0e34\u0e01\u0e44\u0e17\u0e22\u0e2a\u0e39\u0e07");
+ if(tags.length)h+='<p><b>'+tags.map(esc).join(" \u00b7 ")+'</b></p>';
+ h+=kv("\u0e02\u0e49\u0e2d\u0e1a\u0e48\u0e07\u0e43\u0e0a\u0e49",esc(f.ind||""));
+ h+=kv("\u0e27\u0e34\u0e18\u0e35\u0e43\u0e0a\u0e49",esc(f.dose||""));
+ h+=kv("\u0e02\u0e49\u0e2d\u0e2b\u0e49\u0e32\u0e21\u0e43\u0e0a\u0e49",esc(f.no_use||""));
+ if(f.caution&&f.caution.length)
+  h+=kv("\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07",
+    '<ul>'+f.caution.map(function(c){return "<li>"+esc(c)+"</li>"}).join("")+'</ul>');
+ h+=kv("\u0e2d\u0e32\u0e01\u0e32\u0e23\u0e44\u0e21\u0e48\u0e1e\u0e36\u0e07\u0e1b\u0e23\u0e30\u0e2a\u0e07\u0e04\u0e4c",esc(f.ae||""));
+ if(f.herbs&&f.herbs.length)
+  h+=kv("\u0e15\u0e31\u0e27\u0e22\u0e32\u0e43\u0e19\u0e15\u0e33\u0e23\u0e31\u0e1a\u0e17\u0e35\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e40\u0e1d\u0e49\u0e32\u0e23\u0e30\u0e27\u0e31\u0e07",
+    esc(f.herbs.map(nameOf).join(" \u00b7 ")));
+ var cf=(typeof condsForFormula==="function")?condsForFormula(f):[];
+ if(cf.length)h+=kv("\u0e20\u0e32\u0e27\u0e30\u0e02\u0e2d\u0e07\u0e1c\u0e39\u0e49\u0e1b\u0e48\u0e27\u0e22\u0e17\u0e35\u0e48\u0e15\u0e49\u0e2d\u0e07\u0e16\u0e32\u0e21\u0e01\u0e48\u0e2d\u0e19",
+   esc(cf.map(function(c){return c.c+" \u2014 "+c.kind}).join(" \u00b7 ")));
+ h+=kv("\u0e2a\u0e39\u0e15\u0e23\u0e15\u0e33\u0e23\u0e31\u0e1a",esc(f.comp||""));
+ if(f.note)h+='<p>'+esc(f.note)+'</p>';
+ h+='<p class="src">\u0e17\u0e35\u0e48\u0e21\u0e32 \u0e1b\u0e23\u0e30\u0e01\u0e32\u0e28\u0e04\u0e13\u0e30\u0e01\u0e23\u0e23\u0e21\u0e01\u0e32\u0e23\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e23\u0e30\u0e1a\u0e1a\u0e22\u0e32\u0e41\u0e2b\u0e48\u0e07\u0e0a\u0e32\u0e15\u0e34 \u0e40\u0e23\u0e37\u0e48\u0e2d\u0e07 \u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e22\u0e32\u0e2b\u0e25\u0e31\u0e01\u0e41\u0e2b\u0e48\u0e07\u0e0a\u0e32\u0e15\u0e34\u0e14\u0e49\u0e32\u0e19\u0e2a\u0e21\u0e38\u0e19\u0e44\u0e1e\u0e23 \u0e1e.\u0e28. 2566</p>';
+ return wrapDoc(h+docFoot()+'</div>');
+}
+/* เอกสารพิมพ์ของสมุนไพรสาธารณสุขมูลฐาน */
+function phcDocHTML(id){
+ var x=null; PHC.forEach(function(v){ if(("phc"+v.no)===id||v.id===id) x=v; });
+ if(!x) return "";
+ var kv=function(t,v){return v?'<div class="kv"><b>'+esc(t)+'</b>'+esc(v)+'</div>':""};
+ var h='<div class="doc"><h1>'+esc(x.n)+'</h1>';
+ h+='<div class="dsub">'+esc(APP.name)+' \u00b7 \u0e2a\u0e21\u0e38\u0e19\u0e44\u0e1e\u0e23\u0e2a\u0e32\u0e18\u0e32\u0e23\u0e13\u0e2a\u0e38\u0e02\u0e21\u0e39\u0e25\u0e10\u0e32\u0e19 \u00b7 \u0e23\u0e32\u0e22\u0e01\u0e32\u0e23\u0e17\u0e35\u0e48 '+esc(x.no)+'</div>';
+ h+=kv("\u0e43\u0e0a\u0e49\u0e14\u0e39\u0e41\u0e25\u0e2d\u0e32\u0e01\u0e32\u0e23",x.sym);
+ h+=kv("\u0e2a\u0e48\u0e27\u0e19\u0e17\u0e35\u0e48\u0e43\u0e0a\u0e49",x.part);
+ h+=kv("\u0e27\u0e34\u0e18\u0e35\u0e43\u0e0a\u0e49",x.how);
+ h+=kv("\u0e02\u0e49\u0e2d\u0e04\u0e27\u0e23\u0e23\u0e30\u0e27\u0e31\u0e07",x.warn);
+ if(x.link){
+  var hh=byId(HERBS,x.link);
+  if(hh)h+='<p>\u0e2a\u0e21\u0e38\u0e19\u0e44\u0e1e\u0e23\u0e0a\u0e19\u0e34\u0e14\u0e19\u0e35\u0e49\u0e2d\u0e22\u0e39\u0e48\u0e43\u0e19\u0e10\u0e32\u0e19\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25\u0e04\u0e39\u0e48\u0e22\u0e32\u0e02\u0e2d\u0e07\u0e41\u0e2d\u0e1b\u0e14\u0e49\u0e27\u0e22 \u0e14\u0e39\u0e40\u0e2d\u0e01\u0e2a\u0e32\u0e23\u0e02\u0e2d\u0e07 '+esc(hh.th)+' \u0e1b\u0e23\u0e30\u0e01\u0e2d\u0e1a</p>';
+ }
+ h+='<p class="src">\u0e17\u0e35\u0e48\u0e21\u0e32 \u0e1a\u0e31\u0e0d\u0e0a\u0e35\u0e2a\u0e21\u0e38\u0e19\u0e44\u0e1e\u0e23\u0e43\u0e19\u0e07\u0e32\u0e19\u0e2a\u0e32\u0e18\u0e32\u0e23\u0e13\u0e2a\u0e38\u0e02\u0e21\u0e39\u0e25\u0e10\u0e32\u0e19 \u0e01\u0e23\u0e21\u0e01\u0e32\u0e23\u0e41\u0e1e\u0e17\u0e22\u0e4c\u0e41\u0e1c\u0e19\u0e44\u0e17\u0e22\u0e41\u0e25\u0e30\u0e01\u0e32\u0e23\u0e41\u0e1e\u0e17\u0e22\u0e4c\u0e17\u0e32\u0e07\u0e40\u0e25\u0e37\u0e2d\u0e01</p>';
+ return wrapDoc(h+docFoot()+'</div>');
+}
 function detailDocHTML(kind,id){
+ /* ตำรับยาไทยและสมุนไพรสาธารณสุขมูลฐานไม่ได้อยู่ใน HERBS/DRUGS ต้องแยกทำ ไม่งั้นพิมพ์ออกมาได้กระดาษเปล่า */
+ if(kind==="f") return formulaDocHTML(id);
+ if(kind==="p") return phcDocHTML(id);
  var o=(kind==="d"?DRUGS:HERBS).filter(function(x){return x.id===id;})[0];
  if(!o) return "";
  var h='<div class="doc"><h1>'+esc(o.th||o.name||id)+'</h1>';
