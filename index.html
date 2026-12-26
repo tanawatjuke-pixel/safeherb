@@ -56,6 +56,13 @@ header .sub{font-size:12px;opacity:.85;margin-top:1px}
 .thnote{font-size:11.5px;line-height:1.5;color:var(--mut);background:var(--grybg);
  border-radius:7px;padding:6px 9px;margin:2px 0 6px}
 @media (prefers-color-scheme:dark){.lnote{background:#2d2518;color:#e8d9b4}}
+.applink{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;
+ border:1px solid var(--line);border-radius:11px;padding:13px 15px;background:var(--grybg)}
+.applink:hover{border-color:var(--blue2);background:var(--blue3)}
+.applink .alname{display:flex;flex-direction:column;gap:3px;flex:1 1 auto;min-width:0}
+.applink .alname b{font-size:15px;color:var(--ink)}
+.applink .alname span{font-size:12.5px;line-height:1.5;color:var(--mut)}
+.applink .algo{flex:0 0 auto;font-size:13px;font-weight:700;color:var(--blue2);white-space:nowrap}
 /* ---------- ท้ายหน้า ---------- */
 #foot{max-width:900px;margin:16px auto 0;padding:22px 16px calc(80px + env(safe-area-inset-bottom,0px));
  display:flex;align-items:center;gap:18px;border-top:1px solid var(--line)}
@@ -350,7 +357,7 @@ html[lang="en"] details.cite[open]>summary::after{content:"  \25b4  hide"}
 <script>
 const APP = {
   name: "Safe-HERB Stroke",
-  version: "5.21",
+  version: "5.22",
   kb: "3.12 (24 ธ.ค. 2569)",
   dev: "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ",
   org: "สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
@@ -3817,6 +3824,15 @@ const NEWS = [
 /* ---------- ตราสำนักวิชาเภสัชศาสตร์ ฝังไว้ในไฟล์เพื่อให้พิมพ์ได้แม้ไม่มีอินเทอร์เน็ต ---------- */
 const LOGO = "data:image/png;base64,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";
 
+/* แอปอื่นในชุดเดียวกัน แก้ที่นี่ที่เดียวเวลาเพิ่มหรือเปลี่ยนที่อยู่ */
+const APPS = {
+  risk: {
+    name: "Safe-RISK Stroke",
+    desc: "ประเมินความเสี่ยงโรคหลอดเลือดสมอง ความดัน เบาหวาน และไขมัน สำหรับประชาชนและ อสม.",
+    url:  "https://tanawatjuke-pixel.github.io/saferisk/"
+  }
+};
+
 /* ตารางคำแปล ไทย -> อังกฤษ สร้างจาก tr/batch*.py อย่าแก้ไฟล์นี้โดยตรง */
 var EN = {
 "%d ตำรับมีตัวยาที่ต้องเฝ้าระวังเมื่อใช้ร่วมกับยาแผนปัจจุบัน": "%d formulas contain constituents to watch when taken with modern medicines",
@@ -3887,6 +3903,7 @@ var EN = {
 "กัญชา": "Cannabis",
 "กันยายน": "September",
 "กานพลู": "Clove",
+"การคัดกรองที่บันทึกไว้": "Screenings you have saved",
 "การบูร": "Camphor",
 "การรับประทานยานี้ ติดต่อกันนานๆอาจทำให้ท้องอืดได้": "Taking this medicine continuously for a long time may cause bloating",
 "การรับประทานยานี้ในขนาดสูงอาจทำให้เกิดไตอักเสบ (nephritis)": "Taking this medicine in high doses may cause nephritis",
@@ -3900,6 +3917,7 @@ var EN = {
 "ก้อนสีเสียด": "Dried catechu extract",
 "ขณะนี้มีไข้ — ห้ามใช้": "Currently febrile — contraindicated",
 "ขมิ้นชัน": "Turmeric",
+"ขยายฐานข้อมูลเอกสารอ้างอิงเป็น %d ฉบับ": "Reference database expanded to %d sources",
 "ขลู่": "Indian camphorweed",
 "ขับน้ำคาวปลา บำรุงเลือด ช่วยให้มดลูกเข้าอู่เร็วในหญิงหลังคลอด": "Expelling lochia, nourishing the blood and hastening uterine involution after childbirth",
 "ขับน้ำคาวปลาในเรือนไฟ ช่วยให้มดลูกเข้าอู่": "Expelling lochia during the postpartum confinement period and aiding uterine involution",
@@ -3922,6 +3940,7 @@ var EN = {
 "ข้อควรระวังตามภาวะของผู้ป่วย": "Precaution based on patient condition",
 "ข้อบ่งใช้": "Indications",
 "ข้อมูล": "Data",
+"ข้อมูลมาจากบัญชียาหลักแห่งชาติด้านสมุนไพร แนวทางเวชปฏิบัติของกระทรวงสาธารณสุข ฐานข้อมูลอันตรกิริยาของมหาวิทยาลัยมหิดล และวรรณกรรมสากล ดูรายชื่อทั้งหมดได้ที่": "The data comes from the National List of Essential Herbal Medicines, Ministry of Public Health clinical practice guidelines, Mahidol University's interaction database and the international literature. The full list is available in the",
 "ข้อห้ามเด็ดขาด": "Absolute contraindication",
 "ข้อห้ามใช้": "Contraindications",
 "ข้าวยีสต์แดง": "Red yeast rice",
@@ -3930,6 +3949,8 @@ var EN = {
 "คณะทำงานเฉพาะกิจเพื่อจัดทำคู่มือการใช้ยาและมอโนกราฟจากสมุนไพรในบัญชียาหลักแห่งชาติ. คู่มือการใช้ยาและมอโนกราฟจากสมุนไพรในบัญชียาหลักแห่งชาติ. ภายใต้คณะอนุกรรมการพัฒนาบัญชียาหลักแห่งชาติ รอบปี พ.ศ.": "Ad hoc working group on the manual and monographs of herbal medicines in the National List of Essential Medicines. Manual and monographs of herbal medicines in the National List of Essential Medicines. Under the Subcommittee for Development of the National List of Essential Medicines, year B.E.",
 "คณะเภสัชศาสตร์ มหาวิทยาลัยมหิดล.": "Faculty of Pharmacy, Mahidol University.",
 "ครั้ง": "times",
+"คลังความรู้": "Knowledge base",
+"คลังความรู้ครบตามบัญชียาหลักแห่งชาติ": "Knowledge base completed to the National List of Essential Medicines",
 "คลื่ นไส้วิง เวีย นชาปลายมือ ปลายเท้า hypoglycemic coma อาการชัก ในเด็กท้องเดิน ท้อ งอืด ปวดศีร ษะและอาจเพิ่ มระดับ เอนไซม์ gamma-glutamyl transferase และ alkaline phosphatase ในเลือดได้": "Nausea, dizziness, numbness of the hands and feet, hypoglycaemic coma, seizures, diarrhoea in children, bloating and headache; it may also raise blood gamma-glutamyl transferase and alkaline phosphatase",
 "คลื่นไส้ อาเจียน": "Nausea and vomiting",
 "คลื่นไส้ อาเจียน เบื่ออาหาร": "Nausea, vomiting, loss of appetite",
@@ -4003,12 +4024,15 @@ var EN = {
 "ความดันโลหิตต่ำเกินไป": "Blood pressure may fall too low",
 "ความดันโลหิตสูง — ระวัง": "Hypertension — use with caution",
 "ความรู้": "Knowledge",
+"ความเคลื่อนไหวล่าสุด": "Recent updates",
 "คัดกรอง": "Screening",
+"คัดกรองผู้ป่วย": "Patient screening",
 "คัดกรองยาตีกับสมุนไพรในผู้ป่วยโรคหลอดเลือดสมอง": "Screening for herb–drug interactions in stroke patients",
 "คัน ผื่น แมลงกัดต่อย": "Itching, rash, insect bites",
 "คำฝอย": "Safflower",
 "คูน": "Golden shower",
 "คู่": "pairs",
+"คู่ และแก้ข้อมูลเดิมที่คลาดเคลื่อน %d จุดตามหลักฐานที่พบ": "pairs now sourced, and %d earlier entries corrected against the evidence found",
 "คู่ที่ต้องเฝ้าระวัง": "Interaction pairs to watch",
 "คู่ที่ต้องเฝ้าระวัง %d คู่": "%d interaction pairs to watch",
 "คู่ที่เฝ้าระวัง": "Interaction pairs",
@@ -4020,8 +4044,10 @@ var EN = {
 "ง่วงซึมมากผิดปกติ": "Unusual drowsiness",
 "ง่วงซึมมากเกินไป และเสี่ยงหกล้ม": "Excessive drowsiness and risk of falls",
 "ง่วงนอน คลื่นไส้อาเจียน แสบท้อง มวนท้อง ท้องอืด และปัสสาวะบ่อย": "Drowsiness, nausea and vomiting, burning stomach, abdominal cramps, bloating and frequent urination",
+"จาก": "of",
 "จิบเมื่อมีอาการไอ ทุก 4 ชั่วโมง": "sip when coughing every 4 hours",
-"ฉบับ": "monographs",
+"จุดตามหลักฐานที่พบ": "entries against the evidence found",
+"ฉบับ": "sources",
 "ฉบับ ได้แก่ กระเจี๊ยบแดง กล้วย ขมิ้นชัน มังคุด มะขามแขก รางจืด ว่านหางจระเข้ เถาวัลย์เปรียง ทองพันชั่ง พริก พลู ไพล ฟ้าทะลายโจร บัวบก หญ้าดอกขาว หญ้าหนวดแมว และหญ้าปักกิ่ง)": "monographs, covering roselle, banana, turmeric, mangosteen, senna, Thunbergia laurifolia, aloe vera, Derris scandens, Rhinacanthus nasutus, chilli, betel, Phlai, andrographis, gotu kola, Vernonia cinerea, Java tea and Murdannia loriformis)",
 "ฉบับ)": "monographs)",
 "ชงน้ำร้อนดื่มแก้ท้องอืด หรืออมดอกตูมแก้ปวดฟัน": "Infused in hot water for bloating, or a flower bud held in the mouth for toothache",
@@ -4066,6 +4092,7 @@ var EN = {
 "ชันนะตุ รังแค": "Scalp sores, dandruff",
 "ชาวบ้านใช้ทำอะไร": "Traditional community use",
 "ชีพจรเต้นช้าผิดปกติ หรือเต้นไม่สม่ำเสมอ": "Unusually slow or irregular pulse",
+"ชี้คู่ที่ต้องเฝ้าระวังพร้อมเอกสารอ้างอิง เพื่อให้ตรวจสอบย้อนได้": "To point out the interaction pairs that need watching, each with its reference, so that any finding can be traced back",
 "ชื่อพ้องไทย": "Thai synonyms",
 "ชื่อวิทยาศาสตร์": "Scientific name",
 "ชื่ออังกฤษ": "English name",
@@ -4095,25 +4122,31 @@ var EN = {
 "ตั้งครรภ์ หรือให้นมบุตร — ห้ามใช้": "Pregnant or breastfeeding — contraindicated",
 "ตากระตุก เห็นภาพซ้อน": "Eye twitching or double vision",
 "ตาพร่า มองเห็นเป็นสีเหลืองหรือเขียว": "Blurred vision, or yellow or green visual tinge",
+"ตำรับพร้อมองค์ประกอบตัวยาจากสูตรในราชกิจจานุเบกษาโดยตรง และสมุนไพร": "formulas with their constituents taken directly from the Royal Gazette, plus",
+"ตำรับพร้อมองค์ประกอบตัวยาจากสูตรในราชกิจจานุเบกษาโดยตรง และสมุนไพร %d รายการ": "formulas with their constituents taken directly from the Royal Gazette, plus %d herbs",
 "ตำรับยาแผนไทย": "Thai traditional formulas",
 "ตำรับยาแผนไทย · รายการที่": "Thai traditional formula · item no.",
 "ตำรับยาแผนไทย · รายการที่ %d": "Thai traditional formula · item %d",
 "ตำรับยาแผนไทยที่มีสมุนไพรนี้": "Thai traditional formulas containing this herb",
 "ตำรับยาแผนไทยที่มีสมุนไพรนี้เป็นส่วนประกอบ": "Thai traditional formulas containing this herb",
 "ตำรับยาไทย": "Thai formulas",
+"ตำรับยาไทย สมุนไพร เอกสารอ้างอิง และคู่มือ": "Thai formulas, herbs, references and the handbook",
 "ตำลึง": "Ivy gourd",
+"ติดตั้งลงมือถือได้โดยไม่ต้องผ่านสโตร์": "Installs on a phone without an app store",
 "ตุลาคม": "October",
 "ต้นสดตำคั้นน้ำดื่มหรือทาแผล ช่วยให้แผลหายเร็ว": "Fresh plant pounded and the juice drunk or applied to wounds to speed healing",
 "ต้มน้ำดื่ม ขับปัสสาวะ ลดความดัน": "Boiled and drunk as a diuretic and to lower blood pressure",
 "ต้มน้ำดื่ม ขับลม บำรุงกำลัง": "Boiled and drunk as a carminative and tonic",
 "ถอนพิษเบื่อเมา ชนิดชง รับ ประทานครั้งละ 2 - 3 กรัม แช่น้ำร้อน 120 - 200 มิล ลิลิตร วันละ 3 ครั้ง ก่อนอาหารเช้า กลางวัน และเย็น หรือเมื่อมีอาการ ชนิดแคปซูล รับประทานครั้งละ 500 มิลลิกรัม - 1 กรัม วันละ 3 ครั้ง ก่อนอาหาร บรรเทาพิษยาฆ่าแมลงหรือโลหะหนัก ชนิดชง รับ ประทานครั้งละ 2 - 3 กรัม แช่น้ำร้อน 120 - 200 มิล ลิลิตร วันละ 3 ครั้ง ก่อนอาหารเช้า กลางวัน และเย็น หรือเมื่อมีอาการ": "For poisoning and intoxication — Infusion: take 2–3 g steeped in 120–200 mL of hot water, three times a day before meals, morning, midday and evening, or when symptoms occur. Capsules: take 500 mg–1 g three times a day before meals. For pesticide or heavy-metal poisoning — Infusion: take 2–3 g steeped in 120–200 mL of hot water, three times a day before meals, morning, midday and evening, or when symptoms occur.",
 "ถอนพิษไข้ตานซางสำหรับ เด็กที่มีอาการไข้ต่ำๆอาการปวดท้อง ท้องอืด ท้องเฟ้อถ่ายเหลวกระปริบกระปรอย เบื่ออาหาร": "Relieving khai tan sang in children — low-grade fever with abdominal pain, bloating, flatulence, frequent loose stools and poor appetite",
+"ถามทีละขั้นแล้วได้สัญญาณไฟพร้อมคำแนะนำ": "Step-by-step questions giving a traffic-light result with advice",
 "ถ้าพบอาการเหล่านี้ให้หยุดสมุนไพรแล้วแจ้งเจ้าหน้าที่": "If any of these appear, stop the herb and tell the health officer",
 "ถ้าพบอาการเหล่านี้ให้แจ้งเจ้าหน้าที่ทันที": "If any of these appear, tell the health officer immediately",
 "ถ้าพบอาการเหล่านี้ให้โทร": "If any of these appear, call",
 "ถ้ามีอาการให้กินของหวานทันที แล้วแจ้งเจ้าหน้าที่": "If these occur, give something sweet at once, then tell the health officer",
 "ถ้าอาการของโรคประจำตัวเปลี่ยนไปให้แจ้งเจ้าหน้าที่": "If the patient's underlying condition changes, tell the health officer",
 "ทดสอบ": "Quiz",
+"ทบทวนความรู้ด้วยตนเอง": "Review your own knowledge",
 "ทองพันชั่ง": "Snake jasmine",
 "ทันที": "immediately",
 "ทับทิม": "Pomegranate",
@@ -4179,6 +4212,7 @@ var EN = {
 "บรรเทาอาการไอ ขับเสมหะ": "Relieving cough; expectorant",
 "บรรเทาอาการไอ ขับเสมหะ ทำให้ชุ่มคอ": "Relieving cough, loosening phlegm and soothing the throat",
 "บรรเทาอาการไอ มีเสมหะ ทำให้ชุ่มคอ ช่วยขับเสมหะ": "Relieving productive cough, soothing the throat and helping to clear phlegm",
+"บอกอาการที่ต้องส่งต่อทันที และออกแบบบันทึกที่ส่งต่อให้หน่วยบริการได้จริง": "To state the symptoms that require immediate referral, and to produce a record that can actually be passed on to the health unit",
 "บอระเพ็ด": "Heart-leaved moonseed",
 "บัญชียาหลักฯ": "National List of Essential Medicines",
 "บัวบก": "Asiatic pennywort, Gotu kola",
@@ -4187,6 +4221,7 @@ var EN = {
 "บำรุงโลหิต": "Blood tonic",
 "บำรุงไฟธาตุขับโลหิตระดูบำรุงน้ำนม": "Strengthening the digestive fire, promoting menstrual flow and supporting lactation",
 "ประวัติ": "History",
+"ประเมินความเสี่ยงโรคหลอดเลือดสมอง ความดัน เบาหวาน และไขมัน สำหรับประชาชนและ อสม.": "Risk assessment for stroke, blood pressure, diabetes and cholesterol, for the public and village health volunteers.",
 "ปรับสมดุลธาตุ": "Restoring elemental balance",
 "ปวดท้อง ท้องผูก ปัสสาวะบ่อย คอแห้ง ใจสั่น": "Abdominal pain, constipation, frequent urination, dry throat and palpitations",
 "ปวดฟัน": "Toothache",
@@ -4230,8 +4265,10 @@ var EN = {
 "ผู้ชายที่บริโภคกัญชา อาจส่งผลให้มีบุตรยาก เพราะ THC อาจมีผลทำให้ต่อมสร้าง น้ำอสุจิมีขนาดเล็กลง น้ำอสุจิลดลง และลดการสร้างตัวอสุจิ": "Cannabis use in men may cause infertility, because THC may reduce the size of the seminal glands, reduce semen volume and reduce sperm production",
 "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ": "Asst. Prof. Dr. Thanawat Kongyot",
 "ผู้ป่วยที่มีภาวะทางเดินอาหารอุดตัน (gastrointestinal obstruction) หรือปวดท้อง โดยไม่ทราบสาเหตุ": "Patients with gastrointestinal obstruction, or abdominal pain of unknown cause",
+"ผู้ป่วยโรคหลอดเลือดสมองส่วนใหญ่ใช้ยาต้านการแข็งตัวของเลือดหรือยาต้านเกล็ดเลือดอยู่เป็นประจำ ขณะเดียวกันก็รับยาสมุนไพรและตำรับยาแผนไทยจากหน่วยบริการเดียวกัน การใช้ร่วมกันจึงไม่ใช่เรื่องบังเอิญ แต่เป็นสิ่งที่เกิดขึ้นจริงทุกวัน และมักไม่มีใครถาม": "Most stroke patients take an anticoagulant or an antiplatelet medicine regularly. At the same time they receive herbal medicines and Thai traditional formulas from the same health unit. Using them together is therefore not a coincidence but something that happens every day — and is often never asked about.",
 "ผู้พัฒนา": "Developed by",
 "ผู้พัฒนา ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์": "Developed by Asst. Prof. Dr. Thanawat Kongyot, School of Pharmacy, Walailak University",
+"ผู้พัฒนาและที่มาของข้อมูล": "Developer and data sources",
 "ผู้สูงอายุ — ระวัง": "Older adult — use with caution",
 "ฝรั่ง": "Guava",
 "ฝักอ่อน": "Young pod",
@@ -4248,6 +4285,7 @@ var EN = {
 "พฤษภาคม": "May",
 "พลู": "Betel vine",
 "พิมพ์ / บันทึกเป็น": "Print / save as",
+"พิมพ์ชื่อยา สมุนไพร หรือตำรับ ดูได้ทันที": "Type the name of a medicine, herb or formula and see it at once",
 "พุทรา": "Jujube",
 "ฟักทอง": "Pumpkin",
 "ฟ้าทะลายโจร": "Kariyat, Green chiretta",
@@ -4477,6 +4515,7 @@ var EN = {
 "ลำต้นสดทุบ 1 กำมือ ต้มน้ำดื่ม": "A handful of fresh stem, bruised, boiled and drunk",
 "ลูกซัด": "Fenugreek",
 "วัดความดันได้สูงกว่าที่เคย": "Blood pressure readings higher than usual",
+"วัตถุประสงค์": "Objectives",
 "วาร์ฟาริน": "Warfarin",
 "วิธีใช้": "Dosage and administration",
 "วิธีใช้ตามภูมิปัญญา": "Traditional preparation",
@@ -4511,6 +4550,7 @@ var EN = {
 "สิ่งที่ต้องเฝ้าดู": "What to watch for",
 "สิ่งที่เกิดขึ้น สิ่งที่ต้องเฝ้าดู และเอกสารอ้างอิง": "What happens, what to watch for, and references",
 "สีเสียดเหนือ": "Cutch tree",
+"สืบค้นเอกสารต้นฉบับเพิ่มสำหรับคู่อันตรกิริยาระดับร้ายแรง ปิดได้ %d จาก": "Further primary sources retrieved for the severe-grade interaction pairs; %d of",
 "สูตรตำรับ": "Composition",
 "สไปโรโนแลคโตน": "spironolactone",
 "ส่วนที่ใช้": "Part used",
@@ -4524,6 +4564,7 @@ var EN = {
 "ส่วนที่ใช้ เหง้า": "Part used: Rhizome",
 "ส่วนที่ใช้ ใบ": "Part used: Leaf",
 "ส่วนที่ใช้ ใบ ดอก": "Part used: Leaf, flower",
+"ส่วนอื่นของแอป": "Other parts of the app",
 "ส้มโอ": "Pomelo",
 "หญ้าคา": "Cogon grass",
 "หญ้าดอกขาว": "Little ironweed",
@@ -4579,6 +4620,7 @@ var EN = {
 "อยู่ในบัญชีสมุนไพรสาธารณสุขมูลฐานด้วย (รายการที่": "Also listed among the primary health care herbs (item no.",
 "อยู่ในบัญชีสมุนไพรสาธารณสุขมูลฐานด้วย (รายการที่ %d ) ใช้ดูแลอาการ": "Also listed among the primary health care herbs (item %d), used for",
 "อาการข้างเคียงของยาประจำมากขึ้นผิดปกติ": "Unusual increase in side effects from the regular medicine",
+"อาการที่ต้องส่งต่อทันที": "Symptoms requiring immediate referral",
 "อาการอื่น ๆ": "Other conditions",
 "อาการอื่นๆ": "Other conditions",
 "อาการเตือน": "Warning signs",
@@ -4633,6 +4675,9 @@ var EN = {
 "เปลือกผล": "Fruit peel",
 "เปลือกผลแห้งต้มน้ำดื่ม แก้ท้องเสีย": "Dried fruit peel boiled and drunk for diarrhoea",
 "เปลือกผลแห้งต้มน้ำดื่มแก้ท้องเสีย หรือใช้ล้างแผล": "Dried fruit peel boiled and drunk for diarrhoea, or used to wash wounds",
+"เปิด →": "Open →",
+"เปิดจากลิงก์แล้วเพิ่มลงหน้าจอหลัก ใช้ได้ทั้ง": "Open the link and add it to the home screen. Works on both",
+"เปิดในแท็บใหม่ ต้องมีอินเทอร์เน็ตครั้งแรก หลังจากนั้นใช้ออฟไลน์ได้เช่นกัน การคัดกรองที่ค้างอยู่ในแอปนี้จะไม่หาย": "Opens in a new tab. An internet connection is needed the first time; after that it also works offline. Any screening in progress here is kept.",
 "เฝ้าระวัง": "Monitor",
 "เฝ้าระวัง %d ตัวยา": "%d constituents to watch",
 "เพกา": "Broken bones tree",
@@ -4691,6 +4736,7 @@ var EN = {
 "แครนเบอร์รี": "Cranberry",
 "แดง": "Red",
 "แดนเซิน": "Danshen, Red sage",
+"แท็บอ้างอิง": "References tab",
 "แนวทางปฐมภูมิ": "Primary care guideline",
 "แบบทดสอบ": "Quiz",
 "แปะก๊วย": "Ginkgo",
@@ -4706,12 +4752,17 @@ var EN = {
 "และ ยาต้านการจับตัวของเกล็ดเลือด": "and antiplatelet drugs",
 "และคณะ.": "et al.",
 "และองค์ประกอบมาตรฐานของตำรับ": "and the standard composition of the formula",
+"และใช้ต่อได้แม้ไม่มีอินเทอร์เน็ต": "and continues to work without an internet connection",
 "แสบร้อนยอดอก": "Heartburn",
+"แอปนี้เป็นเครื่องมือช่วยเฝ้าระวังและส่งต่อ ไม่ใช่เครื่องมือวินิจฉัย การตัดสินใจเรื่องยาเป็นของแพทย์และเภสัชกร": "This app is a tool for monitoring and referral, not a diagnostic tool. Decisions about medicines rest with doctors and pharmacists.",
+"แอปในชุดเดียวกัน": "Companion app",
 "แอสไพริน": "Aspirin",
 "โกจิเบอร์รี": "Goji berry, Wolfberry",
 "โกฐน้ำเต้า": "Chinese rhubarb",
 "โกฐเชียง": "Chinese angelica, Dong quai",
 "โครงการ Safe-HERB Stroke · บริการวิชาการรับใช้สังคม": "Safe-HERB Stroke · academic service for society",
+"โครงการนี้ทำเพื่ออะไร": "Why this project exists",
+"โครงการวิชาการรับใช้สังคม": "Academic service for society",
 "โครงการวิชาการรับใช้สังคม Safe-HERB Stroke": "Safe-HERB Stroke — academic service for society",
 "โคลพิโดเกรล": "Clopidogrel",
 "โดยน้ำหนัก": "by weight",
@@ -4766,6 +4817,7 @@ var EN = {
 "ใบและส่วนยอด": "Leaf and shoot tips",
 "ใบแห้งชงน้ำดื่มเป็นยาระบาย": "Dried leaves infused in water and drunk as a laxative",
 "ใบแห้งบดบรรจุแคปซูล กินเมื่อเริ่มมีอาการ ไม่ใช้ต่อเนื่องนาน": "Dried leaves ground into capsules, taken at the onset of symptoms; not for prolonged continuous use",
+"ให้ อสม. และเจ้าหน้าที่ถามเรื่องสมุนไพรได้อย่างเป็นระบบ ไม่ต้องจำเอง": "To let village health volunteers and staff ask about herbal use systematically, without having to remember it all",
 "ไข้ เบื่ออาหาร": "Fever, poor appetite",
 "ไข้หวัด เจ็บคอ ท้องเสีย": "Common cold, sore throat, diarrhoea",
 "ไพล": "Cassumunar ginger",
@@ -5263,6 +5315,16 @@ function viewHome(){
     ["hist","\u0e1b\u0e23\u0e30\u0e27\u0e31\u0e15\u0e34","\u0e01\u0e32\u0e23\u0e04\u0e31\u0e14\u0e01\u0e23\u0e2d\u0e07\u0e17\u0e35\u0e48\u0e1a\u0e31\u0e19\u0e17\u0e36\u0e01\u0e44\u0e27\u0e49"]]
    .map(function(t){return '<button class="tile" data-tab="'+t[0]+'"><b>'+t[1]+'</b><span>'+t[2]+'</span></button>';}).join("")+
    '</div></div>';
+
+ /* แอปคู่กัน คนละกลุ่มผู้ใช้ คนละคำถาม จึงลิงก์ออกไป ไม่รวมเข้ามาในแอปนี้
+    เปิดแท็บใหม่เพื่อให้หน้าที่กำลังคัดกรองค้างอยู่ไม่หาย และบอกไว้ว่าต้องใช้เน็ต */
+ h+='<div class="card"><h2>แอปในชุดเดียวกัน</h2>'+
+   '<a class="applink" href="'+APPS.risk.url+'" target="_blank" rel="noopener noreferrer">'+
+   '<span class="alname"><b>'+esc(APPS.risk.name)+'</b>'+
+   '<span>'+esc(APPS.risk.desc)+'</span></span>'+
+   '<span class="algo">เปิด \u2192</span></a>'+
+   '<p class="muted" style="margin:8px 0 0;font-size:12px">เปิดในแท็บใหม่ ต้องมีอินเทอร์เน็ตครั้งแรก '+
+   'หลังจากนั้นใช้ออฟไลน์ได้เช่นกัน การคัดกรองที่ค้างอยู่ในแอปนี้จะไม่หาย</p></div>';
 
  h+='<div class="card"><h2>\u0e1c\u0e39\u0e49\u0e1e\u0e31\u0e12\u0e19\u0e32\u0e41\u0e25\u0e30\u0e17\u0e35\u0e48\u0e21\u0e32\u0e02\u0e2d\u0e07\u0e02\u0e49\u0e2d\u0e21\u0e39\u0e25</h2>'+
    '<div class="kv"><b>\u0e1c\u0e39\u0e49\u0e1e\u0e31\u0e12\u0e19\u0e32</b>'+esc(APP.dev)+'</div>'+

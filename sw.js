@@ -2,7 +2,7 @@
    หน้าเว็บหลักใช้วิธี "ลองเน็ตก่อน" เพื่อให้ได้เวอร์ชันใหม่ทันทีที่ออนไลน์
    ส่วนไอคอนและไฟล์ตั้งค่าใช้ "ในเครื่องก่อน" เพื่อให้เปิดเร็วและใช้ออฟไลน์ได้
    เวลาออกเวอร์ชันใหม่ ให้เปลี่ยนเลข CACHE ด้านล่าง */
-const CACHE = "safeherb-v5.21";
+const CACHE = "safeherb-v5.22";
 const FILES = ["./", "./index.html", "./manifest.webmanifest",
                "./icon-192.png", "./icon-512.png", "./apple-touch-icon.png",
                "./safeherb-handbook.pdf"];
@@ -12,9 +12,13 @@ self.addEventListener("install", e => {
 });
 
 self.addEventListener("activate", e => {
+  /* แอป Safe-RISK Stroke อยู่โดเมนเดียวกัน (tanawatjuke-pixel.github.io)
+     ซึ่งใช้พื้นที่แคชร่วมกันทั้งโดเมน ถ้าลบทุกอันจะไปลบแคชของอีกแอปด้วย
+     ทำให้แอปนั้นใช้งานออฟไลน์ไม่ได้ จึงลบเฉพาะแคชที่ขึ้นต้นด้วย safeherb- */
   e.waitUntil(
     caches.keys()
-      .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(ks => Promise.all(
+        ks.filter(k => k.startsWith("safeherb-") && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
