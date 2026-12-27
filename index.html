@@ -357,7 +357,7 @@ html[lang="en"] details.cite[open]>summary::after{content:"  \25b4  hide"}
 <script>
 const APP = {
   name: "Safe-HERB Stroke",
-  version: "5.22",
+  version: "5.23",
   kb: "3.12 (24 ธ.ค. 2569)",
   dev: "ผู้ช่วยศาสตราจารย์ ดร.ธนวัฒน์ คงยศ",
   org: "สำนักวิชาเภสัชศาสตร์ มหาวิทยาลัยวลัยลักษณ์",
@@ -3835,6 +3835,22 @@ const APPS = {
 
 /* ตารางคำแปล ไทย -> อังกฤษ สร้างจาก tr/batch*.py อย่าแก้ไฟล์นี้โดยตรง */
 var EN = {
+"ความดันโลหิตสูง": "High blood pressure",
+"เบาหวาน": "Diabetes",
+"ไขมันในเลือดสูง": "High cholesterol",
+"หัวใจเต้นผิดจังหวะ": "Cardiac arrhythmia",
+"โรคหัวใจขาดเลือด / หัวใจวาย": "Coronary heart disease / heart attack",
+"โรคไตเรื้อรัง": "Chronic kidney disease",
+"มีข้อมูลส่งมาจาก": "Information sent from",
+"ใช้ได้ครั้งเดียว กรุณาตรวจทานก่อนไปขั้นถัดไป": "Can be used once. Please check it before moving on",
+"ใช้ข้อมูลนี้": "Use this information",
+"ไม่ใช้": "Do not use",
+"เพศชาย": "Male",
+"เพศหญิง": "Female",
+"ประเมินความเสี่ยงโรคต่อ": "Continue to risk assessment",
+"ดูความเสี่ยงโรคหลอดเลือดสมอง ความดัน เบาหวาน และไขมัน ส่งอายุ เพศ และโรคประจำตัวไปให้ ไม่ต้องกรอกซ้ำ": "Check the risk of stroke, high blood pressure, diabetes and high cholesterol. Age, sex and conditions are passed on so you do not have to enter them again",
+"ข้อมูลอยู่ในเครื่องนี้เท่านั้น อีกแอปจะถามก่อนใช้": "The information stays on this device and the other app asks before using it",
+"อายุ %d ปี": "Age %d",
 "%d ตำรับมีตัวยาที่ต้องเฝ้าระวังเมื่อใช้ร่วมกับยาแผนปัจจุบัน": "%d formulas contain constituents to watch when taken with modern medicines",
 "%d ตำรับในบัญชียาหลักแห่งชาติด้านสมุนไพร พ.ศ. 2566 แตะเพื่อดูฉบับเต็ม": "%d formulas in the 2023 National List of Essential Herbal Medicines. Tap to read the full entry.",
 "- กรณี THC ไม่เกิน 0.5 มิลลิกรัม/หยด หยดใต้ลิ้น 1 หยด (THC 0.5 มิลลิกรัม) ทุกวันก่อนนอน ปรับขนาดยาทุก 48 ชั่วโมง โดยปรับขนาดยาอย่างช้าๆขนาดยาสูงสุดไม่ควรเกินวันละ 10 หยด (THC 5 มิลลิกรัม ต่อวัน) - กรณี THC ไม่เกิน 3 มิลลิกรัม/หยด หยดใต้ลิ้น 1 หยด (THC 3 มิลลิกรัม) ทุกวันก่อนนอน สําหรับผู้ที่เคยใช้น้ำมันสารสกัดกัญชาที่มี THC ไม่เกิน 0.5 มิลลิกรัม/หยด ให้คํานวณปริมาณของ THC ในขนาดที่เทียบเท่ากัน โดยขนาดยาสูงสุดไม่เกิน วันละ 20 มิลลิกรัม": "- For the preparation containing not more than 0.5 mg THC per drop: place 1 drop (THC 0.5 mg) under the tongue every day at bedtime. Adjust the dose every 48 hours, increasing slowly. The maximum dose should not exceed 10 drops a day (THC 5 mg per day). - For the preparation containing not more than 3 mg THC per drop: place 1 drop (THC 3 mg) under the tongue every day at bedtime. For patients already using cannabis extract oil containing not more than 0.5 mg THC per drop, calculate the equivalent amount of THC. The maximum dose must not exceed 20 mg a day.",
@@ -5093,6 +5109,39 @@ function chips(list,key,warnKeys){
   return '<button class="chip'+w+(sub?' chip2':'')+'" aria-pressed="'+on+'" data-k="'+key+'" data-v="'+esc(x.id)+'">'+esc(x.th)+sub+'</button>';
  }).join("");
 }
+/* ===== เชื่อมกับ Safe-RISK Stroke =====
+   สองแอปอยู่โดเมนเดียวกันจึงใช้พื้นที่เก็บข้อมูลร่วมกันได้ ฝากข้อมูลไว้ในเครื่อง ไม่ผ่านอินเทอร์เน็ตและไม่อยู่ในลิงก์
+   ใช้ได้ครั้งเดียว หมดอายุใน 30 นาที และต้องถามผู้ใช้ก่อนเสมอ */
+var LINKKEY="safelink_v1", LINKC=["htn","dm","lipid","af","ihd","ckd"];
+function linkDrop(){ try{ localStorage.removeItem(LINKKEY); }catch(e){} }
+function linkIn(){
+ var d=store(LINKKEY); if(!d||d.to!=="herb")return null;
+ if(!(Date.now()-d.t<1800000)){ linkDrop(); return null; }
+ var a=parseInt(d.age,10);
+ return {age:a>=1&&a<=120?String(a):"", sex:d.sex==="m"?"ชาย":(d.sex==="f"?"หญิง":""),
+  conds:(Array.isArray(d.conds)?d.conds:[]).filter(function(c){return LINKC.indexOf(c)>=0})};
+}
+function linkBar(){
+ var d=linkIn(); if(!d)return "";
+ var p=[]; if(d.age)p.push("อายุ "+d.age+" ปี"); if(d.sex)p.push("เพศ"+d.sex);
+ d.conds.forEach(function(c){p.push(nameOf(c))});
+ return '<div class="card"><h2>มีข้อมูลส่งมาจาก Safe-RISK Stroke</h2><p>'+p.map(function(x){return '<span>'+esc(x)+'</span>'}).join(' · ')+'</p>'+
+  '<p class="muted">ใช้ได้ครั้งเดียว กรุณาตรวจทานก่อนไปขั้นถัดไป</p>'+
+  '<div class="row2"><button class="btn" id="linkyes">ใช้ข้อมูลนี้</button><button class="btn sec" id="linkno">ไม่ใช้</button></div></div>';
+}
+function linkUse(){
+ var d=linkIn(); linkDrop(); if(!d)return;
+ P={code:"",vol:CFG.vol,site:CFG.site,date:P.date,age:d.age,sex:d.sex,allergyYes:false,allergy:"",notes:[],note:"",condOther:"",volYears:CFG.years,volKm:CFG.km};
+ OPEN={cond:false,note:false}; sel={conds:d.conds.slice(),drugs:[],herbs:[],forms:[],flags:[]};
+ step=1; TAB="scr"; SETT=false; DETAIL=null; NAV=[]; window.__top=true;
+}
+function linkOut(){
+ try{ localStorage.setItem(LINKKEY,JSON.stringify({to:"risk",t:Date.now(),age:parseInt(P.age,10)||"",
+  sex:P.sex==="ชาย"?"m":(P.sex==="หญิง"?"f":""),
+  conds:sel.conds.filter(function(c){return LINKC.indexOf(c)>=0})})); }catch(e){}
+}
+document.addEventListener("click",function(e){ if(e.target.closest("#torisk"))linkOut(); });
+
 function fld(id,label,type,ph){
  return '<div class="f"><label for="p_'+id+'">'+esc(label)+'</label>'+
   (type==="area"?'<textarea id="p_'+id+'" data-p="'+id+'" placeholder="'+esc(ph||"")+'">'+esc(P[id])+'</textarea>'
@@ -5102,6 +5151,7 @@ function viewScreen(){
  var h="";
  if(step<=5)h+='<div class="steps">'+[1,2,3,4,5].map(function(i){return '<div class="'+(i<=step?"on":"")+'"></div>'}).join("")+'</div>';
  if(step===1){
+  h+=linkBar();
   h+='<div class="card"><h2>ขั้นที่ 1 ข้อมูลผู้ป่วย</h2>';
   h+='<div class="warnbox"><b>ไม่ต้องกรอกรหัสผู้ป่วย</b> ระบบจะสร้างรหัสให้อัตโนมัติเมื่อกดบันทึก แล้วค่อยจดรหัสนั้นลงแบบบันทึก · ห้ามใส่ชื่อ นามสกุล หรือเลขบัตรประชาชน</div>';
   h+='<div class="who"><div><b>'+esc(CFG.vol||"ยังไม่ได้ตั้งรหัส อสม.")+'</b><span>'+esc(CFG.site||"ยังไม่ได้เลือกหน่วยบริการ")+'</span></div><button class="btn sec sm" id="sett">เปลี่ยน</button></div>';
@@ -5198,6 +5248,12 @@ function viewResult(){
  h+='<div id="savedbox" class="savedbox" style="display:none"></div>';
  h+='<div class="row2"><button class="btn sec" id="prt">พิมพ์ / PDF</button><button class="btn sec" id="word">ดาวน์โหลด Word</button></div>';
  h+='<button class="btn sec wide" id="reset">เริ่มคัดกรองรายใหม่</button></div>';
+ h+='<div class="card"><h2>ประเมินความเสี่ยงโรคต่อ</h2>'+
+   '<a class="applink" id="torisk" href="'+APPS.risk.url+'" target="_blank" rel="noopener noreferrer">'+
+   '<span class="alname"><b>'+esc(APPS.risk.name)+'</b>'+
+   '<span>ดูความเสี่ยงโรคหลอดเลือดสมอง ความดัน เบาหวาน และไขมัน ส่งอายุ เพศ และโรคประจำตัวไปให้ ไม่ต้องกรอกซ้ำ</span></span>'+
+   '<span class="algo">เปิด \u2192</span></a>'+
+   '<p class="muted" style="margin:8px 0 0;font-size:12px">ข้อมูลอยู่ในเครื่องนี้เท่านั้น อีกแอปจะถามก่อนใช้</p></div>';
  return h;
 }
 function summaryText(rec){
@@ -5267,7 +5323,7 @@ function langNote(){
   'Use clinical judgement and check the Thai source before acting on any warning.</div>';
 }
 function viewHome(){
- var h=langNote();
+ var h=langNote()+linkBar();
  h+='<section class="hero">'+
     '<div class="hero-k">'+esc(APP.proj)+'</div>'+
     '<h1 class="hero-t">'+esc(APP.name)+'</h1>'+
@@ -5923,6 +5979,8 @@ document.addEventListener("change",function(e){
 document.addEventListener("click",function(e){
  var t=e.target.closest("button, .item"); if(!t)return;
  var hist=store("sh_hist")||[];
+ if(t.id==="linkyes"){ linkUse(); render(); return; }
+ if(t.id==="linkno"){ linkDrop(); render(); return; }
  if(t.id==="langbtn"){ setLang(LANG==="en"?"th":"en"); return; }
  if(t.dataset.tab){SETT=false;TAB=t.dataset.tab;DETAIL=null;NAV=[];BACKTO=null;render();return;}
  if(t.dataset.sub){
